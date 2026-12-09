@@ -32,3 +32,19 @@ Advanced algorithms, storage engines, distributed scheduling, API gateways, even
 ## Quality gates
 
 Correctness, complexity analysis, security, reproducibility, measured latency and throughput, failure recovery and architecture decisions. No production or performance claims without evidence.
+
+## Engineering disciplines and applied research
+
+- [AI engineering and agent orchestration](ai_lab/README.md)
+- [Specification-driven development and AI architecture patterns](https://github.com/shai-ar/ai-engineering-research-lab)
+- [Cloud-native product engineering and revenue management](docs/product-engineering.md)
+- [Usage rating](lab/rating.py) and [resilience patterns](lab/resilience.py)
+- [Application security threat model](docs/appsec-threat-model.md)
+- [Security verification matrix](docs/security-verification.md)
+- [Finding normalization](lab/findings.py) and [approval controls](lab/approvals.py)
+
+## Data engineering research direction
+
+Planned: ingestion contracts, schema evolution, CDC, streaming, batch processing, lakehouse storage, data quality, lineage, orchestration and feature pipelines. Current retrieval module is a lexical search baseline, not a complete data platform.
+
+This repository is a technical knowledge base; personal credentials and career history are outside its scope.
