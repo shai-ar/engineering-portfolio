@@ -6,8 +6,8 @@ class Decision:
     allowed: bool
     reason: str
 
-def authorize_tool(proposal, scopes, approved_ids=frozenset()):
-    """Approval IDs must be bound to exact arguments by trusted caller."""
+def authorize_tool(proposal, scopes, approved_actions=frozenset()):
+    """Trusted caller supplies approved (request_id, tool, booking_id) tuples; expiry and one-time consumption remain external."""
     if not isinstance(proposal,dict) or set(proposal)!={"tool","args","request_id"}:
         return Decision(False,"invalid schema")
     tool,args,rid=proposal["tool"],proposal["args"],proposal["request_id"]
@@ -17,7 +17,7 @@ def authorize_tool(proposal, scopes, approved_ids=frozenset()):
         ok="search:read" in scopes and set(args)=={"query"} and isinstance(args["query"],str) and 0<len(args["query"])<=512
         return Decision(ok,"read policy")
     if tool=="cancel_booking":
-        ok=("booking:cancel" in scopes and rid in approved_ids and set(args)=={"booking_id"} and isinstance(args["booking_id"],str) and 0<len(args["booking_id"])<=128)
+        ok=("booking:cancel" in scopes and set(args)=={"booking_id"} and isinstance(args["booking_id"],str) and 0<len(args["booking_id"])<=128 and (rid,tool,args["booking_id"]) in approved_actions)
         return Decision(ok,"approval and scope required")
     return Decision(False,"unknown tool")
 
