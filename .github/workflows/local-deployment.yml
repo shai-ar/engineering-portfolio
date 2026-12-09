@@ -21,6 +21,10 @@ jobs:
             echo "$key=$value" >> "$GITHUB_ENV"
           done
       - run: sh deploy/local/verify.sh
+      - name: Verify database privilege boundaries
+        run: |
+          docker compose -f compose.yaml -f deploy/local/compose.hardened.yaml cp deploy/local/roles.sql db:/tmp/roles.sql
+          docker compose -f compose.yaml -f deploy/local/compose.hardened.yaml exec -T db psql -U lab -d lab -v ON_ERROR_STOP=1 < deploy/local/verify-roles.sql
       - name: Backup and isolated restore
         run: |
           sh deploy/local/backup.sh "$RUNNER_TEMP/lab.dump"
