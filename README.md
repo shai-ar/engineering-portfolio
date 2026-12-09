@@ -48,3 +48,7 @@ Correctness, complexity analysis, security, reproducibility, measured latency an
 Planned: ingestion contracts, schema evolution, CDC, streaming, batch processing, lakehouse storage, data quality, lineage, orchestration and feature pipelines. Current retrieval module is a lexical search baseline, not a complete data platform.
 
 This repository is a technical knowledge base; personal credentials and career history are outside its scope.
+
+## Engineering methodology and alternatives
+
+See the [engineering approach and decision matrix](docs/engineering-approach.md) for design rationale, competing approaches, validation plans and security boundaries across algorithms, transactions, retrieval, integration, data, reliability, security, AI and cloud. Planned alternatives are not implemented capabilities.
