@@ -20,8 +20,10 @@ class SecurityTests(unittest.TestCase):
     def test_agency(self):
         p={"tool":"cancel_booking","args":{"booking_id":"b1"},"request_id":"r1"}
         self.assertFalse(authorize_tool(p,{"booking:cancel"}).allowed)
-        self.assertTrue(authorize_tool(p,{"booking:cancel"},{"r1"}).allowed)
-        self.assertFalse(authorize_tool(p,set(),{"r1"}).allowed)
+        self.assertTrue(authorize_tool(p,{"booking:cancel"},{("r1","cancel_booking","b1")}).allowed)
+        self.assertFalse(authorize_tool(p,set(),{("r1","cancel_booking","b1")}).allowed)
+        p["args"]["booking_id"]="b2"
+        self.assertFalse(authorize_tool(p,{"booking:cancel"},{("r1","cancel_booking","b1")}).allowed)
     def test_budget(self):
         self.assertTrue(budget_ok(100,100,1))
         self.assertFalse(budget_ok(100,100,5))
