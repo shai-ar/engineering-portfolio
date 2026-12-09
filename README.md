@@ -2,7 +2,7 @@
 
 AI-assisted personal engineering study portfolio, from algorithms to enterprise systems and AI. Educational prototypes, not production deployments.
 
-## Implemented source (tests supplied; execution not yet verified)
+## Implemented source (CI verified at commit 7745475)
 
 | Module | Capabilities |
 |---|---|
@@ -17,6 +17,13 @@ Python 3.11+, no third-party dependencies. From repository root:
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+## Enterprise integration and security
+
+- [Canonical order mapping](lab/integration.py) and [integration tests](tests/test_integration.py)
+- [MuleSoft and Boomi reference architecture](docs/enterprise-integration.md) (design only; vendor runtimes not deployed)
+- [Security policy](SECURITY.md) and [AI-assisted review findings](docs/review-log.md)
+- [Successful regression CI run](https://github.com/shai-ar/engineering-portfolio/actions/runs/48203120729)
 
 ## Roadmap (not implemented)
 
