@@ -1,0 +1,9 @@
+# Self-hosted hardened deployment
+
+Requires Docker Engine and Compose 2.24.4+ (reset tag support), a trusted Linux host, curl and openssl. Run from repository root. Generate four distinct random hexadecimal credentials as described in distributed-enterprise.md; keep them in a protected local environment, never commit them. Use a fresh Compose project for testing.
+
+Run `sh deploy/local/verify.sh` to validate configuration, start services and verify TLS and unauthorized access. The API port is removed; only the loopback TLS gateway is published. Caddy uses a private CA; obtain its root certificate from the trusted local container and explicitly trust it only for this lab. Do not disable certificate validation. Database and broker are on an internal network; inference has outbound access for model downloads. The API bridges the networks by design. Application containers have read-only root filesystems, dropped capabilities, PID and memory limits. Gateway request bodies are bounded. This is a single-host baseline, not HA.
+
+Backup: `sh deploy/local/backup.sh /secure/path/new.dump`. Protect and encrypt backups outside the repository. This backs up PostgreSQL only, not broker state or model volumes. Restore into an isolated fresh database using pg_restore and validate order/outbox/processed counts before any cutover. Broker recovery requires replay of outstanding outbox events; sent-but-unprocessed recovery is not automated. Never restore over a live database without approval.
+
+Remaining production gates: OIDC, distinct database and broker roles, secrets manager, immutable image digests, dependency and image scans, monitoring, recovery drills, sustained load, host firewall and patching. Static tenant credentials remain a lab mechanism. Do not expose this deployment to real users or sensitive data until these gates pass.

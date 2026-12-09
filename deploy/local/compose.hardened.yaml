@@ -1,0 +1,46 @@
+services:
+  api:
+    ports: !reset []
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m
+    networks: [frontend, data, inference]
+    restart: unless-stopped
+  worker:
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m
+    networks: [data]
+  db:
+    networks: [data]
+    restart: unless-stopped
+  broker:
+    networks: [data]
+    restart: unless-stopped
+  ollama:
+    networks: [inference]
+    restart: unless-stopped
+  gateway:
+    image: caddy:2
+    ports: ["127.0.0.1:8443:8443"]
+    volumes:
+      - ./deploy/local/Caddyfile:/etc/caddy/Caddyfile:ro
+      - gateway_data:/data
+      - gateway_config:/config
+    networks: [frontend]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+networks:
+  frontend:
+  data:
+    internal: true
+  inference:
+volumes:
+  gateway_data:
+  gateway_config:
