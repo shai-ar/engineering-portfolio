@@ -4,10 +4,12 @@ from pydantic import BaseModel, Field
 import psycopg
 import httpx
 
-app=FastAPI()
+app=FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 def db():
     return psycopg.connect(os.environ["DATABASE_URL"],connect_timeout=5)
 def tenant(auth):
+    if secrets.compare_digest(os.environ["TOKEN_A"], os.environ["TOKEN_B"]):
+        raise HTTPException(503,"invalid identity configuration")
     for name in ("a","b"):
         token=os.environ["TOKEN_"+name.upper()]
         if len(token)>=32 and secrets.compare_digest(auth or "", "Bearer "+token):
@@ -44,7 +46,10 @@ def investigate(authorization:str=Header(default="")):
         with httpx.Client(timeout=60,trust_env=False) as client:
             response=client.post("http://ollama:11434/api/chat",json={"model":os.environ["MODEL"],"stream":False,"messages":[{"role":"system","content":"Summarize synthetic reconciliation counts. No actions or tools."},{"role":"user","content":json.dumps(evidence)}],"options":{"num_predict":128}})
             response.raise_for_status()
-            summary=response.json()["message"]["content"][:2000]
+            summary=response.json()["message"]["content"]
+            if not isinstance(summary,str) or not summary.strip():
+                raise ValueError("invalid model response")
+            summary=summary[:2000]
     except (httpx.HTTPError,KeyError,ValueError):
         raise HTTPException(503,"model unavailable") from None
     return {"evidence":evidence,"advisory":summary,"action_authorized":False}

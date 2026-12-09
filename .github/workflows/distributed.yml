@@ -23,5 +23,10 @@ jobs:
       - run: docker compose up -d --build
       - run: python3 -m pip install httpx==0.28.1
       - run: python3 distributed/smoke.py
+      - name: Verify live local model
+        run: |
+          docker compose --profile ai up -d ollama
+          docker compose exec -T ollama ollama pull qwen2.5:0.5b
+          LIVE_MODEL=1 python3 distributed/smoke.py
       - if: always()
-        run: docker compose down -v
+        run: docker compose --profile ai down -v
