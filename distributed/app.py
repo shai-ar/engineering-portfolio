@@ -1,0 +1,50 @@
+import os, secrets, json
+from fastapi import FastAPI, Header, HTTPException
+from pydantic import BaseModel, Field
+import psycopg
+import httpx
+
+app=FastAPI()
+def db():
+    return psycopg.connect(os.environ["DATABASE_URL"],connect_timeout=5)
+def tenant(auth):
+    for name in ("a","b"):
+        token=os.environ["TOKEN_"+name.upper()]
+        if len(token)>=32 and secrets.compare_digest(auth or "", "Bearer "+token):
+            return name
+    raise HTTPException(401,"unauthorized")
+class Order(BaseModel):
+    id: str=Field(min_length=1,max_length=128)
+    amount: int=Field(gt=0,le=10**12,strict=True)
+@app.get("/health")
+def health():
+    with db() as c:
+        c.execute("SELECT 1")
+    return {"ok":True}
+@app.post("/orders")
+def submit(order:Order,authorization:str=Header(default="")):
+    t=tenant(authorization)
+    with db() as c:
+        row=c.execute("INSERT INTO orders VALUES (%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",(t,order.id,order.amount)).fetchone()
+        if row:
+            c.execute("INSERT INTO outbox(tenant,id) VALUES (%s,%s)",(t,order.id))
+        elif c.execute("SELECT amount FROM orders WHERE tenant=%s AND id=%s",(t,order.id)).fetchone()[0]!=order.amount:
+            raise HTTPException(409,"conflicting replay")
+    return {"created":bool(row)}
+@app.get("/report")
+def report(authorization:str=Header(default="")):
+    t=tenant(authorization)
+    with db() as c:
+        row=c.execute("SELECT count(*),count(p.id),coalesce(sum(p.amount),0) FROM orders o LEFT JOIN processed p ON o.tenant=p.tenant AND o.id=p.id WHERE o.tenant=%s",(t,)).fetchone()
+    return dict(orders=row[0],processed=row[1],revenue_minor=row[2])
+@app.post("/investigate")
+def investigate(authorization:str=Header(default="")):
+    evidence=report(authorization)
+    try:
+        with httpx.Client(timeout=60,trust_env=False) as client:
+            response=client.post("http://ollama:11434/api/chat",json={"model":os.environ["MODEL"],"stream":False,"messages":[{"role":"system","content":"Summarize synthetic reconciliation counts. No actions or tools."},{"role":"user","content":json.dumps(evidence)}],"options":{"num_predict":128}})
+            response.raise_for_status()
+            summary=response.json()["message"]["content"][:2000]
+    except (httpx.HTTPError,KeyError,ValueError):
+        raise HTTPException(503,"model unavailable") from None
+    return {"evidence":evidence,"advisory":summary,"action_authorized":False}

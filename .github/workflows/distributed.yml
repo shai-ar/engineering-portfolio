@@ -1,0 +1,27 @@
+name: Distributed integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate ephemeral credentials
+        run: |
+          for key in DB_PASSWORD BROKER_PASSWORD TOKEN_A TOKEN_B; do
+            value=$(openssl rand -hex 32)
+            echo "::add-mask::$value"
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+      - run: docker compose up -d --build
+      - run: python3 -m pip install httpx==0.28.1
+      - run: python3 distributed/smoke.py
+      - if: always()
+        run: docker compose down -v
