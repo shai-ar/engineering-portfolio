@@ -1,0 +1,31 @@
+name: Hardened local deployment
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate ephemeral credentials
+        run: |
+          for key in DB_PASSWORD BROKER_PASSWORD TOKEN_A TOKEN_B; do
+            value=$(openssl rand -hex 32)
+            echo "::add-mask::$value"
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+      - run: sh deploy/local/verify.sh
+      - name: Backup and isolated restore
+        run: |
+          sh deploy/local/backup.sh "$RUNNER_TEMP/lab.dump"
+          docker compose -f compose.yaml -f deploy/local/compose.hardened.yaml exec -T db createdb -U lab restore_test
+          docker compose -f compose.yaml -f deploy/local/compose.hardened.yaml exec -T db pg_restore -U lab -d restore_test --exit-on-error < "$RUNNER_TEMP/lab.dump"
+          docker compose -f compose.yaml -f deploy/local/compose.hardened.yaml exec -T db psql -U lab -d restore_test -v ON_ERROR_STOP=1 -c 'SELECT count(*) FROM orders'
+      - if: always()
+        run: docker compose -f compose.yaml -f deploy/local/compose.hardened.yaml down -v
