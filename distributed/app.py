@@ -38,7 +38,7 @@ def report(authorization:str=Header(default="")):
     t=tenant(authorization)
     with db() as c:
         row=c.execute("SELECT count(*),count(p.id),coalesce(sum(p.amount),0) FROM orders o LEFT JOIN processed p ON o.tenant=p.tenant AND o.id=p.id WHERE o.tenant=%s",(t,)).fetchone()
-    return dict(orders=row[0],processed=row[1],revenue_minor=row[2])
+    return dict(orders=row[0],processed=row[1],revenue_minor=int(row[2]))
 @app.post("/investigate")
 def investigate(authorization:str=Header(default="")):
     evidence=report(authorization)
@@ -50,6 +50,6 @@ def investigate(authorization:str=Header(default="")):
             if not isinstance(summary,str) or not summary.strip():
                 raise ValueError("invalid model response")
             summary=summary[:2000]
-    except (httpx.HTTPError,KeyError,ValueError):
+    except (httpx.HTTPError,KeyError,ValueError,TypeError):
         raise HTTPException(503,"model unavailable") from None
     return {"evidence":evidence,"advisory":summary,"action_authorized":False}
