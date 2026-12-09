@@ -52,3 +52,7 @@ This repository is a technical knowledge base; personal credentials and career h
 ## Engineering methodology and alternatives
 
 See the [engineering approach and decision matrix](docs/engineering-approach.md) for design rationale, competing approaches, validation plans and security boundaries across algorithms, transactions, retrieval, integration, data, reliability, security, AI and cloud. Planned alternatives are not implemented capabilities.
+
+## Rights and responsible contributions
+
+[Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md). Public viewing and forking rights and existing third-party licenses remain unaffected. Secret audit checks the current checkout, not historical commits.
