@@ -1,0 +1,30 @@
+"""Tenant-scoped lexical BM25 baseline; not an LLM or authentication layer."""
+import re
+from collections import Counter
+from math import log1p
+
+def tokens(text):
+    return re.findall(r"\w+", text.casefold())
+
+def search(documents, tenant, query, k=5):
+    """Documents are (tenant_id, document_id, text); caller authenticates tenant."""
+    if not tenant or not 1 <= k <= 100 or len(query) > 4096:
+        raise ValueError("invalid query")
+    corpus = [(i, Counter(tokens(t))) for owner,i,t in documents if owner == tenant]
+    if not corpus:
+        return []
+    avg = sum(sum(c.values()) for _,c in corpus) / len(corpus) or 1
+    terms = set(tokens(query))
+    df = {t:sum(t in c for _,c in corpus) for t in terms}
+    scores = []
+    for i,c in corpus:
+        length = sum(c.values())
+        score = 0.0
+        for t in terms:
+            f = c[t]
+            if f:
+                idf = log1p((len(corpus)-df[t]+0.5)/(df[t]+0.5))
+                score += idf * f * 2.2 / (f + 1.2*(0.25+0.75*length/avg))
+        if score:
+            scores.append((i,score))
+    return sorted(scores,key=lambda x:(-x[1],x[0]))[:k]
