@@ -60,3 +60,9 @@ See the [engineering approach and decision matrix](docs/engineering-approach.md)
 ## Integrated enterprise reference
 
 [Order-to-cash architecture and reproducible workflow](docs/enterprise-reference.md) — run `python -m lab.enterprise`. Synthetic local transaction, event recovery and read-only investigation.
+
+## Independent engineering lessons
+
+[Lesson library](lessons/README.md) · [Concurrent transactions and idempotency](lessons/001-concurrent-transactions/README.md)
+
+[Central engineering curriculum](https://github.com/shai-ar/engineering-intelligence-lab/blob/main/ENGINEERING-CURRICULUM.md)
