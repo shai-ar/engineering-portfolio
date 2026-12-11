@@ -1,6 +1,6 @@
 # Lesson 002 — Versioned event contracts and durable replay
 
-Status: review branch; isolated replay tests passed (4 tests); latest remote CI not yet verified. Not deployed.
+Status: review branch; isolated replay tests passed (4 tests); five workflows passed at `80b1f1d58d6e96f3fe4ad770138fb2366b36a32b` ([regression evidence](https://github.com/shai-ar/engineering-portfolio/actions/runs/48798280581)); subsequent revisions require CI. Not deployed.
 
 [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6)
 
