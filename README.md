@@ -65,6 +65,14 @@ See the [engineering approach and decision matrix](docs/engineering-approach.md)
 
 [Lesson library](lessons/README.md) · [Concurrent transactions and idempotency](lessons/001-concurrent-transactions/README.md)
 
+### Cross-lab experiment: durable human approval (draft)
+
+AI-assisted synthetic research, verified 2026-12-11: [AI lab PR #10](https://github.com/shai-ar/ai-engineering-research-lab/pull/10) extends the concurrent transaction lesson to context-bound, single-use human authorization. SQLite atomically consumes approval and inserts a queue record; a concurrent-consumption regression checks that only one competing consumer succeeds.
+
+Evidence at [tested head 988ae57](https://github.com/shai-ar/ai-engineering-research-lab/commit/988ae575b8a36860dbde5a5d31ffeb29b669e80c): [specification regression](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768023), [security verification](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768013), and [secret audit](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768020) succeeded. The experiment is unmerged and not deployed; no live model execution is claimed.
+
+Reproduce from the AI lab at the tested commit: `python -m pip install -r requirements-ai.txt`, then `python -m unittest discover -s tests -v`. Central curriculum reconciliation is published for review in [Engineering Intelligence Lab PR #3](https://github.com/shai-ar/engineering-intelligence-lab/pull/3); its [secret audit](https://github.com/shai-ar/engineering-intelligence-lab/actions/runs/48929866862) succeeded at commit `ea785b5dfba0c780b4acf0b458dc810fb5620cac` (AI-assisted evidence reconciliation, 2026-12-12). Both documentation PRs remain draft and unmerged. Next: maintainer review, required-check coverage and project-board reconciliation. SQLite transaction correctness does not establish distributed exactly-once delivery.
+
 [Central engineering curriculum](https://github.com/shai-ar/engineering-intelligence-lab/blob/main/ENGINEERING-CURRICULUM.md)
 
 ### Lesson 002 — Versioned event contracts and durable replay
