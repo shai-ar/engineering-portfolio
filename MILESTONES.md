@@ -11,7 +11,7 @@ Educational prototypes using synthetic data; not production experience. This reg
 - Workflow snapshot at `dda6fa7238f212dd0ac263c8aaf8aee2c2dd8b95`: [Distributed integration](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545794): completed/success; [Regression checks](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545940): completed/success; [Secret audit](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545877): completed/success; [Security analysis](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916546023): completed/success; [Hardened local deployment](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545917): completed/success. Subsequent commits require fresh CI.
 - Reproduce: `python -m unittest discover -s tests -v`.
 - Limits: SQLite acceptance only; not exactly-once external effects, power-loss durability or broker recovery. No vendor runtime deployment.
-- Remaining gates: current-head CI, maintainer review, central documentation and native board reconciliation. Proposed board: [Data engineering and integration](https://github.com/users/shai-ar/projects/4); membership unverified.
+- Remaining gates: revision-specific CI (see the [maintained PR evidence checkpoint](https://github.com/shai-ar/engineering-portfolio/pull/8#issuecomment-7646780855) for the latest verified revision), maintainer review, central documentation and native board reconciliation. Proposed board: [Data engineering and integration](https://github.com/users/shai-ar/projects/4); membership unverified.
 
 ## Next capability tracks
 
