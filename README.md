@@ -69,4 +69,8 @@ See the [engineering approach and decision matrix](docs/engineering-approach.md)
 
 ### Lesson 002 — Versioned event contracts and durable replay
 
-[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. Under review, not merged or deployed. Five PR workflows passed at `b46dc85c10103c1a19e479c5facf200e96e85449` ([regression run](https://github.com/shai-ar/engineering-portfolio/actions/runs/48750762869)); subsequent revisions require CI. Run `python -m unittest discover -s tests -v`.
+[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. Merged via PR #6 at `3b33c634e4f3e74f246ef49083397cae26f6bab2`; five post-merge workflows passed ([regression](https://github.com/shai-ar/engineering-portfolio/actions/runs/48846566119)). Follow-up [PR #8](https://github.com/shai-ar/engineering-portfolio/pull/8) is draft; historical [regression job](https://github.com/shai-ar/engineering-portfolio/actions/runs/48875342418/job/150302428960) recorded 48 passing tests including crash recovery at head `97759261d3f713ef0eea68c151a40ddeebd2c0e8` (synthetic merge `7bbcea5b4b80fa85750d9a26768d00ea8fec0dac`). Subsequent revisions require fresh CI. Production deployment unverified. Run `python -m unittest discover -s tests -v`.
+
+## Engineering capability milestones
+
+See [MILESTONES.md](MILESTONES.md) for outcome-oriented milestones, acceptance gates, reproducible evidence, project-board mapping and limitations.
