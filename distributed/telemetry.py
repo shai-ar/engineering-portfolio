@@ -2,6 +2,11 @@
 import logging
 import time
 import uuid
+import re
+
+def valid_trace(value):
+    return isinstance(value,str) and re.fullmatch(r'[0-9a-f]{32}',value) is not None
+
 from threading import Lock
 
 class Metrics:
@@ -27,6 +32,7 @@ metrics=Metrics()
 logger=logging.getLogger('portfolio.http')
 async def observe(request,call_next):
     request_id=uuid.uuid4().hex
+    request.state.trace_id=request_id
     start=time.monotonic()
     status=500
     try:
