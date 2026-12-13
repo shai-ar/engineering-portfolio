@@ -50,3 +50,43 @@ class ConcurrentBreakerTests(unittest.TestCase):
             future.result(timeout=5)
         with self.assertRaisesRegex(RuntimeError, "circuit open"):
             breaker.call(lambda: None)
+
+
+    def test_failed_probe_renews_cooldown(self):
+        now = [0]
+        breaker = Breaker(1, 3, lambda: now[0])
+
+        def fail():
+            raise ValueError("outage")
+
+        with self.assertRaises(ValueError):
+            breaker.call(fail)
+        now[0] = 3
+        with self.assertRaises(ValueError):
+            breaker.call(fail)
+        now[0] = 5
+        with self.assertRaisesRegex(RuntimeError, "circuit open"):
+            breaker.call(lambda: self.fail("premature probe"))
+        now[0] = 6
+        self.assertEqual(breaker.call(lambda: 42), 42)
+
+    def test_interrupted_probe_releases_admission(self):
+        now = [0]
+        breaker = Breaker(1, 3, lambda: now[0])
+
+        def fail():
+            raise ValueError("outage")
+
+        def interrupt():
+            raise KeyboardInterrupt()
+
+        with self.assertRaises(ValueError):
+            breaker.call(fail)
+        now[0] = 3
+        with self.assertRaises(KeyboardInterrupt):
+            breaker.call(interrupt)
+        now[0] = 5
+        with self.assertRaisesRegex(RuntimeError, "circuit open"):
+            breaker.call(lambda: self.fail("premature probe"))
+        now[0] = 6
+        self.assertEqual(breaker.call(lambda: 42), 42)
