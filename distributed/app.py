@@ -1,5 +1,5 @@
 import os, secrets, json
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 import psycopg
 import httpx
@@ -24,12 +24,12 @@ def health():
         c.execute("SELECT 1")
     return {"ok":True}
 @app.post("/orders")
-def submit(order:Order,authorization:str=Header(default="")):
+def submit(order:Order,request:Request,authorization:str=Header(default="")):
     t=tenant(authorization)
     with db() as c:
         row=c.execute("INSERT INTO orders VALUES (%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",(t,order.id,order.amount)).fetchone()
         if row:
-            c.execute("INSERT INTO outbox(tenant,id) VALUES (%s,%s)",(t,order.id))
+            c.execute("INSERT INTO outbox(tenant,id,trace_id) VALUES (%s,%s,%s)",(t,order.id,request.state.trace_id))
         elif c.execute("SELECT amount FROM orders WHERE tenant=%s AND id=%s",(t,order.id)).fetchone()[0]!=order.amount:
             raise HTTPException(409,"conflicting replay")
     return {"created":bool(row)}
