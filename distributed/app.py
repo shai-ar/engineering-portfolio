@@ -59,5 +59,9 @@ from distributed.telemetry import metrics, observe
 app.middleware("http")(observe)
 @app.get("/metrics",response_class=PlainTextResponse)
 def metrics_endpoint(authorization:str=Header(default="")):
-    tenant(authorization)
+    token=os.environ.get('METRICS_TOKEN','')
+    if len(token)<32 or any(secrets.compare_digest(token,os.environ.get(key,'')) for key in ('TOKEN_A','TOKEN_B')):
+        raise HTTPException(503,'metrics unavailable')
+    if not secrets.compare_digest(authorization,'Bearer '+token):
+        raise HTTPException(401,'unauthorized')
     return metrics.render()
