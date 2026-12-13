@@ -17,3 +17,13 @@ python -m unittest discover -s tests -v
 - CAP/PACELC, quorum, convergence, retry, dead-letter, bulkhead and order-flow teaching models: `lab/distributed_examples.py`.
 
 PRs #9, #12, #13, #14 and #15 are merged. Broker recovery, HTTP observability and consensus extensions are tracked in PRs #16–18. Combined validation remains pending. These experiments do not establish production capacity, custom consensus or production deployment.
+
+## Operational validation
+
+- [Architecture and acceptance register](architecture.md)
+- [Structured span tracing](span-tracing.md)
+- [Live trace collection and outage recovery](live-collection.md)
+- [Broker recovery](broker-recovery.md)
+- [Consensus recovery](consensus.md)
+
+The eleven main workflows passed on [9cb423fa](https://github.com/shai-ar/engineering-portfolio/commit/9cb423fa6274b80c90de9309cdd6959bafe94602). These are local synthetic experiments, not production deployment evidence.
