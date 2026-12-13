@@ -9,6 +9,8 @@ def collect(lines):
             continue
         try:
             record = json.loads(line.split("span=", 1)[1])
+            if not isinstance(record, dict):
+                continue
             trace = record["trace_id"]
             identity = record["span_id"]
             if not isinstance(trace, str) or not isinstance(identity, str):
