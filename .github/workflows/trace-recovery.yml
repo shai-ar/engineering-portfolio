@@ -19,5 +19,7 @@ jobs:
             echo "$key=$value" >> "$GITHUB_ENV"
           done
       - run: sh distributed/trace-recovery.sh
+        env:
+          PORTFOLIO_DISPOSABLE_TEST: '1'
       - if: always()
         run: docker compose down -v
