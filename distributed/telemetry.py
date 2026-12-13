@@ -3,6 +3,7 @@ import logging
 import time
 import uuid
 import re
+from distributed.spans import span
 
 def valid_trace(value):
     return isinstance(value,str) and re.fullmatch(r'[0-9a-f]{32}',value) is not None
@@ -36,7 +37,9 @@ async def observe(request,call_next):
     start=time.monotonic()
     status=500
     try:
-        response=await call_next(request)
+        with span('http.request',request_id) as root:
+            request.state.span_id=root
+            response=await call_next(request)
         status=response.status_code
         response.headers['X-Request-ID']=request_id
         return response
