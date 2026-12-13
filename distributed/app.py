@@ -53,3 +53,11 @@ def investigate(authorization:str=Header(default="")):
     except (httpx.HTTPError,KeyError,ValueError,TypeError):
         raise HTTPException(503,"model unavailable") from None
     return {"evidence":evidence,"advisory":summary,"action_authorized":False}
+
+from fastapi.responses import PlainTextResponse
+from distributed.telemetry import metrics, observe
+app.middleware("http")(observe)
+@app.get("/metrics",response_class=PlainTextResponse)
+def metrics_endpoint(authorization:str=Header(default="")):
+    tenant(authorization)
+    return metrics.render()
