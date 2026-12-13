@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
-docker compose up -d --build --wait
+docker compose up -d --wait db broker
+# Exercise upgrade from the previous schema before starting application processes.
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U lab -d lab -c 'ALTER TABLE outbox DROP COLUMN IF EXISTS trace_id'
+for pass in 1 2; do
+  docker compose exec -T db psql -v ON_ERROR_STOP=1 -U lab -d lab < distributed/migrations/001_trace_id.sql
+done
+docker compose up -d --build --wait api worker
 attempt=0
 until curl -fsS http://127.0.0.1:8000/health >/dev/null; do
   attempt=$((attempt+1))
