@@ -1,5 +1,7 @@
 import os,time,json,logging
 from distributed.telemetry import valid_trace
+from distributed.spans import span
+from contextlib import nullcontext
 logger=logging.getLogger('portfolio.worker')
 logging.basicConfig(level=logging.INFO)
 import pika
@@ -21,8 +23,9 @@ def run():
             if method:
                 try:
                     t,i=json.loads(body)
-                    with db() as c:
-                        c.execute("INSERT INTO processed SELECT tenant,id,amount FROM orders WHERE tenant=%s AND id=%s ON CONFLICT DO NOTHING",(t,i))
+                    with span('projection.commit',properties.correlation_id) if valid_trace(properties.correlation_id) else nullcontext():
+                        with db() as c:
+                            c.execute("INSERT INTO processed SELECT tenant,id,amount FROM orders WHERE tenant=%s AND id=%s ON CONFLICT DO NOTHING",(t,i))
                     ch.basic_ack(method.delivery_tag)
                     if valid_trace(properties.correlation_id):
                         logger.info('request_id=%s stage=projection_committed',properties.correlation_id)
