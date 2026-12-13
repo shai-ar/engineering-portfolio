@@ -1,0 +1,15 @@
+# Distributed resilience — issue #3
+
+Run from repository root:
+
+```sh
+python -m lab.load_harness
+python -m unittest discover -s tests -p 'test_load_harness.py' -v
+python -m unittest discover -s tests -p 'test_durable_events.py' -v
+```
+
+The bounded workload uses separate SQLite connections, duplicate keys, balance conservation, entry counts, measured throughput and nearest-rank p50/p95/p99 latency. It is not a production capacity estimate.
+
+The durable outbox experiment atomically creates an order and event, commits an idempotent projection in a child process, exits before acknowledgement, then verifies redelivery and acknowledgement. Shared SQLite is not a remote broker or distributed transaction.
+
+Local isolated suite: 12 tests passed (1.210s), including nine teaching-model tests not yet published on this branch. CI and maintainer review pending. Next: publish CAP/PACELC and saga teaching models, then separate networked processes and broker recovery. Worker 3 owns central curriculum/project reconciliation. No deployment claimed.
