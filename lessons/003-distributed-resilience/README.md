@@ -18,3 +18,8 @@ Local isolated suite: 12 tests passed (1.210s), including nine teaching-model te
 ### Network resilience extension
 
 [HTTP replica disconnection and state repair](network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Review: [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). CI and merge pending; not a consensus or production deployment claim.
+
+
+## Distributed mechanism models
+
+Run `python -m unittest discover -s tests -p 'test_distributed_examples.py' -v`. Nine local tests passed: CAP policy, PACELC latency model, quorum loss, convergence, bounded retry, duplicate/dead-letter handling, saga compensation, queue admission and order flow. These deterministic models use a shared logical clock and in-memory state; they do not implement consensus, durable messaging or distributed transactions. Network transport and durable outbox experiments are separately merged in PRs #12 and #9. CI for this extension is pending.
