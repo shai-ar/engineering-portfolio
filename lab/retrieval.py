@@ -14,7 +14,7 @@ def search(documents, tenant, query, k=5):
     if not corpus:
         return []
     avg = sum(sum(c.values()) for _,c in corpus) / len(corpus) or 1
-    terms = set(tokens(query))
+    terms = sorted(set(tokens(query)))
     df = {t:sum(t in c for _,c in corpus) for t in terms}
     scores = []
     for i,c in corpus:
