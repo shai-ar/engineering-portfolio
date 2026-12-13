@@ -35,7 +35,7 @@ until ctl "$first" put portfolio-key recovered; do
 done
 [ "$(ctl "$second" get portfolio-key --print-value-only)" = recovered ]
 compose stop "$second"
-if ctl "$first" put portfolio-key forbidden; then
+if ctl "$first" put minority-probe uncertain; then
   echo 'minority write unexpectedly succeeded' >&2
   exit 1
 fi
@@ -46,6 +46,10 @@ until ctl "$first" endpoint health; do
   [ "$attempt" -lt 30 ] || exit 1
   sleep 2
 done
+echo "Quorum restored; verifying previously acknowledged key"
 [ "$(ctl "$first" get portfolio-key --print-value-only)" = recovered ]
+# A timed-out proposal may commit after quorum returns; its outcome is ambiguous.
+ctl "$first" get minority-probe
+echo "Verifying new writes after recovery"
 ctl "$first" put portfolio-key final
 [ "$(ctl "$leader" get portfolio-key --print-value-only)" = final ]
