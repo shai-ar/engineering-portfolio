@@ -12,3 +12,12 @@ class NetworkTests(unittest.TestCase):
                 self.assertEqual(exchange(recovered)['version'],0)
                 self.assertEqual(replicate([recovered],exchange(a)),1)
                 self.assertEqual(exchange(recovered),update)
+
+    def test_invalid_update(self):
+        with replica() as port:
+            for update in ({'version':True,'value':1}, {'version':1,'value':'bad'}, {'version':0,'value':1}, {'version':1,'value':1,'extra':0}):
+                with self.assertRaises(ValueError):
+                    exchange(port, update)
+            self.assertEqual(exchange(port), {'version':0,'value':0})
+        with self.assertRaises(ValueError):
+            exchange('https://example.com')
