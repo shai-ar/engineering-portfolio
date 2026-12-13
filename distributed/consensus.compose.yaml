@@ -1,0 +1,53 @@
+services:
+  a:
+    image: quay.io/coreos/etcd:v3.5.21
+    command:
+      - /usr/local/bin/etcd
+      - --name=a
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://a:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://a:2380
+      - --initial-cluster=a=http://a:2380,b=http://b:2380,c=http://c:2380
+      - --initial-cluster-state=new
+    volumes:
+      - type: volume
+        source: member-a
+        target: /etcd-data
+  b:
+    image: quay.io/coreos/etcd:v3.5.21
+    command:
+      - /usr/local/bin/etcd
+      - --name=b
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://b:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://b:2380
+      - --initial-cluster=a=http://a:2380,b=http://b:2380,c=http://c:2380
+      - --initial-cluster-state=new
+    volumes:
+      - type: volume
+        source: member-b
+        target: /etcd-data
+  c:
+    image: quay.io/coreos/etcd:v3.5.21
+    command:
+      - /usr/local/bin/etcd
+      - --name=c
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://c:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://c:2380
+      - --initial-cluster=a=http://a:2380,b=http://b:2380,c=http://c:2380
+      - --initial-cluster-state=new
+    volumes:
+      - type: volume
+        source: member-c
+        target: /etcd-data
+volumes:
+  member-a:
+  member-b:
+  member-c:
