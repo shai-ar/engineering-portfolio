@@ -1,3 +1,4 @@
 BEGIN;
 ALTER TABLE outbox ADD COLUMN IF NOT EXISTS trace_id text;
+ALTER TABLE outbox ADD COLUMN IF NOT EXISTS parent_span_id text;
 COMMIT;
