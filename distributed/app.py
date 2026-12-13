@@ -29,7 +29,7 @@ def submit(order:Order,request:Request,authorization:str=Header(default="")):
     with db() as c:
         row=c.execute("INSERT INTO orders VALUES (%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",(t,order.id,order.amount)).fetchone()
         if row:
-            c.execute("INSERT INTO outbox(tenant,id,trace_id) VALUES (%s,%s,%s)",(t,order.id,request.state.trace_id))
+            c.execute("INSERT INTO outbox(tenant,id,trace_id,parent_span_id) VALUES (%s,%s,%s,%s)",(t,order.id,request.state.trace_id,request.state.span_id))
         elif c.execute("SELECT amount FROM orders WHERE tenant=%s AND id=%s",(t,order.id)).fetchone()[0]!=order.amount:
             raise HTTPException(409,"conflicting replay")
     return {"created":bool(row)}
