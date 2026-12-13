@@ -13,3 +13,8 @@ The bounded workload uses separate SQLite connections, duplicate keys, balance c
 The durable outbox experiment atomically creates an order and event, commits an idempotent projection in a child process, exits before acknowledgement, then verifies redelivery and acknowledgement. Shared SQLite is not a remote broker or distributed transaction.
 
 Local isolated suite: 12 tests passed (1.210s), including nine teaching-model tests not yet published on this branch. CI and maintainer review pending. Next: publish CAP/PACELC and saga teaching models, then separate networked processes and broker recovery. Worker 3 owns central curriculum/project reconciliation. No deployment claimed.
+
+
+### Network resilience extension
+
+[HTTP replica disconnection and state repair](network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Review: [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). CI and merge pending; not a consensus or production deployment claim.
