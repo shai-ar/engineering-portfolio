@@ -8,6 +8,10 @@ from contextlib import contextmanager
 
 logger = logging.getLogger("portfolio.spans")
 logger.setLevel(logging.INFO)
+handler = logging.StreamHandler()
+handler.setFormatter(logging.Formatter('%(message)s'))
+logger.addHandler(handler)
+logger.propagate = False
 
 @contextmanager
 def span(name, trace_id, parent_id=None):
