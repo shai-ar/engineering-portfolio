@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+[ "${PORTFOLIO_DISPOSABLE_TEST:-}" = 1 ] || { echo 'Disposable CI database required' >&2; exit 1; }
 docker compose up -d --wait db broker
 # Exercise upgrade from the previous schema before starting application processes.
 docker compose exec -T db psql -v ON_ERROR_STOP=1 -U lab -d lab -c 'ALTER TABLE outbox DROP COLUMN IF EXISTS trace_id'
