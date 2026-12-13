@@ -9,3 +9,7 @@
 ### Network resilience extension
 
 [HTTP replica disconnection and state repair](003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Review: [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). CI and merge pending; not a consensus or production deployment claim.
+
+## Enterprise resilience architecture
+
+[Architecture, reproduction and acceptance register](003-distributed-resilience/architecture.md). Includes merged transactional, network, persistent replica and saga experiments; pending extensions are explicitly tracked.
