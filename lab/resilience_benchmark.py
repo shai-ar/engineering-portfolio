@@ -37,7 +37,7 @@ def compare():
     return results
 
 def report():
-    return {"python": platform.python_version(), "sqlite": sqlite3.sqlite_version(),
+    return {"python": platform.python_version(), "sqlite": sqlite3.sqlite_version,
             "system": platform.system(), "transfers": 100, "workers": 4,
             "load": run(100, 4), "outage": compare()}
 
