@@ -69,12 +69,12 @@ See the [engineering approach and decision matrix](docs/engineering-approach.md)
 
 ### Lesson 002 — Versioned event contracts and durable replay
 
-[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. Under review, not merged or deployed. Five PR workflows passed at `b46dc85c10103c1a19e479c5facf200e96e85449` ([regression run](https://github.com/shai-ar/engineering-portfolio/actions/runs/48750762869)); subsequent revisions require CI. Run `python -m unittest discover -s tests -v`.
+[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. Merged 2026-12-11 at `3b33c634`; [post-merge regression](https://github.com/shai-ar/engineering-portfolio/actions/runs/49047861141) passed. No production deployment. Run `python -m unittest discover -s tests -v`.
 
 
 ### Network resilience extension
 
-[HTTP replica disconnection and state repair](lessons/003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Review: [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). CI and merge pending; not a consensus or production deployment claim.
+[HTTP replica disconnection and state repair](lessons/003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Review: [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). Merged 2026-12-13 at `4a91b8c4`; [post-merge distributed integration](https://github.com/shai-ar/engineering-portfolio/actions/runs/49052420257) passed. Not a consensus or production deployment claim.
 
 ## Enterprise resilience architecture
 
