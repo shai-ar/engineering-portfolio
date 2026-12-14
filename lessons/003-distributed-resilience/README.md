@@ -16,7 +16,7 @@ python -m unittest discover -s tests -v
 - [Durable saga](durable-saga.md): persistent cursor, replay and compensation.
 - CAP/PACELC, quorum, convergence, retry, dead-letter, bulkhead and order-flow teaching models: `lab/distributed_examples.py`.
 
-PRs #9, #12, #13, #14 and #15 are merged. Broker recovery, HTTP observability and consensus extensions are tracked in PRs #16–18. Combined validation remains pending. These experiments do not establish production capacity, custom consensus or production deployment.
+PRs #9, #12, #13, #14 and #15 are merged. Broker recovery, HTTP observability and consensus extensions are tracked in PRs #16–18. Combined validation passed on the main baseline `9cb423fa` (see operational validation below); subsequent revisions require their own checks. These experiments do not establish production capacity, custom consensus or production deployment.
 
 ## Operational validation
 
