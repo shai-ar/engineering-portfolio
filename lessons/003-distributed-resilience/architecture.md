@@ -24,11 +24,11 @@ flowchart LR
 | Durable saga | PR #15; 64 regression tests, five successful CI workflows |
 | Broker restart | PR #16; dedicated broker recovery workflow passed at 4f864dc6 |
 | HTTP metrics | PR #17 and #22; operator isolation passed |
-| Consensus | PR #18; quorum recovery passed
+| Consensus | PR #18; quorum recovery passed |
 | Structured tracing | PR #20 and #28; trace hierarchy passed |
-| Live collection | PR #29; collector outage recovery passed | |
+| Live collection | PR #29; collector outage recovery passed |
 
-Run `python -m unittest discover -s tests -v` from the root. For the broker and consensus experiments use the commands documented in their respective PRs . Each experiment has its own acceptance boundary; the saga and replica harnesses are not wired into the order API. The etcd cluster is a separate consensus experiment, not the database's replication mechanism.
+Run `python -m unittest discover -s tests -v` from the root. For the broker and consensus experiments use the commands documented in their respective PRs. Each experiment has its own acceptance boundary; the saga and replica harnesses are not wired into the order API. The etcd cluster is a separate consensus experiment, not the database's replication mechanism.
 
 ## Verified baseline
 
