@@ -1,0 +1,9 @@
+# Resilience acceptance
+
+Run from the repository root:
+
+```sh
+python -m unittest discover -s tests -p test_recovery_acceptance.py -v
+```
+
+Synthetic clock tests verify cooldown rejection, failed probe renewal, successful reset and invalid policy rejection. Two tests passed locally against the retrieved main-branch breaker source (blob e4e7c3e95d19814ec9c25913ff7781a8214ecc70). Full repository CI remains required. The breaker is single-threaded; these tests do not establish concurrent admission guarantees. Related: #3.
