@@ -10,12 +10,18 @@ class Principal:
     subject: str
     scopes: frozenset
 
+def matches_owner(tenant, subject, record):
+    """Match identity only. Callers must separately enforce required scopes."""
+    return bool(tenant and subject and record.get("tenant") == tenant
+                and record.get("owner") == subject)
+
+
 def authorize_object(principal, record, scope):
     """Deny by default; principal must come from verified authentication."""
     return bool(principal.tenant and principal.subject and
                 scope in principal.scopes and
-                record.get("tenant") == principal.tenant and
-                record.get("owner") == principal.subject)
+                matches_owner(principal.tenant, principal.subject, record))
+
 
 def render_text(value):
     """HTML text context only; not JavaScript, CSS or URL contexts."""
