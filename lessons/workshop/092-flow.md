@@ -66,5 +66,5 @@ Compute average work in progress from item residence times in a fully observed i
 
     >>> visits = [(0,4),(1,5),(2,3)]
     >>> area = sum(end-start for start,end in visits)
-    >>> area/5, len(visits)/5*(area/len(visits))
-    (1.8, 1.7999999999999998)
+    >>> area/5, round(len(visits)/5*(area/len(visits)), 3)
+    (1.8, 1.8)
