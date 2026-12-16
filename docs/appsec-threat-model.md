@@ -25,4 +25,11 @@ High: retrieval tenant identity is caller-supplied; require verified identity at
 SAST: Bandit or Semgrep; SCA: pip-audit and SBOM; secrets: Gitleaks; DAST: OWASP ZAP against disposable localhost test deployment only. Triage by exploitability, exposure, data impact and confidence; assign owner, deadline and regression test. Tool execution not claimed until verified.
 
 ## Follow-up review
-Approval now binds request ID, tool and booking ID; regression test rejects changed booking arguments. Expiry, identity binding, atomic one-time consumption and trusted approval storage remain open. This is an AI-assisted review, not independent human sign-off.
+
+The proposal policy binds request ID, tool and booking ID. The separate
+[approval store](../lab/approvals.py) checks actor, tenant, tool, target and
+expiry in the same transaction that consumes a grant. The
+[approval experiments](../lessons/approvals/README.md) cover type coercion,
+scope changes, deadline expiry and concurrent use. The caller must authenticate
+the principal and protect the database. Atomic consumption does not make an
+external action atomic. Independent review remains pending.

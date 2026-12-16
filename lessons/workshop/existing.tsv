@@ -1,0 +1,36 @@
+001	Normalize	test_retrieval_lessons.Lessons.test_normalize
+002	Windows	test_retrieval_lessons.Lessons.test_windows
+003	Postings	test_retrieval_lessons.Lessons.test_postings
+004	BM25 ranking	test_retrieval_lessons.Lessons.test_bm25
+005	Representation	test_retrieval_lessons.Lessons.test_representation
+006	Exact	test_retrieval_lessons.Lessons.test_exact
+007	ANN candidate recall	test_retrieval_lessons.Lessons.test_ann
+008	Two-tower scoring	test_retrieval_lessons.Lessons.test_towers
+009	Expansion	test_retrieval_lessons.Lessons.test_expansion
+010	Fusion	test_retrieval_lessons.Lessons.test_fusion
+011	Rerank	test_retrieval_lessons.Lessons.test_rerank
+012	Diversity	test_retrieval_lessons.Lessons.test_diversity
+013	Metrics	test_retrieval_lessons.Lessons.test_metrics
+014	Benchmark	test_retrieval_lessons.Lessons.test_benchmark
+015	Isolation	test_retrieval_lessons.Lessons.test_isolation
+016	Serving	test_retrieval_lessons.Lessons.test_serving
+017	Approval expiry	test_approval_lessons.ApprovalLessons.test_expiry
+018	Approval identity types	test_approval_lessons.ApprovalLessons.test_identity_types
+019	Approval scope	test_approval_lessons.ApprovalLessons.test_scope
+020	Approval single winner	test_approval_lessons.ApprovalLessons.test_single_winner
+021	Algorithm cache pressure	test_algorithm_lessons.Algorithms.test_cache_pressure
+022	Algorithm ranges	test_algorithm_lessons.Algorithms.test_ranges
+023	Algorithm routing	test_algorithm_lessons.Algorithms.test_routing
+024	Algorithm tied priorities	test_algorithm_lessons.Algorithms.test_tied_priorities
+025	Persistence compare and swap	test_persistence_lessons.Persistence.test_compare_and_swap
+026	Persistence savepoint	test_persistence_lessons.Persistence.test_savepoint
+027	Persistence snapshot	test_persistence_lessons.Persistence.test_snapshot
+028	Persistence writer admission	test_persistence_lessons.Persistence.test_writer_admission
+029	Rating late correction	test_rating_lessons.Rating.test_late_correction
+030	Rating marginal price	test_rating_lessons.Rating.test_marginal_price
+031	Rating tariff migration	test_rating_lessons.Rating.test_tariff_migration
+032	Rating window reset	test_rating_lessons.Rating.test_window_reset
+033	Reliability backoff	test_reliability_lessons.Reliability.test_backoff
+034	Reliability error budget	test_reliability_lessons.Reliability.test_error_budget
+035	Reliability partition	test_reliability_lessons.Reliability.test_partition
+036	Reliability quorum latency	test_reliability_lessons.Reliability.test_quorum_latency

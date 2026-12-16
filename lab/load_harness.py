@@ -41,6 +41,24 @@ def run(count=100, workers=4):
         times = sorted(t for _, t in results)
         return dict(accepted=accepted, duplicates=len(results)-accepted, balances=balances, entries=rows, operations_per_second=len(results)/elapsed, **{f'p{p}_ms': times[ceil(len(times)*p/100)-1] for p in (50,95,99)})
 
-if __name__ == '__main__':
+def main(argv=None):
+    import argparse
     import json
-    print(json.dumps(run(), indent=2))
+    import platform
+    import sqlite3
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--count', type=int, default=100)
+    parser.add_argument('--workers', type=int, default=4)
+    args = parser.parse_args(argv)
+    try:
+        result = run(args.count, args.workers)
+    except ValueError as exc:
+        parser.error(str(exc))
+    result.update(count=args.count, workers=args.workers,
+                  python=platform.python_version(), sqlite=sqlite3.sqlite_version,
+                  platform=platform.platform())
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == '__main__':
+    main()

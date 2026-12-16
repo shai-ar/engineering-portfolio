@@ -1,8 +1,26 @@
 # Engineering Intelligence Lab
 
-Independent engineering study portfolio, spanning algorithms, enterprise systems and AI. Educational prototypes, not production deployments.
+Personal engineering portfolio maintained by [Shailesh Arora](https://github.com/shai-ar).
+Rights in original contributions are reserved as described in the
+[rights and attribution notice](NOTICE.md). The reference implementations
+use synthetic data for education and review.
 
-## Implemented source (CI verified at commit 7745475)
+## Engineering workshop
+
+The [curriculum](lessons/workshop/README.md) contains 150 required exercises
+across twelve subjects and 31 electives. Run from this directory with Python
+3.11 or later and SQLite.
+
+```sh
+python -m lessons.workshop list
+python -m lessons.workshop core
+python -m lessons.workshop all
+bash scripts/acceptance.sh
+```
+
+[Review findings](docs/review-log.md) · [Acceptance procedure](docs/integrated-acceptance.md) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
+
+## Selected implementations
 
 | Module | Capabilities |
 |---|---|
@@ -25,7 +43,7 @@ python -m unittest discover -s tests -v
 - [Security policy](SECURITY.md) and [Technical review findings](docs/review-log.md)
 - [Successful regression CI run](https://github.com/shai-ar/engineering-portfolio/actions/runs/48203120729)
 
-## Roadmap (not implemented)
+## Further study
 
 Advanced algorithms, storage engines, distributed scheduling, API gateways, event-driven commerce, cloud infrastructure, streaming data, ML, hybrid RAG, MCP agents, transformers and inference engines.
 
@@ -69,12 +87,12 @@ See the [engineering approach and decision matrix](docs/engineering-approach.md)
 
 ### Lesson 002 — Versioned event contracts and durable replay
 
-[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. Under review, not merged or deployed. Five PR workflows passed at `b46dc85c10103c1a19e479c5facf200e96e85449` ([regression run](https://github.com/shai-ar/engineering-portfolio/actions/runs/48750762869)); subsequent revisions require CI. Run `python -m unittest discover -s tests -v`.
+[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. The baseline merged in [3b33c63](https://github.com/shai-ar/engineering-portfolio/commit/3b33c634e4f3e74f246ef49083397cae26f6bab2). The [crash recovery extension](https://github.com/shai-ar/engineering-portfolio/pull/48) has separate review evidence.
 
 
 ### Network resilience extension
 
-[HTTP replica disconnection and state repair](lessons/003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Review: [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). CI and merge pending; not a consensus or production deployment claim.
+[HTTP replica disconnection and state repair](lessons/003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Merged in [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). The experiment covers loopback transport. It does not establish consensus or production readiness.
 
 ## Enterprise resilience architecture
 
