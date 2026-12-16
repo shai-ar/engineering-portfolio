@@ -29,6 +29,8 @@ A token bucket admits bursts up to its capacity and refills at a fixed rate. Wit
 
 ## Finding triage and remediation
 
+[Check compatibility against the original vulnerability management project](travel.md#reproduce-the-checks) with a synthetic travel report.
+
 The [finding tests](../tests/test_findings.py) distinguish three views of scanner data. Choose the view before comparing records.
 
 | Function | Identity and behavior |
