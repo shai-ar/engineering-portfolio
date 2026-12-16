@@ -1,10 +1,11 @@
 # Engineering workshop
 
-Run any of the 251 exercises from the repository root with Python 3.11+ and
+Run any of the 263 exercises from the repository root with Python 3.11+ and
 SQLite. Each uses synthetic data and runs offline. No package install is required.
 
 ```sh
 python -m lessons.workshop list
+python -m lessons.workshop ai-essentials
 python -m lessons.workshop 043
 python -m lessons.workshop core
 python -m lessons.workshop all
@@ -18,13 +19,13 @@ Remove the reverse edge in a scratch copy and compare the schedule.
 The three-digit numbers are local to this workshop. They leave the existing
 portfolio lesson numbers unchanged. Exercises 001–036 run the original test
 methods mapped in [existing.tsv](existing.tsv). The first 16 also have JSON
-demos in the retrieval lab. For 037–251 the Python prompts and expected output
+demos in the retrieval lab. For 037–263 the Python prompts and expected output
 in each section form one executable example. Each starts with a fresh namespace.
 
 ## Required curriculum
 
 The core command runs 150 exercises across twelve modules. The all command
-also runs 101 electives, including 70 fundamentals exercises. Use the same
+also runs 113 electives, including 70 fundamentals exercises and 12 on software essentials for AI systems. Use the same
 three-digit command for any row. The [assignment file](core.tsv) is checked
 for quotas, duplicate assignments and missing IDs during test discovery.
 Independent review of the objectives and evidence is still required.
@@ -113,6 +114,17 @@ constant amortized insertion cost. Each ID runs independently.
 | 237–241 | [Vectors and matrices](237-vectors-and-matrices.md) |
 | 242–246 | [Stacks and queues](242-stacks-and-queues.md) |
 | 247–251 | [Algorithm costs](247-algorithm-costs.md) |
+
+## Software essentials for AI systems
+
+Run `python -m lessons.workshop ai-essentials` for the complete track or use one ID.
+The [learning path](../README.md#software-essentials-for-ai-systems) follows a synthetic ticket router from input validation to a release decision. Model responses are fixed fixtures. The tests evaluate software behavior, not model quality.
+
+| IDs | Topic |
+|---|---|
+| 252–255 | [Model contracts](252-model-contracts.md) |
+| 256–259 | [Inference reliability](256-inference-reliability.md) |
+| 260–263 | [Evaluation and release decisions](260-evaluation-decisions.md) |
 
 ## Verification
 
