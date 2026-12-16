@@ -16,6 +16,15 @@ Reject overflow without displacing queued work. Increase capacity by one to admi
     ...     print(error,q.get(),q.get())
     queue full a b
 
+A FIFO keeps admission predictable at the cost of rejecting bursts. A drained queue cannot produce an extra job.
+
+    >>> try:
+    ...     _ = q.get()
+    ... except IndexError:
+    ...     print("rejected")
+    rejected
+
+
 ## 093 Bulkhead cleanup
 
 Exhaust a one-slot pool and verify release during exception unwinding. Try separate pools for independent workloads.
@@ -30,6 +39,15 @@ Exhaust a one-slot pool and verify release during exception unwinding. Try separ
     ...         print(error,'then admitted')
     capacity exhausted then admitted
 
+A semaphore reserves local capacity without queueing. It cannot provide fairness across processes and rejects nonpositive pool sizes.
+
+    >>> try:
+    ...     _ = Bulkhead(0)
+    ... except ValueError:
+    ...     print("rejected")
+    rejected
+
+
 ## 094 Token refill
 
 Simulate burst capacity and elapsed-time refill. An idle interval cannot accumulate more tokens than capacity.
@@ -43,6 +61,12 @@ Simulate burst capacity and elapsed-time refill. An idle interval cannot accumul
     ...         admitted.append(t)
     >>> admitted
     [0, 0, 1, 7, 7]
+
+A capped bucket admits bursts with constant state. Time must be monotonic. The long idle period cannot fund three simultaneous admissions.
+
+    >>> admitted.count(7)>2
+    False
+
 
 ## 095 Fair rotation
 
@@ -60,6 +84,12 @@ Take one job per nonempty stream per round. Compare with draining the longest st
     >>> ''.join(output)
     'aXbYc'
 
+A deque rotates sources without preloading their items. One blocking iterator can still stall the whole scheduler. The long source cannot monopolize the first round.
+
+    >>> output[:2]==['a','b']
+    False
+
+
 ## 096 Queue occupancy
 
 Compute average work in progress from item residence times in a fully observed interval. For overlapping intervals occupancy can exceed one.
@@ -68,3 +98,8 @@ Compute average work in progress from item residence times in a fully observed i
     >>> area = sum(end-start for start,end in visits)
     >>> area/5, round(len(visits)/5*(area/len(visits)), 3)
     (1.8, 1.8)
+
+A residence-time sum avoids polling but assumes complete intervals. Ignoring overlap would wrongly cap occupancy at one.
+
+    >>> area<=5
+    False
