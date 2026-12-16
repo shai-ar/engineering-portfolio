@@ -23,26 +23,29 @@ in each section form one executable example. Each starts with a fresh namespace.
 
 ## Required curriculum
 
-The core command runs 150 exercises across twelve subjects. The all command
+The core command runs 150 exercises across twelve modules. The all command
 also runs 31 electives retained under their original IDs. Use the same
 three-digit command for any row. The [assignment file](core.tsv) is checked
 for quotas, duplicate assignments and missing IDs during test discovery.
 Independent review of the objectives and evidence is still required.
 
-| Subject | Required | IDs |
+Run `python -m lessons.workshop modules` to list the modules. Use a code such as
+`python -m lessons.workshop M04` to run one module. See the [module guide](../../docs/modules.md) for naming and extension rules.
+
+| Module | Required | IDs |
 |---|---:|---|
-| Computational foundations | 12 | 021-024, 037-044 |
-| Systems programming | 10 | 057-061, 097-101 |
-| Software design | 12 | 142-146, 151-157 |
-| Databases | 12 | 025-028, 072-079 |
-| API and integration | 14 | 062-066, 082-086, 158-161 |
-| Distributed systems | 14 | 035-036, 087-091, 162-168 |
-| Data engineering | 12 | 052-056, 067-068, 117-121 |
-| Platform and reliability | 12 | 033-034, 092-096, 112-116 |
-| Security | 12 | 017-020, 102-106, 169-171 |
-| Architecture | 10 | 172-181 |
-| AI, retrieval and agents | 16 | 001-016 |
-| Applied research | 14 | 029-032, 122-126, 132-136 |
+| M01 · Computational foundations | 12 | 021-024, 037-044 |
+| M02 · Systems programming | 10 | 057-061, 097-101 |
+| M03 · Software design | 12 | 142-146, 151-157 |
+| M04 · Database engineering | 12 | 025-028, 072-079 |
+| M05 · API and integration | 14 | 062-066, 082-086, 158-161 |
+| M06 · Distributed systems | 14 | 035-036, 087-091, 162-168 |
+| M07 · Data engineering | 12 | 052-056, 067-068, 117-121 |
+| M08 · Platform and reliability | 12 | 033-034, 092-096, 112-116 |
+| M09 · Security engineering | 12 | 017-020, 102-106, 169-171 |
+| M10 · System architecture | 10 | 172-181 |
+| M11 · Retrieval and agents | 16 | 001-016 |
+| M12 · Applied research | 14 | 029-032, 122-126, 132-136 |
 
 ## All exercises
 

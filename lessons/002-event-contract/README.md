@@ -1,4 +1,4 @@
-# Versioned events and durable replay
+# P002 · Versioned events
 
 [Lessons](../README.md) · [Event contract](../../lab/event_contract.py) · [Replay ledger](../../lab/replay.py) · [Crash test](../../tests/test_replay_crash.py)
 
