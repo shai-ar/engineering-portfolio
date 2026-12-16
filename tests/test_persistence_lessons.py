@@ -29,6 +29,9 @@ class Persistence(unittest.TestCase):
         self.assertEqual(self.quantity(), 5)
         self.writer.execute("UPDATE stock SET qty=4 WHERE sku='red'")
         self.assertEqual(self.quantity(), 5)
+        with self.assertRaises(sqlite3.OperationalError) as error:
+            self.reader.execute("UPDATE stock SET qty=3 WHERE sku='red'")
+        self.assertEqual(error.exception.sqlite_errorcode, sqlite3.SQLITE_BUSY_SNAPSHOT)
         self.reader.commit()
         self.assertEqual(self.quantity(), 4)
 

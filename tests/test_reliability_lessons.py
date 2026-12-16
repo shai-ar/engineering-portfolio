@@ -17,9 +17,12 @@ class Reliability(unittest.TestCase):
         samples = [[2, 4, 8], [2, 4, 800], [2, 400, 800]]
         self.assertEqual([latency_model(row, 2) for row in samples], [4, 4, 400])
         self.assertEqual([latency_model(row, 3) for row in samples], [8, 800, 800])
+        with self.assertRaises(ValueError):
+            latency_model([1, 2], 3)
 
     def test_backoff(self):
         waits = []
+        self.assertEqual(retry(lambda: 42, 1, waits.append), 42)
 
         def timeout():
             raise TimeoutError("synthetic outage")
@@ -28,6 +31,8 @@ class Reliability(unittest.TestCase):
             retry(timeout, attempts=6, sleep=waits.append, jitter=lambda: .25)
         self.assertEqual(waits, [1.25, 2.25, 4.25, 8.25, 8.25])
         self.assertGreater(sum(waits), 20)
+        with self.assertRaises(ValueError):
+            retry(timeout, 0, waits.append)
 
     def test_error_budget(self):
         # Equal failure counts can represent different failure rates.
@@ -36,3 +41,5 @@ class Reliability(unittest.TestCase):
         self.assertAlmostEqual(remaining, 0)
         self.assertAlmostEqual(remaining, error_budget(10000, 10, .999))
         self.assertLess(error_budget(10000, 11, .999), 0)
+        with self.assertRaises(ValueError):
+            error_budget(2, 3, .99)

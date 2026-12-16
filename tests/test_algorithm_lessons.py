@@ -13,6 +13,8 @@ class Algorithms(unittest.TestCase):
         self.assertEqual(shortest_paths(graph, "a"), {"a": 0, "b": 3, "c": 2, "d": 6})
         graph["a"].append(("b", 1))
         self.assertEqual(shortest_paths(graph, "a")["d"], 4)
+        with self.assertRaises(ValueError):
+            shortest_paths({"x": [("y", -1)]}, "x")
 
     def test_tied_priorities(self):
         # Mixed node types cannot be compared to break a heap tie.
@@ -20,6 +22,8 @@ class Algorithms(unittest.TestCase):
         for order in (edges, edges[::-1]):
             graph = {"root": order, 1: [("root", 0)], "one": [(1, 0)]}
             self.assertEqual(shortest_paths(graph, "root"), {"root": 0, 1: 0, "one": 0})
+        with self.assertRaises(ValueError):
+            shortest_paths({"x": [("y", float("nan"))]}, "x")
 
     def test_ranges(self):
         values = [0] * 6
@@ -32,6 +36,8 @@ class Algorithms(unittest.TestCase):
                 for start in range(end + 1):
                     self.assertEqual(tree.prefix(end) - tree.prefix(start),
                                      prefix[end] - prefix[start])
+        with self.assertRaises(IndexError):
+            tree.prefix(7)
 
     def test_cache_pressure(self):
         def misses(capacity):
@@ -46,3 +52,5 @@ class Algorithms(unittest.TestCase):
             return count
 
         self.assertEqual([misses(n) for n in (1, 2, 3)], [9, 9, 3])
+        with self.assertRaises(ValueError):
+            misses(0)

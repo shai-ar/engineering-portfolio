@@ -36,7 +36,9 @@ class ApprovalLessons(unittest.TestCase):
         for ttl in (True, "5", 0, 301, float("nan")):
             with self.assertRaises(ValueError):
                 self.store.issue(*self.fields, ttl=ttl)
+        valid = self.store.issue(*self.fields, ttl=6)
         self.now += 5
+        self.assertTrue(self.store.consume(valid, *self.fields))
         self.assertFalse(self.store.consume(self.key, *self.fields))
 
     def test_single_winner(self):
