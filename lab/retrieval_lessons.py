@@ -117,6 +117,31 @@ LESSONS.update({
 })
 
 
+def serve(tenant, query, k=3):
+    """Caller supplies authenticated scope. Only fixture tenants exist here."""
+    if not isinstance(tenant, str) or tenant not in {"a", "b"}:
+        raise ValueError("unknown tenant")
+    if type(k) is not int or not 1 <= k <= 3:
+        raise ValueError("invalid serving limit")
+    if not isinstance(query, str) or not query.strip() or len(query) > 256:
+        raise ValueError("invalid query")
+    return hybrid(query, tenant)[:k]
+
+
+def rank_loss():
+    truth = {"ledger"}
+    return [evaluate(order, truth) for order in
+            (["ledger", "trace"], ["trace", "ledger"])]
+
+
+LESSONS.update({
+    "metrics": rank_loss,
+    "benchmark": benchmark,
+    "isolation": lambda: {tenant: serve(tenant, "payment") for tenant in ("a", "b")},
+    "serving": lambda: serve("a", "trace payment", 1),
+})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lesson", choices=[*LESSONS, "all"])

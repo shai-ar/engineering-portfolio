@@ -21,3 +21,21 @@ Each command starts with the same synthetic documents and judgments in
 | fusion | Reciprocal rank fusion puts trace first and adds ledger for payment. | Compare each candidate list separately. |
 | rerank | Promote literal phrase matches while preserving other candidates. | Reverse the phrase and compare. |
 | diversity | Collapse two matching circuit windows to one parent alongside trace. | Reduce the window cutoff and check parent coverage. |
+| metrics | Move a hit to second place. Recall stays fixed while reciprocal rank halves. | Cut the list at rank one. |
+| benchmark | Three perfect queries and one empty judgment yield 0.75 macro scores. | Compare averaging over answerable queries only. |
+| isolation | Identical payment queries return disjoint tenant IDs. | Try an unknown scope and expect rejection. |
+| serving | A one-result budget truncates fused results to trace. | Request four results and inspect the rejection. |
+
+## Architecture and boundaries
+
+The caller authenticates the tenant before calling serve. That boundary rejects
+unknown tenants, empty queries, more than 256 characters and limits outside 1–3.
+Both candidate generators scope documents before computing statistics or vectors.
+The demonstration uses fixed public fixtures. The lesson CLI exposes both tenants
+for comparison and must stay offline. It has no authorization middleware.
+
+The vector experiments use hand-built axes and independent encoders with no
+training. Single-bucket pruning illustrates recall loss. It still scans the
+tiny fixture and provides no speed guarantee. A persistent index would need
+tenant-scoped keys, deletion propagation and atomic version swaps. The benchmark
+measures lexical quality only. Keep its judgments separate from training data.

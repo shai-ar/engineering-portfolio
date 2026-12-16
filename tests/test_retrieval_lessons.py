@@ -54,3 +54,40 @@ class Lessons(unittest.TestCase):
         result = examples.LESSONS["diversity"]()
         self.assertEqual(result["windows"].count("retry"), 2)
         self.assertCountEqual(result["parents"], ["retry", "trace"])
+
+    def test_metrics(self):
+        first, second = examples.LESSONS["metrics"]()
+        self.assertEqual(first["recall"], second["recall"])
+        self.assertEqual(second["mrr"], .5)
+        self.assertLess(second["ndcg"], first["ndcg"])
+
+    def test_benchmark(self):
+        report = examples.LESSONS["benchmark"]()
+        self.assertEqual(len(report["queries"]), 4)
+        self.assertEqual(report["macro"]["recall"], .75)
+
+    def test_isolation(self):
+        self.assertEqual(examples.LESSONS["isolation"](),
+                         {"a": ["ledger"], "b": ["private"]})
+        for tenant in ("", "unknown", None, []):
+            with self.assertRaises(ValueError):
+                examples.serve(tenant, "payment")
+
+    def test_serving(self):
+        self.assertEqual(examples.LESSONS["serving"](), ["trace"])
+        for query, limit in [(" ", 1), ("x"*257, 1), ("x", True), ("x", 4)]:
+            with self.assertRaises(ValueError):
+                examples.serve("a", query, limit)
+
+    def test_independent_commands(self):
+        import json
+        import subprocess
+        import sys
+
+        self.assertEqual(len(examples.LESSONS), 16)
+        for name, run in examples.LESSONS.items():
+            with self.subTest(name=name):
+                output = subprocess.check_output(
+                    [sys.executable, "-m", "lab.retrieval_lessons", name],
+                    timeout=10, text=True)
+                self.assertEqual(json.loads(output), {name: json.loads(json.dumps(run()))})
