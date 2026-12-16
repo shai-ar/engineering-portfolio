@@ -1,10 +1,14 @@
 """Thread-safe circuit breaker with an injected monotonic clock."""
+from math import isfinite
 from threading import Lock
 
 
 class Breaker:
     def __init__(self, threshold, cooldown, clock):
-        if threshold < 1 or cooldown <= 0:
+        if (type(threshold) is not int or threshold < 1
+                or type(cooldown) not in (int, float) or cooldown <= 0
+                or (type(cooldown) is float and not isfinite(cooldown))
+                or not callable(clock)):
             raise ValueError("invalid policy")
         self.threshold, self.cooldown, self.clock = threshold, cooldown, clock
         self.failures = 0

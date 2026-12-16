@@ -31,3 +31,14 @@ class RecoveryAcceptance(unittest.TestCase):
         for threshold, cooldown in [(0, 5), (1, 0), (1, -1)]:
             with self.assertRaises(ValueError):
                 Breaker(threshold, cooldown, lambda: 0)
+
+    def test_invalid_policy_types_and_nonfinite_values(self):
+        for threshold, cooldown in [(True, 1), (1.5, 1), (float("nan"), 1),
+                                    (1, True), (1, float("nan")), (1, float("inf")),
+                                    (1, "1"), (1, None)]:
+            with self.subTest(threshold=threshold, cooldown=cooldown):
+                with self.assertRaises(ValueError):
+                    Breaker(threshold, cooldown, lambda: 0)
+        with self.assertRaises(ValueError):
+            Breaker(1, 0.5, None)
+        self.assertEqual(Breaker(1, 0.5, lambda: 0).call(lambda: 42), 42)

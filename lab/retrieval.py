@@ -15,7 +15,17 @@ def search(documents, tenant, query, k=5):
     if (not isinstance(tenant, str) or not tenant.strip() or type(k) is not int
             or not 1 <= k <= 100 or not isinstance(query, str) or len(query) > 4096):
         raise ValueError("invalid query")
-    corpus = [(i, Counter(tokens(t))) for owner,i,t in documents if owner == tenant]
+    # Validate identities before scoring or truncation. Evaluation and fusion
+    # both require each document to occupy at most one position.
+    corpus = []
+    seen = set()
+    for owner, document_id, text in documents:
+        if owner != tenant:
+            continue
+        if document_id in seen:
+            raise ValueError("duplicate document in tenant")
+        seen.add(document_id)
+        corpus.append((document_id, Counter(tokens(text))))
     if not corpus:
         return []
     avg = sum(sum(c.values()) for _,c in corpus) / len(corpus) or 1

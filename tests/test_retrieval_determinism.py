@@ -31,3 +31,13 @@ print(json.dumps(search(docs, 'a', 'alpha beta gamma delta epsilon')))
         expected = search(docs, 'a', 'alpha beta')
         self.assertEqual(expected, search(docs + [('b', '3', 'alpha ' * 100)], 'a', 'alpha beta'))
         self.assertEqual([], search(docs, 'missing', 'alpha'))
+
+    def test_duplicate_identity_rejected_before_ranking(self):
+        docs = [('a', 'id', 'match'), ('a', 'id', 'different')]
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            search(iter(docs), 'a', 'match', k=1)
+
+    def test_duplicate_identity_checks_are_tenant_local(self):
+        local = [('a', 'id', 'match')]
+        foreign = [('b', 'id', 'match'), ('b', 'id', 'match')]
+        self.assertEqual(search(local + foreign, 'a', 'match'), search(local, 'a', 'match'))
