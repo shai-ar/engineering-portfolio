@@ -1,6 +1,6 @@
 # M09 · Security case studies
 
-[Portfolio](../README.md) · [Verification matrix](security-verification.md) · [Security engineering](https://github.com/shai-ar/engineering-intelligence-lab/tree/main/09-security-engineering)
+[Portfolio](../README.md) · [Enterprise case archive](cases/README.md) · [Verification matrix](security-verification.md) · [Security engineering](https://github.com/shai-ar/engineering-intelligence-lab/tree/main/09-security-engineering)
 
 Follow one document through three decisions. Can this caller read it? Is there capacity to accept another request? What evidence would allow a reported problem to close? These independent synthetic examples share policy functions. They do not form a deployed service.
 
@@ -9,6 +9,8 @@ Follow one document through three decisions. Can this caller read it? Is there c
 | [Document ownership and safe rendering](document-security.md) | [Object ownership, encoding and destinations](../lab/appsec.py) | M09 · Security engineering |
 | [API authorization and quotas](../lab/api_policy.py) | The same ownership and scope check, followed separately by local admission | M05 · API and integration |
 | [Finding triage and remediation](../lab/findings.py) | SARIF parsing and highest-severity selection | M07 · Data engineering |
+
+For a related database case, see [Can two guests book the last room?](appsec-threat-model.md#can-two-guests-book-the-last-room) It examines which guarantees survive concurrent retries and where the service must verify identity.
 
 ## Reproduce
 
