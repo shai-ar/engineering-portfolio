@@ -70,6 +70,11 @@ Track visited vertices to terminate even with a back edge. Add a disconnected ve
     >>> sorted(seen)
     [1, 2, 3, 4]
 
+A visited set costs one entry per reachable vertex. Without it, the edge back to 1 could restart the search. Vertex 5 exists but has no incoming path from 1.
+
+    >>> set(graph) - seen
+    {5}
+
 ## 046 Reverse impact analysis
 
 Invert a dependency map to find direct consumers of a failing component. Compare direct impact with transitive reachability.
@@ -77,3 +82,11 @@ Invert a dependency map to find direct consumers of a failing component. Compare
     >>> dependencies = {'api': ['db','cache'], 'worker': ['db'], 'ui': ['api']}
     >>> sorted(k for k,v in dependencies.items() if 'db' in v)
     ['api', 'worker']
+
+A direct scan misses a second wave of failures. Repeating the scan finds the next layer. For many queries, index reverse edges once and track visited consumers.
+
+    >>> direct = {k for k, v in dependencies.items() if 'db' in v}
+    >>> sorted(k for k, v in dependencies.items() if direct.intersection(v))
+    ['ui']
+    >>> 'ui' in direct
+    False

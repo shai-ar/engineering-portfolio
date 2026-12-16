@@ -1,6 +1,6 @@
 # Engineering workshop
 
-Run any of the 181 exercises from the repository root with Python 3.11+ and
+Run any of the 251 exercises from the repository root with Python 3.11+ and
 SQLite. Each uses synthetic data and runs offline. No package install is required.
 
 ```sh
@@ -18,13 +18,13 @@ Remove the reverse edge in a scratch copy and compare the schedule.
 The three-digit numbers are local to this workshop. They leave the existing
 portfolio lesson numbers unchanged. Exercises 001–036 run the original test
 methods mapped in [existing.tsv](existing.tsv). The first 16 also have JSON
-demos in the retrieval lab. For 037–181 the Python prompts and expected output
+demos in the retrieval lab. For 037–251 the Python prompts and expected output
 in each section form one executable example. Each starts with a fresh namespace.
 
 ## Required curriculum
 
 The core command runs 150 exercises across twelve modules. The all command
-also runs 31 electives retained under their original IDs. Use the same
+also runs 101 electives, including 70 fundamentals exercises. Use the same
 three-digit command for any row. The [assignment file](core.tsv) is checked
 for quotas, duplicate assignments and missing IDs during test discovery.
 Independent review of the objectives and evidence is still required.
@@ -88,6 +88,31 @@ Run `python -m lessons.workshop modules` to list the modules. Use a code such as
 | 169–171 | [Defensive access controls](169-security.md) |
 | 172–176 | [Architecture boundaries](172-boundaries.md) |
 | 177–181 | [Architecture sizing and recovery](177-capacity.md) |
+
+## Fundamentals
+
+Run `python -m lessons.workshop fundamentals` for all 70 electives below.
+Start with 182 to see why a negative offset belongs to the previous page.
+Compare 194 with 052 to connect rounding error to streaming averages.
+Finish with 249 and explain why occasional expensive copies can still give
+constant amortized insertion cost. Each ID runs independently.
+
+| IDs | Topic |
+|---|---|
+| 182–186 | [Integer arithmetic](182-integer-arithmetic.md) |
+| 187–191 | [Bits and masks](187-bits-and-masks.md) |
+| 192–196 | [Numerical precision](192-numerical-precision.md) |
+| 197–201 | [Logic and sets](197-logic-and-sets.md) |
+| 202–206 | [Text representation](202-text-representation.md) |
+| 207–211 | [Sequence boundaries](207-sequence-boundaries.md) |
+| 212–216 | [References and mutation](212-references-and-mutation.md) |
+| 217–221 | [Counting and indexing](217-counting-and-indexing.md) |
+| 222–226 | [Ordering and selection](222-ordering-and-selection.md) |
+| 227–231 | [Iteration and streams](227-iteration-and-streams.md) |
+| 232–236 | [Discrete mathematics](232-discrete-mathematics.md) |
+| 237–241 | [Vectors and matrices](237-vectors-and-matrices.md) |
+| 242–246 | [Stacks and queues](242-stacks-and-queues.md) |
+| 247–251 | [Algorithm costs](247-algorithm-costs.md) |
 
 ## Verification
 

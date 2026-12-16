@@ -47,7 +47,7 @@ def suite(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lesson", help="exercise ID, module code, list, modules, core, or all")
+    parser.add_argument("lesson", help="exercise ID, module code, list, modules, fundamentals, core, or all")
     name = parser.parse_args().lesson
     sys.path.insert(0, str(ROOT.parent.parent / "tests"))
     rows = list(catalog())
@@ -60,7 +60,9 @@ def main():
         for module in modules.values():
             print(f"{module.label} ({len(module.ids)} exercises)")
         return
-    if name == "core" or name in modules:
+    if name == "fundamentals":
+        selected = [row for row in rows if "182" <= row[0] <= "251"]
+    elif name == "core" or name in modules:
         groups = modules.values() if name == "core" else [modules[name]]
         by_id = {row[0]: row for row in rows}
         selected = [by_id[i] for module in groups for i in module.ids]
@@ -68,7 +70,7 @@ def main():
         selected = [row for row in rows if name in ("all", row[0])]
     if not selected:
         parser.error("unknown ID, use list to see available lessons")
-    if name not in modules and name not in ("all", "core"):
+    if name not in modules and name not in ("all", "core", "fundamentals"):
         number, title, target, body = selected[0]
         print(number, title, body or target, sep="\n", flush=True)
     result = unittest.TextTestRunner(verbosity=2).run(suite(selected))

@@ -40,15 +40,16 @@ Run `python -m lessons.workshop 007` to check the result. The [retrieval lab](le
 
 ## Run the workshop
 
-The [catalog](lessons/workshop/README.md) maps **150 required exercises** to **12 modules**. Another **31 electives** extend the same collection. Run these commands from the repository root.
+The [catalog](lessons/workshop/README.md) maps **150 required exercises** to **12 modules**. Another **101 electives** extend the same collection. Run these commands from the repository root.
 
 | Command | Scope |
 |---|---|
 | `python -m lessons.workshop modules` | List module codes and exercise counts |
 | `python -m lessons.workshop M04` | Run Database engineering (12 exercises) |
 | `python -m lessons.workshop list` | Find exercises by ID and title |
+| `python -m lessons.workshop fundamentals` | Run [70 fundamentals electives](lessons/workshop/README.md#fundamentals) |
 | `python -m lessons.workshop core` | Run the 150 required exercises |
-| `python -m lessons.workshop all` | Run all 181 exercises, including electives |
+| `python -m lessons.workshop all` | Run all 251 exercises, including electives |
 | `python -m lab.enterprise` | Follow one synthetic order through processing and reconciliation |
 | `python -m lab.resilience_benchmark` | Measure local throughput, latency percentiles and recovery |
 | `bash scripts/acceptance.sh` | Compile, run regression tests and compare retrieval output across hash seeds |
