@@ -46,3 +46,41 @@ class BudgetAcceptance(unittest.TestCase):
         self.assertEqual(budget.remaining(), race["remaining"])
         self.assertEqual(budget.remaining() + outcomes.count("granted") * race["cost"],
                          race["budget"])
+
+    def test_reopen_and_parent_isolation(self):
+        self.assertEqual(Budget(self.path, "a", 5).request("x", 3), "granted")
+        reopened = Budget(self.path, "a", 5)
+        self.assertEqual(reopened.request("x", 3), "duplicate")
+        self.assertEqual(Budget(self.path, "b", 5).request("x", 3), "granted")
+        with self.assertRaises(ValueError):
+            Budget(self.path, "a", 10)
+        self.assertEqual(reopened.remaining(), 2)
+
+    def test_invalid_requests(self):
+        budget = Budget(self.path, "a", 5)
+        for value in (True, 0, -1, 2**63, 1.5, "1"):
+            with self.assertRaises(ValueError):
+                budget.request("q", value)
+        with self.assertRaises(ValueError):
+            budget.request(" ", 1)
+        self.assertEqual(budget.remaining(), 5)
+
+    def test_failed_grant_rolls_back_debit(self):
+        import sqlite3
+        from contextlib import closing
+        budget = Budget(self.path, "a", 5)
+        with closing(sqlite3.connect(self.path)) as db:
+            db.execute("""CREATE TRIGGER fail_grant BEFORE INSERT ON grants
+                          BEGIN SELECT RAISE(ABORT, 'fixture failure'); END""")
+            with self.assertRaises(sqlite3.IntegrityError):
+                budget.request("q", 2)
+            self.assertEqual(budget.remaining(), 5)
+            db.execute("DROP TRIGGER fail_grant")
+        self.assertEqual(budget.request("q", 2), "granted")
+
+    def test_concurrent_replay(self):
+        budget = Budget(self.path, "a", 10)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            outcomes = list(pool.map(lambda _: budget.request("same", 3), range(8)))
+        self.assertCountEqual(outcomes, ["granted"] + ["duplicate"] * 7)
+        self.assertEqual(budget.remaining(), 7)
