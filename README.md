@@ -59,7 +59,7 @@ The [distributed setup](docs/distributed-enterprise.md) uses Docker Compose, Pos
 ## Design and evidence
 
 - **Decisions** · [Engineering tradeoffs](docs/engineering-approach.md) · [Integration alternatives](docs/enterprise-integration.md) · [Product and cloud design](docs/product-engineering.md)
-- **Security** · [Document security](docs/document-security.md) · [Threat model](docs/appsec-threat-model.md) · [Verification matrix](docs/security-verification.md) · [Review findings](docs/review-log.md)
+- **Security** · [Security case studies](docs/security-cases.md) · [Threat model](docs/appsec-threat-model.md) · [Verification matrix](docs/security-verification.md) · [Review findings](docs/review-log.md)
 - **Reproduction** · [Acceptance procedure](docs/integrated-acceptance.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
 
 Results describe controlled experiments. Local timing measurements depend on the host. The examples make no production capacity or deployment claims.
