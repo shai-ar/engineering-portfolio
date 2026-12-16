@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lab import findings
 
-ALLOCATION = "https://github.com/shai-ar/secure-travel-architecture/tree/9d99267cafc558233692a69eaaa83b7bee50522f"
+ALLOCATION = "https://github.com/shai-ar/enterprise-resource-allocation-architecture/tree/9d99267cafc558233692a69eaaa83b7bee50522f"
 TRIAGE = "https://github.com/shai-ar/vulnerability-management/tree/10a7e8e3cf05b1d46a85fc01ce6e4df2ff134425"
 
 
