@@ -12,13 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lab import findings
 
-TRAVEL = "9d99267cafc558233692a69eaaa83b7bee50522f"
-TRIAGE = "10a7e8e3cf05b1d46a85fc01ce6e4df2ff134425"
+TRAVEL = "https://github.com/shai-ar/secure-travel-architecture/tree/9d99267cafc558233692a69eaaa83b7bee50522f"
+TRIAGE = "https://github.com/shai-ar/vulnerability-management/tree/10a7e8e3cf05b1d46a85fc01ce6e4df2ff134425"
 
 
-def reference(directory, project, revision, name):
+def reference(directory, source, name):
     """Load only the reviewed Git blob, without importing a sibling working tree."""
     path = directory / f"{name}.py"
+    project, _, revision = source.rsplit("/", 3)[1:]
+    if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError(f"Expected a full Git commit in {source}")
     repo = ROOT.parent / project
     try:
         path.write_bytes(subprocess.check_output(
@@ -37,10 +40,10 @@ class CaseStudies(unittest.TestCase):
     def setUpClass(cls):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)
-            cls.booking = reference(path, "secure-travel-architecture", TRAVEL, "booking")
-            cls.holds = reference(path, "secure-travel-architecture", TRAVEL, "holds")
-            cls.assets = reference(path, "vulnerability-management", TRIAGE, "findings")
-            cls.sarif = reference(path, "vulnerability-management", TRIAGE, "sarif_ingest")
+            cls.booking = reference(path, TRAVEL, "booking")
+            cls.holds = reference(path, TRAVEL, "holds")
+            cls.assets = reference(path, TRIAGE, "findings")
+            cls.sarif = reference(path, TRIAGE, "sarif_ingest")
 
     def test_booking_replay_and_tenant_isolation(self):
         with tempfile.TemporaryDirectory() as temp:
