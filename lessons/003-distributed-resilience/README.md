@@ -1,4 +1,4 @@
-# Distributed resilience
+# P003 · Distributed resilience
 
 [Lessons](../README.md) · [Architecture](architecture.md) · [Benchmark design](../../docs/resilience-benchmark.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions)
 

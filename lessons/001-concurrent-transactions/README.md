@@ -1,4 +1,4 @@
-# Lesson 001 — Concurrent transactions and idempotency
+# P001 · Concurrent transactions
 
 [Lessons](../README.md) · [Ledger source](../../lab/ledger.py) · [Concurrent tests](../../tests/test_concurrent_ledger.py) · [Issue #1](https://github.com/shai-ar/engineering-portfolio/issues/1)
 

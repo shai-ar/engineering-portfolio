@@ -5,18 +5,15 @@ from pathlib import Path
 import sys
 import unittest
 
+from .modules import load_modules
+
 ROOT = Path(__file__).resolve().parent
 
 
 def core_tracks():
     """Resolve the required curriculum without renumbering earlier exercises."""
-    for row in (ROOT / "core.tsv").read_text().splitlines():
-        subject, quota, ranges = row.split("\t")
-        ids = []
-        for span in ranges.split():
-            first, last = map(int, span.split("-"))
-            ids.extend(f"{i:03}" for i in range(first, last + 1))
-        yield subject, int(quota), ids
+    for module in load_modules().values():
+        yield module.title, len(module.ids), list(module.ids)
 
 
 def catalog():
@@ -50,7 +47,7 @@ def suite(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lesson", help="three-digit ID, list, core, or all")
+    parser.add_argument("lesson", help="exercise ID, module code, list, modules, core, or all")
     name = parser.parse_args().lesson
     sys.path.insert(0, str(ROOT.parent.parent / "tests"))
     rows = list(catalog())
@@ -58,14 +55,20 @@ def main():
         for number, title, *_ in rows:
             print(number, title)
         return
-    if name == "core":
+    modules = load_modules()
+    if name == "modules":
+        for module in modules.values():
+            print(f"{module.label} ({len(module.ids)} exercises)")
+        return
+    if name == "core" or name in modules:
+        groups = modules.values() if name == "core" else [modules[name]]
         by_id = {row[0]: row for row in rows}
-        selected = [by_id[i] for _, _, ids in core_tracks() for i in ids]
+        selected = [by_id[i] for module in groups for i in module.ids]
     else:
         selected = [row for row in rows if name in ("all", row[0])]
     if not selected:
         parser.error("unknown ID, use list to see available lessons")
-    if name not in ("all", "core"):
+    if name not in modules and name not in ("all", "core"):
         number, title, target, body = selected[0]
         print(number, title, body or target, sep="\n", flush=True)
     result = unittest.TextTestRunner(verbosity=2).run(suite(selected))

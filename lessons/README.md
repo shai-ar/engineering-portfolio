@@ -1,6 +1,6 @@
 # Engineering lessons
 
-[Portfolio](../README.md) · [Workshop catalog](workshop/README.md) · [Subject library](https://github.com/shai-ar/engineering-intelligence-lab/blob/main/LIBRARY.md)
+[Portfolio](../README.md) · [Workshop catalog](workshop/README.md) · [Module library](https://github.com/shai-ar/engineering-intelligence-lab/blob/main/LIBRARY.md)
 
 Choose a project below to follow one system through design, failure and recovery. For a smaller exercise, pick an ID from the workshop.
 
@@ -8,9 +8,9 @@ Choose a project below to follow one system through design, failure and recovery
 
 | Guide | Experiment | Evidence to inspect |
 |---|---|---|
-| [Concurrent transactions](001-concurrent-transactions/README.md) | Race independent writers against the same SQLite ledger. | Exactly two balanced postings per accepted transfer. |
-| [Versioned events](002-event-contract/README.md) | Stop a process on either side of a commit and deliver the event again. | Only a previously uncommitted event is accepted again. |
-| [Distributed resilience](003-distributed-resilience/README.md) | Compare retries with breaker admission during an outage. | Downstream attempts, first recovery tick and tail latency. |
+| [P001 · Concurrent transactions](001-concurrent-transactions/README.md) | Race independent writers against the same SQLite ledger. | Exactly two balanced postings per accepted transfer. |
+| [P002 · Versioned events](002-event-contract/README.md) | Stop a process on either side of a commit and deliver the event again. | Only a previously uncommitted event is accepted again. |
+| [P003 · Distributed resilience](003-distributed-resilience/README.md) | Compare retries with breaker admission during an outage. | Downstream attempts, first recovery tick and tail latency. |
 
 ## Workshop paths
 
