@@ -10,6 +10,15 @@ Compare instants after applying offsets. Try removing one offset to observe why 
     >>> datetime.fromisoformat('2026-01-01T01:00+01:00') == datetime.fromisoformat('2026-01-01T00:00Z')
     True
 
+An explicit offset resolves an instant without a timezone database. Comparing it to a naive local time cannot establish ordering.
+
+    >>> try:
+    ...     _ = datetime.fromisoformat('2026-01-01T01:00') < datetime.fromisoformat('2026-01-01T00:00Z')
+    ... except TypeError:
+    ...     print("rejected")
+    rejected
+
+
 ## 068 Repeated wall times
 
 Two local timestamps can have different offsets during a fall transition. Measure elapsed seconds using their absolute instants.
@@ -19,6 +28,12 @@ Two local timestamps can have different offsets during a fall transition. Measur
     >>> b = datetime.fromisoformat('2026-10-25T02:30+01:00')
     >>> (b-a).total_seconds()
     3600.0
+
+Offset arithmetic resolves elapsed time without inferring local calendar rules. Dropping offsets incorrectly collapses the interval.
+
+    >>> (b.replace(tzinfo=None)-a.replace(tzinfo=None)).total_seconds()==3600
+    False
+
 
 ## 069 Month-end schedules
 
