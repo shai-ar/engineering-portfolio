@@ -96,3 +96,32 @@ missing ID, duplicate title or mismatched output fails verification.
 To edit a worked example, keep one numbered heading, an explanation, a prediction
 or variation, and a checked output. Only run examples from trusted revisions.
 Python examples execute with the permissions of your local interpreter.
+
+## Design notes for the original experiments
+
+For 001–016 see the [retrieval contracts](../retrieval/README.md). For each
+row below run `python -m lessons.workshop` followed by its three-digit ID.
+Use the topic links above for the fixtures and expected observations.
+
+| ID | Architecture, tradeoff and limit |
+|---|---|
+| 017 | A trusted clock checks expiry after writer admission. Serialization avoids stale time checks but makes consumption sensitive to lock waits. |
+| 018 | Type checks precede SQLite binding to avoid numeric coercion. Callers must normalize identities explicitly. |
+| 019 | A grant binds all four action fields in one predicate. Exact matching prevents substitution but offers no hierarchy or delegation. |
+| 020 | A conditional delete admits one winner across connections. Subsequent external effects still need idempotency. |
+| 021 | An ordered map promotes cache hits in constant expected time. A working set larger than capacity can evict every next request. |
+| 022 | A Fenwick tree stores partial sums to answer range queries in logarithmic time. Its fixed index range precludes arbitrary insertion. |
+| 023 | Dijkstra relaxation keeps stale heap entries to avoid decrease-key operations. This costs memory and requires nonnegative weights. |
+| 024 | A monotonic serial breaks priority ties without comparing heterogeneous nodes. It does not impose a business priority on equal-cost paths. |
+| 025 | A version predicate detects stale inventory writes without holding a reservation across calls. Retrying requires rechecking the business intent. |
+| 026 | Nested savepoints roll back an optional bundle locally. They cannot compensate an external shipment. |
+| 027 | A WAL snapshot preserves a stable view during writes. Upgrading a stale reader requires a fresh transaction. |
+| 028 | Immediate admission reveals contention before work starts but limits writers to one per database. |
+| 029 | Reprice both quantities under a frozen tariff to compute the delta. Changing tariffs mid-period needs version history. |
+| 030 | Difference adjacent invoice totals to recover marginal prices. Exhaustive probing scales with the range of usage. |
+| 031 | Comparing two charge functions reveals affected cohorts. A finite sample cannot estimate population revenue without usage weights. |
+| 032 | Pool usage before applying tiers to retain a period discount. The aggregation must preserve currency and period boundaries. |
+| 033 | Injected waits isolate retry timing from the OS. Simulated delays exclude service time and real contention. |
+| 034 | Sum remaining failures across windows to preserve denominator weights. This assumes a common target and disjoint requests. |
+| 035 | A shared logical clock simplifies repair after partition but masks real clock drift and can discard concurrent updates. |
+| 036 | The order statistic estimates parallel quorum latency. It excludes coordination overhead, retries and failure detection. |

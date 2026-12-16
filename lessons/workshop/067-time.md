@@ -18,7 +18,6 @@ An explicit offset resolves an instant without a timezone database. Comparing it
     ...     print("rejected")
     rejected
 
-
 ## 068 Repeated wall times
 
 Two local timestamps can have different offsets during a fall transition. Measure elapsed seconds using their absolute instants.
@@ -33,7 +32,6 @@ Offset arithmetic resolves elapsed time without inferring local calendar rules. 
 
     >>> (b.replace(tzinfo=None)-a.replace(tzinfo=None)).total_seconds()==3600
     False
-
 
 ## 069 Month-end schedules
 

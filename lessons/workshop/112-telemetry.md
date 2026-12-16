@@ -18,7 +18,6 @@ Route bucketing keeps counters small but loses per-path diagnosis. The aggregate
     >>> '/items/' in m.render()
     False
 
-
 ## 113 Cumulative duration
 
 Derive mean service time from matching sums and counts. Keep status groups separate when computing means.
@@ -39,7 +38,6 @@ Matching duration and count labels permit a cheap mean but hide tail latency. An
     ...     print("rejected")
     rejected
 
-
 ## 114 Counter resets
 
 Compute increments across a process restart. Assume the new counter starts at zero and the reset is observed.
@@ -54,7 +52,6 @@ Monitoring adjacent samples handles a visible reset but misses traffic between s
     >>> samples[-1]-samples[0]>=0
     False
 
-
 ## 115 Trace format checks
 
 Compare lowercase hexadecimal IDs with truncated and malformed inputs. Passing syntax alone establishes no trust.
@@ -68,20 +65,23 @@ A strict validator filters malformed labels before correlation. It cannot prove 
     >>> valid_trace('')
     False
 
-
 ## 116 Tail latency
 
 Compute nearest-rank percentiles. Explain why a single slow request disappears from p95 for twenty observations.
 
     >>> from math import ceil
     >>> samples = sorted([90]+[2]*19)
-    >>> [samples[ceil(len(samples)*p/100)-1] for p in (50,95,99)]
+    >>> def percentile(values, p):
+    ...     if not values or not 0 < p <= 100:
+    ...         raise ValueError("empty sample or invalid percentile")
+    ...     return sorted(values)[ceil(len(values)*p/100)-1]
+    >>> [percentile(samples, p) for p in (50,95,99)]
     [2, 2, 90]
 
 Sorting provides exact order statistics at the cost of retaining every observation. An empty sample has no percentile.
 
     >>> try:
-    ...     _ = sorted([])[ceil(0*0.95)-1]
-    ... except IndexError:
+    ...     _ = percentile([], 95)
+    ... except ValueError:
     ...     print("rejected")
     rejected

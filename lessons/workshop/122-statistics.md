@@ -6,6 +6,7 @@ Run each example from the root with `python -m lessons.workshop NNN`, replacing 
 
 Compare median and mean under one large outlier. Replace the outlier with a typical observation.
 
+    >>> import statistics
     >>> from statistics import median, mean
     >>> samples = [2,3,3,4,88]
     >>> median(samples), mean(samples)
@@ -15,28 +16,28 @@ The median resists an isolated outlier but sorting is more expensive than stream
 
     >>> try:
     ...     _ = median([])
-    ... except __import__('statistics').StatisticsError:
+    ... except statistics.StatisticsError:
     ...     print("rejected")
     rejected
-
 
 ## 123 Weighted rates
 
 Weight group conversion rates by denominators. Compare the pooled rate with a simple average.
 
     >>> groups = [(1,2),(9,98)]
-    >>> pooled = sum(x for x,n in groups)/sum(n for x,n in groups)
+    >>> def pool(groups):
+    ...     return sum(x for x,n in groups)/sum(n for x,n in groups)
+    >>> pooled = pool(groups)
     >>> pooled, round(sum(x/n for x,n in groups)/len(groups),3)
     (0.1, 0.296)
 
 Pooling preserves total exposure but can obscure subgroup differences. A denominator of zero makes a group rate undefined.
 
     >>> try:
-    ...     _ = sum(x for x,n in groups)/sum(n for x,n in [(0,0)])
+    ...     _ = pool([(0,0)])
     ... except ZeroDivisionError:
     ...     print("rejected")
     rejected
-
 
 ## 124 Median absolute deviation
 
@@ -56,7 +57,6 @@ Two median passes trade memory for robustness. A constant sample produces zero s
     ...     print("rejected")
     rejected
 
-
 ## 125 Conditional probability
 
 Estimate the probability of a real event given an alert. Vary false positives while keeping detected events constant.
@@ -70,11 +70,11 @@ The confusion table needs only counts but discards score information. Interchang
     >>> detected/(detected+false_alarms)==detected/(detected+missed)
     False
 
-
 ## 126 Correlation and shape
 
 Compare a squared relationship with a straight line. Zero linear correlation can coexist with a deterministic relationship.
 
+    >>> import statistics
     >>> from statistics import correlation
     >>> x = [-2,-1,0,1,2]
     >>> round(correlation(x,[v*v for v in x]),5), round(correlation(x,x),5)
@@ -84,6 +84,6 @@ Pearson correlation summarizes a linear trend compactly but requires variation i
 
     >>> try:
     ...     _ = correlation(x,[1]*len(x))
-    ... except __import__('statistics').StatisticsError:
+    ... except statistics.StatisticsError:
     ...     print("rejected")
     rejected

@@ -20,7 +20,6 @@ Ordered mapping simplifies correlation but can delay delivery behind a slow firs
     ...     print("rejected")
     rejected
 
-
 ## 098 Context-local state
 
 Capture a context for deferred work. Changing the caller afterward must leave the captured label intact.
@@ -42,7 +41,6 @@ A copied context decouples task labels without copying mutable values deeply. Re
     ... except LookupError:
     ...     print("rejected")
     rejected
-
 
 ## 099 One-shot notification
 
@@ -66,7 +64,6 @@ An event remembers a signal but cannot count multiple completions. A thread obje
     ...     print("rejected")
     rejected
 
-
 ## 100 Async failure isolation
 
 Gather a successful result alongside a failed task. Convert exceptions into explicit outcomes before consuming results.
@@ -87,7 +84,6 @@ Collecting exceptions preserves good results but leaves error handling to the ca
     ... except TypeError:
     ...     print("rejected")
     rejected
-
 
 ## 101 Concurrent aggregation
 

@@ -16,7 +16,6 @@ Two logarithmic searches avoid a scan. Sorted input is essential and an empty in
     >>> bisect_left(xs, 4) < bisect_right(xs, 4)
     False
 
-
 ## 038 Merging sorted streams
 
 Merge two time-ordered partitions without sorting their concatenation. Try an unsorted input to see the precondition.
@@ -29,7 +28,6 @@ The heap buffers one head per source, trading lower memory for a sorted-input co
 
     >>> list(merge([9,1],[3])) == [1,3,9]
     False
-
 
 ## 039 Selecting a small leaderboard
 
@@ -44,7 +42,6 @@ The bounded heap saves memory for small cutoffs. A zero budget excludes every ca
     >>> nlargest(0,[4,5])
     []
 
-
 ## 040 Adjacent runs
 
 Compress consecutive statuses. The second healthy period must remain distinct from the first.
@@ -57,7 +54,6 @@ The iterator keeps only the active run. It cannot combine separated visits to th
 
     >>> len(list(groupby('UDU'))) == 2
     False
-
 
 ## 041 Gaps in sequence numbers
 

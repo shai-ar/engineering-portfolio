@@ -24,7 +24,6 @@ A FIFO keeps admission predictable at the cost of rejecting bursts. A drained qu
     ...     print("rejected")
     rejected
 
-
 ## 093 Bulkhead cleanup
 
 Exhaust a one-slot pool and verify release during exception unwinding. Try separate pools for independent workloads.
@@ -47,7 +46,6 @@ A semaphore reserves local capacity without queueing. It cannot provide fairness
     ...     print("rejected")
     rejected
 
-
 ## 094 Token refill
 
 Simulate burst capacity and elapsed-time refill. An idle interval cannot accumulate more tokens than capacity.
@@ -66,7 +64,6 @@ A capped bucket admits bursts with constant state. Time must be monotonic. The l
 
     >>> admitted.count(7)>2
     False
-
 
 ## 095 Fair rotation
 
@@ -88,7 +85,6 @@ A deque rotates sources without preloading their items. One blocking iterator ca
 
     >>> output[:2]==['a','b']
     False
-
 
 ## 096 Queue occupancy
 

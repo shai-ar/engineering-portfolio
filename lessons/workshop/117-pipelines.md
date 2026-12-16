@@ -16,7 +16,6 @@ Set comparison ignores field order for a cheap compatibility check. It cannot de
     >>> expected.issubset(received)
     False
 
-
 ## 118 Quarantining invalid rows
 
 Preserve source positions while routing malformed rows away from aggregation. Include a boolean to test strict typing.
@@ -30,7 +29,6 @@ Retaining invalid row positions enables correction but grows with failures. A bo
 
     >>> True in [v for i,v in enumerate(rows) if i not in bad and type(v) is bool]
     False
-
 
 ## 119 Watermark lateness
 
@@ -49,7 +47,6 @@ A single high-water mark costs constant state but can discard useful late arriva
     >>> 6 in late
     False
 
-
 ## 120 Join fanout
 
 A duplicated dimension key multiplies a fact during a join. Compare input and output totals before publishing.
@@ -63,7 +60,6 @@ Nested iteration preserves all matches at quadratic cost. Detect the duplicate d
 
     >>> len(dict(dimension))==len(dimension)
     False
-
 
 ## 121 Stable partitioning
 

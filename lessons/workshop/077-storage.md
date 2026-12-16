@@ -19,7 +19,6 @@ An index on active rows keeps history cheap to store. Ignoring duplicates hides 
     >>> rows.count((1,))>1
     False
 
-
 ## 078 Referential cleanup
 
 Enable foreign keys on the current connection and remove a parent. Compare child counts with enforcement disabled.
@@ -37,7 +36,6 @@ Database-side cascades prevent orphan rows but can amplify writes. A nonzero chi
     >>> count[0]>0
     False
 
-
 ## 079 Keyset pagination
 
 Continue after a compound cursor. A timestamp alone would skip the second item with the same time.
@@ -53,7 +51,6 @@ A compound cursor handles equal timestamps with an index. The earlier boundary r
 
     >>> (3,1) in rows
     False
-
 
 ## 080 Monotone projections
 

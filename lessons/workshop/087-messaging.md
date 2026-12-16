@@ -19,9 +19,11 @@ Force a payload constraint failure. Verify the transaction rolls back the associ
 
 One database transaction avoids a dual-write gap but requires later publishing. A valid payload must commit both records together.
 
-    >>> store = Store(':memory:'); store.create('x','ok'); print([store.db.execute(q).fetchone()[0] for q in ('SELECT count(*) FROM orders','SELECT count(*) FROM outbox')]); store.close()
+    >>> store = Store(':memory:')
+    >>> store.create('x','ok')
+    >>> print([store.db.execute(q).fetchone()[0] for q in ('SELECT count(*) FROM orders','SELECT count(*) FROM outbox')])
     [1, 1]
-
+    >>> store.close()
 
 ## 088 Conflicting messages
 
@@ -40,9 +42,10 @@ Reuse a message identity with different content. Verify a later delivery of the 
 
 Keeping the original payload detects conflicting retries at the cost of storage. The next valid identity must still be consumable.
 
-    >>> store = Store(':memory:'); print(store.consume('other','first')); store.close()
+    >>> store = Store(':memory:')
+    >>> print(store.consume('other','first'))
     True
-
+    >>> store.close()
 
 ## 089 Dead-letter cutover
 
@@ -59,7 +62,6 @@ A fixed attempt budget bounds load but can quarantine transient faults. Reject a
     ... except ValueError:
     ...     print("rejected")
     rejected
-
 
 ## 090 Reverse compensation
 
@@ -79,9 +81,10 @@ Fail the final step and unwind only completed work. Swap the first two steps and
 
 A compensation stack preserves reverse order but loses state on process failure. A successful sequence should leave its effects in place.
 
-    >>> trace.clear(); saga([step('hold')]); print(trace)
+    >>> trace.clear()
+    >>> saga([step('hold')])
+    >>> print(trace)
     ['hold']
-
 
 ## 091 Compensation failure
 
@@ -99,5 +102,6 @@ An undo step can fail independently. Check that earlier cleanup still runs and t
 
 Continuing after a failed undo maximizes cleanup but leaves work for reconciliation. A successful step must never invoke its failing compensation.
 
-    >>> saga([(lambda: cleanup.append('ok'),fail)]); print(cleanup)
+    >>> saga([(lambda: cleanup.append('ok'),fail)])
+    >>> print(cleanup)
     ['released', 'ok']

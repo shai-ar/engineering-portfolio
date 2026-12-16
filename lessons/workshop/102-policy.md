@@ -16,7 +16,6 @@ Binding each record to both principal and tenant limits cross-account access. Th
     >>> authorize_object(p,dict(tenant='a',owner='reader'),'write')
     False
 
-
 ## 103 HTML text output
 
 Encode markup before inserting untrusted text into an HTML text node. Other contexts need their own encoders.
@@ -29,7 +28,6 @@ Output encoding is local to the rendering boundary. It adds characters and canno
 
     >>> '<' in render_text('<note>')
     False
-
 
 ## 104 Destination policy
 
@@ -44,7 +42,6 @@ An exact allowlist is simple to audit but cannot validate DNS resolution. Reject
     >>> allowed_destination('https://other.example.test',{'example.test'})
     False
 
-
 ## 105 Log minimization
 
 Redact an illustrative authorization value before logging. Verify a second pass leaves the result unchanged.
@@ -58,7 +55,6 @@ Pattern redaction is inexpensive and leaves ordinary text intact but misses othe
 
     >>> 'synthetic' in line
     False
-
 
 ## 106 Finding aggregation
 

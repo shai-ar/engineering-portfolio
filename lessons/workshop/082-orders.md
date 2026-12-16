@@ -19,7 +19,6 @@ The adapter centralizes validation at the cost of a fixed two-decimal currency m
     ...     print("rejected")
     rejected
 
-
 ## 083 Schema evolution
 
 Compare legacy money strings with the new integer contract. Use a different currency on one side and check equivalence again.
@@ -36,7 +35,6 @@ Two adapters feed a single immutable event. This keeps downstream logic stable b
     ... except ValueError:
     ...     print("rejected")
     rejected
-
 
 ## 084 Ambiguous fields
 
@@ -55,7 +53,6 @@ Strict rejection removes precedence ambiguity but requires coordinated field mig
     >>> normalize_event({k:v for k,v in event.items() if k!='amount'},tenant='a').amount_minor
     100
 
-
 ## 085 Transport retry policy
 
 Separate transient gateway errors from validation failures. Only replay writes with an idempotency strategy.
@@ -68,7 +65,6 @@ An explicit status set avoids retrying permanent client failures. It does not ac
 
     >>> retryable(400)
     False
-
 
 ## 086 Redelivery after restart
 

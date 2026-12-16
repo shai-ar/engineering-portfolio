@@ -18,7 +18,6 @@ A stateful parser handles escaped delimiters at extra parsing cost. Strict mode 
     ...     print("rejected")
     rejected
 
-
 ## 063 Duplicate JSON members
 
 Preserve pairs before converting to a mapping. Detect duplicates that a last-value parser would hide.
@@ -33,7 +32,6 @@ Retaining the pairs allows duplicate detection but costs another traversal. Comp
     >>> len(json.loads('{"qty":2}',object_pairs_hook=list)) == 1
     True
 
-
 ## 064 Decimal precision
 
 Parse a monetary number without an intermediate binary float. Try converting a float to Decimal after parsing.
@@ -47,7 +45,6 @@ Decimal parsing preserves scale for monetary inputs but needs a rounding policy.
 
     >>> json.loads('0.1')*3 == 0.3
     False
-
 
 ## 065 URL query multiplicity
 
@@ -64,7 +61,6 @@ Grouping keys simplifies lookup but loses interleaving across keys. A strict par
     ... except ValueError:
     ...     print("rejected")
     rejected
-
 
 ## 066 Canonical fixture bytes
 

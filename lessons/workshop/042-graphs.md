@@ -6,6 +6,7 @@ Run each example from the root with `python -m lessons.workshop NNN`, replacing 
 
 A dependency must precede every consumer. Add another dependency to the final target and check the ordering.
 
+    >>> import graphlib
     >>> from graphlib import TopologicalSorter
     >>> tuple(TopologicalSorter({'ship': ['test'], 'test': ['build']}).static_order())
     ('build', 'test', 'ship')
@@ -14,10 +15,9 @@ Topological sorting stores dependencies to avoid repeated scans. A cycle prevent
 
     >>> try:
     ...     _ = list(TopologicalSorter({'a':['a']}).static_order())
-    ... except __import__('graphlib').CycleError:
+    ... except graphlib.CycleError:
     ...     print("rejected")
     rejected
-
 
 ## 043 Detecting a cyclic plan
 
@@ -35,7 +35,6 @@ Cycle detection visits edges before dispatch. It adds startup work but avoids de
 
     >>> TopologicalSorter({'a':['b']}).static_order().__next__()
     'b'
-
 
 ## 044 Parallel build waves
 
@@ -58,7 +57,6 @@ An explicit completion barrier allows parallel work but depends on correct worke
     ... except ValueError:
     ...     print("rejected")
     rejected
-
 
 ## 045 Reachability with cycles
 

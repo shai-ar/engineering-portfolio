@@ -6,41 +6,47 @@ Run each example from the root with `python -m lessons.workshop NNN`, replacing 
 
 Use one accumulator and an observation count. Compare the result to a batch average.
 
-    >>> mean = 0
-    >>> for n,x in enumerate([2,4,9],1):
-    ...     mean += (x-mean)/n
-    >>> mean
+    >>> def online_mean(values):
+    ...     mean = n = 0
+    ...     for n, x in enumerate(values, 1):
+    ...         mean += (x - mean) / n
+    ...     if not n:
+    ...         raise ValueError("empty stream")
+    ...     return mean
+    >>> online_mean([2, 4, 9])
     5.0
 
 A single accumulator saves storage but loses the ability to recompute after corrections. Reject the empty stream rather than invent a mean.
 
     >>> try:
-    ...     _ = __import__('statistics').mean([])
-    ... except __import__('statistics').StatisticsError:
+    ...     _ = online_mean([])
+    ... except ValueError:
     ...     print("rejected")
     rejected
-
 
 ## 053 Sample variance
 
 Accumulate squared deviations around a changing mean. Compare dividing by n with dividing by n minus one.
 
-    >>> mean = m2 = 0
-    >>> for n,x in enumerate([2,4,6],1):
-    ...     d = x-mean
-    ...     mean += d/n
-    ...     m2 += d*(x-mean)
-    >>> m2/(n-1)
+    >>> def sample_variance(values):
+    ...     mean = m2 = n = 0
+    ...     for n, x in enumerate(values, 1):
+    ...         d = x - mean
+    ...         mean += d / n
+    ...         m2 += d * (x - mean)
+    ...     if n < 2:
+    ...         raise ValueError("two readings required")
+    ...     return m2 / (n - 1)
+    >>> sample_variance([2, 4, 6])
     4.0
 
 The online second moment avoids buffering all observations. Sample variance is undefined for a singleton because there are no remaining degrees of freedom.
 
     >>> try:
-    ...     _ = __import__('statistics').variance([3])
-    ... except __import__('statistics').StatisticsError:
+    ...     _ = sample_variance([3])
+    ... except ValueError:
     ...     print("rejected")
     rejected
-
 
 ## 054 Sliding totals
 
@@ -63,7 +69,6 @@ A bounded deque trades memory for constant-time eviction. The first reading must
     >>> totals[-1] == sum([1,3,5,7,9])
     False
 
-
 ## 055 Smoothing a spike
 
 Weight recent measurements more heavily. Change the smoothing coefficient and inspect the decay.
@@ -79,7 +84,6 @@ A recursive filter needs only its last estimate. It dampens noise but lags a sud
 
     >>> max(trace)==8
     False
-
 
 ## 056 Exact histogram merging
 

@@ -17,7 +17,6 @@ Exhaustive enumeration is feasible only for tiny domains. JSON loses tuple ident
     >>> json.loads(json.dumps((1,2)))==(1,2)
     False
 
-
 ## 143 Metamorphic testing
 
 Scale every edge by a positive constant. The shortest distances must scale by the same factor.
@@ -36,7 +35,6 @@ A scaling relation tests many outputs without an exact oracle but assumes valid 
     ...     print("rejected")
     rejected
 
-
 ## 144 Differential testing
 
 Compare an optimized lookup with a simple counting oracle, including duplicate and absent keys.
@@ -51,7 +49,6 @@ A slow independent oracle is useful on small cases but assumes the same ordering
     >>> bisect_left([2,0],1)==sum(x<1 for x in [2,0])
     False
 
-
 ## 145 Boundary mutation
 
 Find the smallest observation distinguishing inclusive and exclusive limits. Check whether typical interior examples notice the change.
@@ -65,7 +62,6 @@ A seeded defect probes sensitivity to boundary mistakes but says little about un
 
     >>> any(baseline(x)!=mutant(x) for x in (9,11))
     False
-
 
 ## 146 Injected dependency failure
 

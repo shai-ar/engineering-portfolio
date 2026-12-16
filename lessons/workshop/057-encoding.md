@@ -18,7 +18,6 @@ A fixed header is cheap to decode but cannot represent larger lengths. Reject ov
     ...     print("rejected")
     rejected
 
-
 ## 058 Partial frames
 
 Only consume a length-prefixed frame once every payload byte arrives. Preserve the remaining bytes for the next frame.
@@ -36,7 +35,6 @@ The parser retains the incomplete tail for the next read. Copying is simple but 
     >>> frame(b'\x01')
     (None, b'\x01')
 
-
 ## 059 Split Unicode characters
 
 Feed a multibyte character across chunk boundaries. An incremental decoder buffers incomplete code points.
@@ -53,7 +51,6 @@ Decoder state bridges reads without reprocessing earlier bytes. A truncated fina
     ... except UnicodeDecodeError:
     ...     print("rejected")
     rejected
-
 
 ## 060 Shared buffer views
 
@@ -73,7 +70,6 @@ A view avoids copying but shares lifetime and prevents resizing the backing arra
     ... except BufferError:
     ...     print("rejected")
     rejected
-
 
 ## 061 Transmission checksums
 

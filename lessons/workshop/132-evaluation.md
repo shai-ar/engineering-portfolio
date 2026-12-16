@@ -17,7 +17,6 @@ A threshold compresses cost policy into one decision but depends on the assumed 
     >>> cost(0.7)<=1
     False
 
-
 ## 133 Brier score
 
 Measure squared probability error. Two classifiers can make identical binary decisions with different scores.
@@ -35,7 +34,6 @@ A squared loss penalizes overconfidence with a simple average. It needs aligned 
     ...     print("rejected")
     rejected
 
-
 ## 134 Calibration buckets
 
 Compare mean probability and observed frequency for a group of similar forecasts. Add more outcomes and recompute.
@@ -50,7 +48,6 @@ Bucket summaries reduce variance but can hide within-bin differences. This fixtu
     >>> abs(mean(predictions)-mean(outcomes))<=0.1
     False
 
-
 ## 135 Pairwise AUC
 
 Count correctly ordered positive-negative pairs, giving tied scores half credit. This direct implementation is quadratic.
@@ -64,7 +61,6 @@ Enumerating all pairs simplifies auditing tie credit but scales poorly. Inverted
 
     >>> sum((p>n)+0.5*(p==n) for p in [0.1] for n in [0.8])
     0.0
-
 
 ## 136 Majority baseline
 
