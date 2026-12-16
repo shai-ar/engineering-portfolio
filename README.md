@@ -1,99 +1,66 @@
-# Engineering Intelligence Lab
+# Engineering Portfolio
 
-Personal engineering portfolio maintained by [Shailesh Arora](https://github.com/shai-ar).
-Rights in original contributions are reserved as described in the
-[rights and attribution notice](NOTICE.md). The reference implementations
-use synthetic data for education and review.
+[![Regression checks](https://github.com/shai-ar/engineering-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-portfolio/actions/workflows/ci.yml)
+[![Distributed integration](https://github.com/shai-ar/engineering-portfolio/actions/workflows/distributed.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-portfolio/actions/workflows/distributed.yml)
+[![Security analysis](https://github.com/shai-ar/engineering-portfolio/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/shai-ar/engineering-portfolio/actions/workflows/security.yml)
 
-## Engineering workshop
+What happens when an order arrives twice, a worker exits during a commit, or a search index misses a relevant document? These Python and SQL experiments use synthetic data to reproduce each failure and test the recovery path.
 
-The [curriculum](lessons/workshop/README.md) contains 150 required exercises
-across twelve subjects and 31 electives. Run from this directory with Python
-3.11 or later and SQLite.
+**[Workshop](lessons/workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
+
+## Run your first experiment
+
+Use Python 3.11 or later with SQLite. The offline workshop uses the standard library and needs no credentials.
 
 ```sh
-python -m lessons.workshop list
-python -m lessons.workshop core
-python -m lessons.workshop all
-bash scripts/acceptance.sh
+git clone https://github.com/shai-ar/engineering-portfolio.git
+cd engineering-portfolio
+python -m lab.retrieval_lessons ann
 ```
 
-[Review findings](docs/review-log.md) · [Acceptance procedure](docs/integrated-acceptance.md) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
+The query **payment outage** matches two documents in an exhaustive search. Probing just one topic bucket returns only one.
 
-## Selected implementations
+| Search | Returned IDs | Recall against exhaustive search |
+|---|---|---:|
+| Exhaustive | `ledger`, `retry` | 100% |
+| Single bucket | `ledger` | 50% |
 
-| Module | Capabilities |
+Run `python -m lessons.workshop 007` to check the result. The [retrieval lab](lessons/retrieval/README.md) explains the hand-built vectors and why this example measures recall without establishing a speed advantage.
+
+## Explore the projects
+
+| Question | Implementation | What to check |
+|---|---|---|
+| Can two clients debit the same transfer twice? | [SQLite ledger](lab/ledger.py) | [Concurrent transfers and rollback](lessons/001-concurrent-transactions/README.md) |
+| What survives a crash at commit time? | [Event ledger](lab/replay.py) | [Cross-version replay](lessons/002-event-contract/README.md) |
+| When should a service retry? | [Circuit breaker](lab/resilience.py) | [Workload and recovery benchmark](docs/resilience-benchmark.md) |
+| Can a second caller consume the same approval? | [Approval store](lab/approvals.py) | [Identity, expiry and concurrency](lessons/approvals/README.md) |
+| How does an order reach a reporting view? | [API](distributed/app.py) and [worker](distributed/worker.py) | [Broker recovery and tracing](lessons/003-distributed-resilience/README.md) |
+| How does a coordinator handle a failed worker? | [Offline hub](ai_lab/hub.py) | [Authorization and partial results](ai_lab/README.md) |
+
+## Run the workshop
+
+The [catalog](lessons/workshop/README.md) maps **150 required exercises** to **12 subjects**. Another **31 electives** extend the same collection. Run these commands from the repository root.
+
+| Command | Scope |
 |---|---|
-| [Algorithms](lab/algorithms.py) | Dijkstra, Fenwick tree, bounded LRU |
-| [Ledger](lab/ledger.py) | SQLite atomic double-entry transfers, idempotency |
-| [Retrieval](lab/retrieval.py) | Tenant-scoped BM25 lexical search |
-| [Tests](tests/test_lab.py) | Five regression test cases |
-| [Architecture](docs/architecture.md) | Threat model, limitations, scale-out decisions |
+| `python -m lessons.workshop list` | Find exercises by ID and title |
+| `python -m lessons.workshop core` | Run the 150 required exercises |
+| `python -m lessons.workshop all` | Run all 181 exercises, including electives |
+| `python -m lab.enterprise` | Follow one synthetic order through processing and reconciliation |
+| `python -m lab.resilience_benchmark` | Measure local throughput, latency percentiles and recovery |
+| `bash scripts/acceptance.sh` | Compile, run regression tests and compare retrieval output across hash seeds |
 
-Python 3.11+, no third-party dependencies. From repository root:
+The [distributed setup](docs/distributed-enterprise.md) uses Docker Compose, PostgreSQL and RabbitMQ. Its optional local model requires a separate download. The [architecture guide](lessons/003-distributed-resilience/architecture.md) distinguishes the connected services from standalone simulations.
 
-```sh
-python -m unittest discover -s tests -v
-```
+## Design and evidence
 
-## Enterprise integration and security
+- **Decisions** · [Engineering tradeoffs](docs/engineering-approach.md) · [Integration alternatives](docs/enterprise-integration.md) · [Product and cloud design](docs/product-engineering.md)
+- **Security** · [Threat model](docs/appsec-threat-model.md) · [Verification matrix](docs/security-verification.md) · [Review findings](docs/review-log.md)
+- **Reproduction** · [Acceptance procedure](docs/integrated-acceptance.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
 
-- [Canonical order mapping](lab/integration.py) and [integration tests](tests/test_integration.py)
-- [MuleSoft and Boomi reference architecture](docs/enterprise-integration.md) (design only; vendor runtimes not deployed)
-- [Security policy](SECURITY.md) and [Technical review findings](docs/review-log.md)
-- [Successful regression CI run](https://github.com/shai-ar/engineering-portfolio/actions/runs/48203120729)
+Results describe controlled experiments. Local timing measurements depend on the host. The examples make no production capacity or deployment claims.
 
-## Further study
+---
 
-Advanced algorithms, storage engines, distributed scheduling, API gateways, event-driven commerce, cloud infrastructure, streaming data, ML, hybrid RAG, MCP agents, transformers and inference engines.
-
-## Quality gates
-
-Correctness, complexity analysis, security, reproducibility, measured latency and throughput, failure recovery and architecture decisions. No production or performance claims without evidence.
-
-## Engineering disciplines and applied research
-
-- [AI engineering and agent orchestration](ai_lab/README.md)
-- [Specification-driven development and AI architecture patterns](https://github.com/shai-ar/ai-engineering-research-lab)
-- [Cloud-native product engineering and revenue management](docs/product-engineering.md)
-- [Usage rating](lab/rating.py) and [resilience patterns](lab/resilience.py)
-- [Application security threat model](docs/appsec-threat-model.md)
-- [Security verification matrix](docs/security-verification.md)
-- [Finding normalization](lab/findings.py) and [approval controls](lab/approvals.py)
-
-## Data engineering research direction
-
-Planned: ingestion contracts, schema evolution, CDC, streaming, batch processing, lakehouse storage, data quality, lineage, orchestration and feature pipelines. Current retrieval module is a lexical search baseline, not a complete data platform.
-
-This repository is a technical knowledge base; personal credentials and career history are outside its scope.
-
-## Engineering methodology and alternatives
-
-See the [engineering approach and decision matrix](docs/engineering-approach.md) for design rationale, competing approaches, validation plans and security boundaries across algorithms, transactions, retrieval, integration, data, reliability, security, AI and cloud. Planned alternatives are not implemented capabilities.
-
-## Rights and responsible contributions
-
-[Rights notice](NOTICE.md) · [Security policy](SECURITY.md) · [Contribution policy](CONTRIBUTING.md). Public viewing and forking rights and existing third-party licenses remain unaffected. Secret audit checks the current checkout, not historical commits.
-
-## Integrated enterprise reference
-
-[Order-to-cash architecture and reproducible workflow](docs/enterprise-reference.md) — run `python -m lab.enterprise`. Synthetic local transaction, event recovery and read-only investigation.
-
-## Independent engineering lessons
-
-[Lesson library](lessons/README.md) · [Concurrent transactions and idempotency](lessons/001-concurrent-transactions/README.md)
-
-[Central engineering curriculum](https://github.com/shai-ar/engineering-intelligence-lab/blob/main/ENGINEERING-CURRICULUM.md)
-
-### Lesson 002 — Versioned event contracts and durable replay
-
-[Lesson and reproducibility instructions](lessons/002-event-contract/README.md) · [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6). SQLite tenant-scoped acceptance and conflicting duplicate detection; not exactly-once external processing. The baseline merged in [3b33c63](https://github.com/shai-ar/engineering-portfolio/commit/3b33c634e4f3e74f246ef49083397cae26f6bab2). The [crash recovery extension](https://github.com/shai-ar/engineering-portfolio/pull/48) has separate review evidence.
-
-
-### Network resilience extension
-
-[HTTP replica disconnection and state repair](lessons/003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Merged in [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). The experiment covers loopback transport. It does not establish consensus or production readiness.
-
-## Enterprise resilience architecture
-
-[Architecture, reproduction and acceptance register](lessons/003-distributed-resilience/architecture.md). Includes merged transactional, network, persistent replica and saga experiments; pending extensions are explicitly tracked.
+Maintained by [Shailesh Arora](https://github.com/shai-ar) · [Rights and attribution](NOTICE.md) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)

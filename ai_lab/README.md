@@ -1,11 +1,20 @@
-# AI Engineering Research Lab — initial module
+# Offline orchestration hub
 
-Run from repository root: python -m ai_lab.demo
-Tests: python -m unittest discover -s tests -v
+[Portfolio](../README.md) · [Hub implementation](hub.py) · [Tests](../tests/test_ai_hub.py) · [Orchestration exercises](../lessons/workshop/107-orchestration.md)
 
-Offline deterministic specialist team, not live LLM agents. Hub authorizes tenant/domain/role combinations, bounds parallelism, aggregates outcomes and redacts exception details. Tenant identity must be authenticated upstream. Thread timeout does not terminate running work; production requires isolated workers and enforced cancellation. Outputs remain untrusted.
+Investigate a synthetic billing discrepancy with three local workers. The hub checks tenant, domain and role permissions before dispatching any work.
 
-## Research tracks
+```sh
+python -m ai_lab.demo
+python -m unittest discover -s tests -p test_ai_hub.py -v
+```
+
+Look for three keyed results. Billing flags duplicate usage, security checks tenant scope, and reliability recommends bounded retries. Completion order may vary.
+
+The workers are deterministic Python functions. Authentication happens upstream. A timeout does not terminate running threads, and callers should treat worker output as untrusted. The tests cover authorization denial, partial failure and successful aggregation.
+
+## Research directions
+
 1. Single-agent loops, structured outputs, model adapters, tool contracts.
 2. Specialist teams, supervisor routing, handoffs, DAGs, fan-out/fan-in, critique and human approval.
 3. Hub/spoke domain isolation, durable queues, idempotency, backpressure, distributed tracing.

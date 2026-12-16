@@ -8,6 +8,8 @@ From the repository root:
 python -m unittest discover -s tests -p test_retrieval_eval.py -v
 ```
 
-Four isolated tests passed locally on December 13, 2026. Full repository CI is a separate gate. This is not a production quality estimate or graded relevance evaluation. Use tenant-scoped judgments and rankings supplied by the caller.
+## Compare multiple queries
 
-Milestone: December 15 retrieval foundations; coordination: #2.
+Run `python -m lab.retrieval_benchmark` to see per-query results and macro averages. Three queries have perfect rankings. A fourth has no relevant document and scores zero by convention. Each macro score is therefore 0.75. The experiment uses binary judgments and a small authorized corpus. It cannot estimate production relevance.
+
+[Retrieval lab](../retrieval/README.md) · [Benchmark design](../../docs/retrieval-benchmark.md)
