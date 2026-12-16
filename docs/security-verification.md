@@ -6,6 +6,7 @@ This is a scoped learning assessment, not ASVS compliance or certification.
 | Control | Evidence | Remaining gap |
 |---|---|---|
 | Object authorization | tests/test_security.py | authenticated HTTP boundary |
+| Document service | [Threats and regression tests](document-security.md) | upstream identity and network enforcement |
 | SQL injection prevention | lab/ledger.py | broader query review |
 | AI approval replay | lab/approvals.py | integration with tool executor and trusted approver authentication |
 | Finding triage | lab/findings.py | CVSS/EPSS and asset context, durable tracking |
