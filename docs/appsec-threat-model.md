@@ -1,11 +1,11 @@
-# Travel reservation reference threat model
+# Resource allocation threat model
 
-[Booking and hold tests](travel.md) cover the SQLite models. The broader service boundaries below describe a design.
+[Booking and hold tests](resource-allocation.md) cover the SQLite models. The broader service boundaries below describe a design.
 
-Independent synthetic scenario; no affiliation with or access to Booking.com systems.
+The reference uses synthetic tenants and capacity pools. A trusted caller supplies identity. The wider design considers integrations across service boundaries.
 
 ## Assets and boundaries
-Customer identity, reservation records, payment references, partner API credentials. Browser -> API gateway -> reservation service -> database; service -> partner connector; retrieved documents -> model -> policy enforcement -> tools. All boundary inputs are untrusted.
+Protect tenant identity, allocation records, capacity balances and connector credentials. Requests cross the gateway, allocation service and storage boundaries. Partner calls and tool proposals require independent authorization. All boundary inputs are untrusted.
 
 ## STRIDE and remediation
 | Threat | Control | Evidence / gap |

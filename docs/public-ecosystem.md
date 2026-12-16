@@ -14,7 +14,7 @@ Engineering Portfolio is the umbrella and learning entry point. The following te
 | [API Security Engineering](https://github.com/shai-ar/api-security-engineering) | API object authorization and admission policy reference | M05, M09; [security cases](security-cases.md) | `python -m unittest discover -v`; [CI](https://github.com/shai-ar/api-security-engineering/actions) |
 | [LLM Security Platform](https://github.com/shai-ar/llm-security-platform) | Tool authorization, budget reservation and untrusted output fixtures | M09, M11 | `python -m unittest discover -v`; [CI](https://github.com/shai-ar/llm-security-platform/actions) |
 | [Vulnerability Management](https://github.com/shai-ar/vulnerability-management) | Scanner finding identity and remediation reference | M07, M09; [shared findings API](../lab/findings.py) | `python -m unittest discover -v`; [CI](https://github.com/shai-ar/vulnerability-management/actions) |
-| [Secure Travel Architecture](https://github.com/shai-ar/secure-travel-architecture) | Reservation and expiry domain invariants | M04, M10; [travel case](travel.md) | `python -m unittest discover -v`; [CI](https://github.com/shai-ar/secure-travel-architecture/actions) |
+| [Enterprise Resource Allocation Architecture](https://github.com/shai-ar/secure-travel-architecture) | Reservation and expiry domain invariants | M04, M10; [allocation case](resource-allocation.md) | `python -m unittest discover -v`; [CI](https://github.com/shai-ar/secure-travel-architecture/actions) |
 | [DevSecOps Platform](https://github.com/shai-ar/devsecops-platform) | Artifact-bound release evidence and fail-closed policy | M08, M09 | `python -m unittest discover -v`; [CI](https://github.com/shai-ar/devsecops-platform/actions) |
 
 Run commands from the respective repository root, following its setup instructions. CI links are navigation, not claims of current passing status. All cases are learning or research references, not production operating history.
@@ -23,7 +23,7 @@ Run commands from the respective repository root, following its setup instructio
 
 - Application/API security: use portfolio shared controls for new portfolio lessons; retain upstream reference provenance and compatibility tests. Do not copy another authorization predicate.
 - Vulnerability management: use portfolio findings API for new lessons; preserve original asset identity semantics and pinned compatibility checks.
-- Travel versus HELIX versus portfolio ledger: compare domain invariants, not interchangeable APIs. Keep distinct reservation, reliability-control-plane and balanced-ledger contracts; share lesson explanations instead of copying transaction code.
+- Resource allocation versus HELIX versus portfolio ledger: compare domain invariants, not interchangeable APIs. Keep distinct reservation, reliability-control-plane and balanced-ledger contracts; share lesson explanations instead of copying transaction code.
 - AI orchestration versus LLM security: orchestration owns execution lifecycle; security owns policy invariants. Approval and budget semantics must be compared before extracting shared code.
 - DevSecOps versus HELIX: scanner evidence and reliability error budgets are distinct release inputs. Compose decisions rather than replace one with the other.
 - Curriculum versus research: link the workshop from module guides; keep upstream investigation records in Open Research. Do not duplicate catalogs or research results.
