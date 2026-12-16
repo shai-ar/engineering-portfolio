@@ -1,11 +1,11 @@
 001	Normalize	test_retrieval_lessons.Lessons.test_normalize
 002	Windows	test_retrieval_lessons.Lessons.test_windows
 003	Postings	test_retrieval_lessons.Lessons.test_postings
-004	Bm25	test_retrieval_lessons.Lessons.test_bm25
+004	BM25 ranking	test_retrieval_lessons.Lessons.test_bm25
 005	Representation	test_retrieval_lessons.Lessons.test_representation
 006	Exact	test_retrieval_lessons.Lessons.test_exact
-007	Ann	test_retrieval_lessons.Lessons.test_ann
-008	Towers	test_retrieval_lessons.Lessons.test_towers
+007	ANN candidate recall	test_retrieval_lessons.Lessons.test_ann
+008	Two-tower scoring	test_retrieval_lessons.Lessons.test_towers
 009	Expansion	test_retrieval_lessons.Lessons.test_expansion
 010	Fusion	test_retrieval_lessons.Lessons.test_fusion
 011	Rerank	test_retrieval_lessons.Lessons.test_rerank

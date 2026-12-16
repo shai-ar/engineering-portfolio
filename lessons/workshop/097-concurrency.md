@@ -18,10 +18,12 @@ Capture a context for deferred work. Changing the caller afterward must leave th
 
     >>> from contextvars import ContextVar, copy_context
     >>> label = ContextVar('label')
-    >>> _ = label.set('first')
+    >>> token = label.set('first')
     >>> snapshot = copy_context()
     >>> _ = label.set('second')
-    >>> label.get(), snapshot.run(label.get)
+    >>> result = label.get(), snapshot.run(label.get)
+    >>> label.reset(token)
+    >>> result
     ('second', 'first')
 
 ## 099 One-shot notification

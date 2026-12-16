@@ -48,5 +48,5 @@ Route keys with a specified digest instead of a process-dependent hash. Change t
     >>> from hashlib import sha256
     >>> def shard(value):
     ...     return int.from_bytes(sha256(value.encode()).digest()[:4],'big')%4
-    >>> [shard(x) for x in ('a','b','a')]
-    [2, 2, 2]
+    >>> [shard(x) for x in ('a','c','a')]
+    [2, 3, 2]

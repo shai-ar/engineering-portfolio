@@ -21,7 +21,6 @@ def catalog():
 
 
 def suite(rows):
-    sys.path.insert(0, str(ROOT.parent.parent / "tests"))
     tests = unittest.TestSuite()
     for number, title, target, body in rows:
         if body is None:
@@ -42,6 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lesson", help="three-digit ID, list, or all")
     name = parser.parse_args().lesson
+    sys.path.insert(0, str(ROOT.parent.parent / "tests"))
     rows = list(catalog())
     if name == "list":
         for number, title, *_ in rows:
@@ -50,9 +50,9 @@ def main():
     selected = [row for row in rows if name in ("all", row[0])]
     if not selected:
         parser.error("unknown ID, use list to see available lessons")
-    for number, title, target, body in selected:
-        if name != "all":
-            print(number, title, body or target, sep="\n", flush=True)
+    if name != "all":
+        number, title, target, body = selected[0]
+        print(number, title, body or target, sep="\n", flush=True)
     result = unittest.TextTestRunner(verbosity=2).run(suite(selected))
     return int(not result.wasSuccessful() or bool(result.skipped))
 
