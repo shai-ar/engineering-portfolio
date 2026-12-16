@@ -8,6 +8,18 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 **[Workshop](lessons/workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
 
+## Enterprise case studies
+
+[Download the searchable HTML edition](https://github.com/shai-ar/engineering-portfolio/raw/refs/heads/gh-pages/index.html) and open it in a browser. Search and filters work offline.
+
+[Browse 90 cases across nine business domains](docs/cases/README.md) by industry or by the authority an agent needs. Each case describes a failure, a design decision and a way to check the result.
+
+| Featured case | Engineering question |
+|---|---|
+| [The last four rooms](docs/cases/travel.md#case-001) | How can 16 concurrent requests produce exactly four bookings? |
+| [A changed beneficiary](docs/cases/payments.md#case-013) | Who can authorize a payment change suggested in a document? |
+| [A research agent exceeds its budget](docs/cases/knowledge.md#case-075) | How can parallel agents share one spending limit? |
+
 ## Run your first experiment
 
 Use Python 3.11 or later with SQLite. The offline workshop uses the standard library and needs no credentials.
