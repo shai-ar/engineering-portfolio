@@ -25,6 +25,12 @@ The breaker makes fewer calls but discovers recovery one tick later. [Concurrent
 
 The second command submits 200 unique transfers twice. Look for 200 accepted transfers, 200 duplicates and 400 entries. It reports throughput and nearest-rank p50, p95 and p99 latency. Compare repeated runs on the same host. The harness supports 1–10,000 transfers and 1–16 workers.
 
+## Compare retry budgets
+
+Run `python -m lab.breaker_experiment` for a second scenario. Both policies now permit up to two attempts per tick for 12 ticks. Two failures at tick 0 open the breaker immediately. The failed probe at tick 3 renews cooldown until tick 6. Both policies recover at tick 6, with 18 backend calls for retries and 9 for the breaker. The breaker rejects five calls before they reach the backend.
+
+Run `python -m lab.breaker_probe` to isolate the [cooldown boundary](../../lab/breaker_probe.README.md). The backend becomes healthy at tick 5 but must wait until tick 6 for the next probe.
+
 ## Choose a failure scenario
 
 | Experiment | Observation |

@@ -25,3 +25,15 @@ class BreakerBoundaryTests(unittest.TestCase):
         self.assertEqual(calls, [0, 3])
         self.assertEqual(breaker.failures, 0)
         self.assertIsNone(breaker.opened)
+
+    def test_probe_timeline(self):
+        from lab.breaker_probe import run
+
+        outcomes = [
+            "backend_failure", "rejected", "rejected", "backend_failure",
+            "rejected", "rejected", "success", "success",
+        ]
+        self.assertEqual(run(), [
+            {"tick": tick, "outcome": outcome}
+            for tick, outcome in enumerate(outcomes)
+        ])
