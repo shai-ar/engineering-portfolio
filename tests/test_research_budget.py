@@ -84,3 +84,14 @@ class BudgetAcceptance(unittest.TestCase):
             outcomes = list(pool.map(lambda _: budget.request("same", 3), range(8)))
         self.assertCountEqual(outcomes, ["granted"] + ["duplicate"] * 7)
         self.assertEqual(budget.remaining(), 7)
+
+    def test_policy_rollout_and_rollback(self):
+        change = json.loads((ROOT / "lessons/004-spec-driven-delivery/change-001.json").read_text())
+        self.assertEqual((change["id"], change["version"], change["cap"]), ("BUD-05", 2, 4))
+        self.assertEqual([step["policy"] for step in change["steps"]], [1, 2, 2, 2, 1, 1])
+        for step in change["steps"]:
+            ledger = Budget(self.path, "canary", change["budget"])
+            with self.subTest(policy=step["policy"], query=step["query"]):
+                decision = ledger.request(step["query"], step["cost"])
+                self.assertEqual(decision, step["decision"])
+                self.assertEqual(ledger.remaining(), step["remaining"])

@@ -1,0 +1,15 @@
+{
+  "id": "BUD-05",
+  "version": 2,
+  "rule": "Limit new grants to four credits during rollout. Replay decisions take precedence. Rolling back must preserve all debits.",
+  "budget": 12,
+  "cap": 4,
+  "steps": [
+    {"policy": 1, "query": "prior", "cost": 5, "decision": "granted", "remaining": 7},
+    {"policy": 2, "query": "prior", "cost": 5, "decision": "duplicate", "remaining": 7},
+    {"policy": 2, "query": "large", "cost": 5, "decision": "over_limit", "remaining": 7},
+    {"policy": 2, "query": "small", "cost": 4, "decision": "granted", "remaining": 3},
+    {"policy": 1, "query": "large", "cost": 5, "decision": "exhausted", "remaining": 3},
+    {"policy": 1, "query": "final", "cost": 3, "decision": "granted", "remaining": 0}
+  ]
+}
