@@ -12,6 +12,12 @@ Weight missed positives more heavily than unnecessary reviews. Compare two cutof
     >>> cost(0.7), cost(0.5)
     (5, 1)
 
+A threshold compresses cost policy into one decision but depends on the assumed loss ratio. A cutoff that misses the expensive positive fails the budget.
+
+    >>> cost(0.7)<=1
+    False
+
+
 ## 133 Brier score
 
 Measure squared probability error. Two classifiers can make identical binary decisions with different scores.
@@ -20,6 +26,15 @@ Measure squared probability error. Two classifiers can make identical binary dec
     ...     return round(sum((p-y)**2 for p,y in zip(probs,[1,0],strict=True))/2,3)
     >>> brier([0.6,0.4]), brier([0.9,0.1])
     (0.16, 0.01)
+
+A squared loss penalizes overconfidence with a simple average. It needs aligned labels and forecasts and cannot identify subgroup drift.
+
+    >>> try:
+    ...     _ = brier([0.3])
+    ... except ValueError:
+    ...     print("rejected")
+    rejected
+
 
 ## 134 Calibration buckets
 
@@ -30,6 +45,12 @@ Compare mean probability and observed frequency for a group of similar forecasts
     >>> mean(predictions), mean(outcomes)
     (0.8, 0.5)
 
+Bucket summaries reduce variance but can hide within-bin differences. This fixture fails a ten percentage point calibration tolerance.
+
+    >>> abs(mean(predictions)-mean(outcomes))<=0.1
+    False
+
+
 ## 135 Pairwise AUC
 
 Count correctly ordered positive-negative pairs, giving tied scores half credit. This direct implementation is quadratic.
@@ -38,6 +59,12 @@ Count correctly ordered positive-negative pairs, giving tied scores half credit.
     >>> credits = [(p>n)+0.5*(p==n) for p in positive for n in negative]
     >>> sum(credits)/len(credits)
     0.875
+
+Enumerating all pairs simplifies auditing tie credit but scales poorly. Inverted rankings must receive no credit.
+
+    >>> sum((p>n)+0.5*(p==n) for p in [0.1] for n in [0.8])
+    0.0
+
 
 ## 136 Majority baseline
 
@@ -48,3 +75,8 @@ Always predict the dominant label. Compare raw accuracy with average per-class r
     >>> recalls = [int(label==0) for label in sorted(set(labels))]
     >>> correct/len(labels), sum(recalls)/len(recalls)
     (0.9, 0.5)
+
+A constant predictor has zero training cost but misses the minority class. Reject it under a minimum per-class recall requirement.
+
+    >>> min(recalls)>=0.5
+    False
