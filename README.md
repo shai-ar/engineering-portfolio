@@ -74,7 +74,7 @@ The [distributed setup](docs/distributed-enterprise.md) uses Docker Compose, Pos
 - **Decisions** · [Engineering tradeoffs](docs/engineering-approach.md) · [Integration alternatives](docs/enterprise-integration.md) · [Product and cloud design](docs/product-engineering.md)
 - **Enterprise architecture** · [Resource allocation](docs/resource-allocation.md) · [Engineering ecosystem](docs/public-ecosystem.md)
 - **Security** · [Security case studies](docs/security-cases.md) · [Threat model](docs/appsec-threat-model.md) · [Verification matrix](docs/security-verification.md) · [Review findings](docs/review-log.md)
-- **Reproduction** · [Acceptance procedure](docs/integrated-acceptance.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
+- **Reproduction** · [Milestones](MILESTONES.md) · [Credential management](docs/credential-management.md) · [Acceptance procedure](docs/integrated-acceptance.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
 
 Results describe controlled experiments. Local timing measurements depend on the host. The examples make no production capacity or deployment claims.
 

@@ -15,3 +15,9 @@ The trusted issuer authenticates identities and controls the clock. SQLite seria
 the expiry check. This trades writer concurrency for a simple decision boundary. A downstream
 operation needs separate idempotency and recovery if a process exits after consumption.
 Protect the database as sensitive state. Only use generated fixtures in these examples.
+
+## Extending consumption to a durable queue
+
+The [companion AI lab experiment](https://github.com/shai-ar/ai-engineering-research-lab/pull/10) consumes a context-bound grant and inserts a queue record in one SQLite transaction. That closes the gap between consumption and enqueueing. A worker still needs an idempotent downstream operation if it exits after delivery.
+
+The [specification checks](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768023), [security verification](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768013) and [secret audit](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768020) cover [the tested revision](https://github.com/shai-ar/ai-engineering-research-lab/commit/988ae575b8a36860dbde5a5d31ffeb29b669e80c). To reproduce in that repository at that revision, install its dependencies with `python -m pip install -r requirements-ai.txt` and run `python -m unittest discover -s tests -v`. The [merge commit](https://github.com/shai-ar/ai-engineering-research-lab/commit/035145fd4cb007480d97285263ce07fc31b45512) is recorded separately.
