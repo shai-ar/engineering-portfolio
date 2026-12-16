@@ -39,3 +39,57 @@ training. Single-bucket pruning illustrates recall loss. It still scans the
 tiny fixture and provides no speed guarantee. A persistent index would need
 tenant-scoped keys, deletion propagation and atomic version swaps. The benchmark
 measures lexical quality only. Keep its judgments separate from training data.
+
+## Retrieval contracts for workshop 001–005
+
+Run `python -m unittest discover -s tests -p 'test_retrieval*.py' -v` from the
+repository root. Each command below runs one independent test with both nominal
+and adverse inputs. The [fixtures](../../lab/retrieval_benchmark.py) include
+two synthetic tenants sharing vocabulary. The [test cases](../../tests/test_retrieval_lessons.py)
+add malformed inputs and boundary cases. No external service is involved.
+
+### 001 · Unicode normalization
+
+Run `python -m lessons.workshop 001`. The tokenizer composes Unicode with NFC
+before case folding and extracting word characters. This lets decomposed and
+precomposed café match without removing accents. Punctuation alone yields no
+terms and non-text input raises ValueError. Composition adds a pass over input.
+This tokenizer cannot infer word boundaries for every language. Rebuild any
+derived postings when changing the normalization rule.
+
+### 002 · Overlapping windows
+
+Run `python -m lessons.workshop 002`. The chunker splits whitespace tokens
+and uses cumulative character lengths to price each window before joining it.
+Overlap retains context across adjacent windows. It also repeats content.
+The test checks a final full window, rejects zero stride and reproduces excessive
+expansion with 400 synthetic words. Caps are 100,000 input characters, 10,000
+tokens and 1,000,000 output characters. The prefix table costs linear space.
+These counts do not measure serialized bytes or model tokens.
+
+### 003 · Inverted postings
+
+Run `python -m lessons.workshop 003`. Select the authenticated tenant before
+checking document IDs. Map each unique normalized term to its document IDs.
+Repeating a word produces one posting. Identical IDs across tenants are valid,
+while duplicates in one tenant and blank scopes fail. An unknown tenant gets
+an empty index. Deduplication reduces storage at the cost of term frequencies
+and positions. This in-memory index assumes an upstream identity check.
+
+### 004 · BM25 ranking
+
+Run `python -m lessons.workshop 004`. The scorer builds tenant-local counts,
+computes document frequencies, normalizes by document length and sorts by
+descending score then ID. A synthetic tie selects the smaller ID regardless
+of input order. An unmatched query yields no rows. Boolean limits and values
+outside 1–100 fail. A scan avoids stale index statistics but recomputes them on
+every request. Vocabulary mismatch can still hide relevant documents.
+
+### 005 · Topic representation
+
+Run `python -m lessons.workshop 005`. A fixed dictionary maps distinct terms
+to three topic counts. L2 normalization gives payment and outage equal weight.
+Repeated terms cannot inflate a coordinate. Unknown input yields a zero vector
+and non-text input fails validation. Binary term presence makes the mapping
+interpretable while losing word order and frequency. The dictionary needs
+manual maintenance and supplies no evidence of learned semantic quality.

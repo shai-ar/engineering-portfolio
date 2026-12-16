@@ -7,23 +7,56 @@ class Lessons(unittest.TestCase):
     def test_normalize(self):
         self.assertEqual(examples.LESSONS["normalize"](), ["ledger", "transfer"])
 
+        self.assertEqual(examples.tokens("CAFE\u0301"), ["café"])
+        self.assertEqual(examples.tokens("..."), [])
+        with self.assertRaises(ValueError):
+            examples.tokens(None)
+
     def test_windows(self):
         self.assertEqual(examples.LESSONS["windows"](),
                          ["retry circuit breaker", "circuit breaker recovery"])
+
+        with self.assertRaisesRegex(ValueError, "output budget"):
+            examples.chunks(("x"*50 + " ")*400, 200, 199)
+        with self.assertRaises(ValueError):
+            examples.chunks("a b", 2, 2)
+        self.assertEqual(examples.chunks("one two", 2, 1), ["one two"])
+        self.assertEqual(examples.chunks("a"*100_000), ["a"*100_000])
+        with self.assertRaises(ValueError):
+            examples.chunks("a"*100_001)
 
     def test_postings(self):
         self.assertEqual(examples.LESSONS["postings"]()["transfer"], ["ledger"])
         self.assertEqual(examples.postings("b")["transfer"], ["private"])
 
+        self.assertEqual(examples.postings("absent"), {})
+        with self.assertRaisesRegex(ValueError, "tenant"):
+            examples.postings("  ")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            examples.postings("a", [("a","d","one"), ("a","d","two")])
+        self.assertEqual(examples.postings("a", [("a","d","one one"),
+                                                ("b","d","two")]), {"one": ["d"]})
+
     def test_bm25(self):
         self.assertEqual(examples.LESSONS["bm25"](), ["retry"])
         self.assertEqual(examples.lexical("unmatched"), [])
+
+        docs = [("a","z","term"), ("a","a","term"), ("b","x","term")]
+        self.assertEqual(examples.search(docs,"a","term",1)[0][0], "a")
+        for limit in (True, 0, 101):
+            with self.assertRaises(ValueError):
+                examples.lexical("term", k=limit)
 
     def test_representation(self):
         x, y, z = examples.LESSONS["representation"]()
         self.assertAlmostEqual(x*x + y*y, 1)
         self.assertEqual(z, 0)
         self.assertEqual(examples.encode(""), (0, 0, 0))
+
+        self.assertEqual(examples.encode("outage outage"), (0, 1, 0))
+        self.assertEqual(examples.encode("unknown"), (0, 0, 0))
+        with self.assertRaises(ValueError):
+            examples.encode(42)
 
     def test_exact(self):
         self.assertEqual(examples.lexical("payment"), [])

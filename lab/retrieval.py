@@ -1,9 +1,13 @@
 """Tenant-scoped lexical BM25 baseline; not an LLM or authentication layer."""
 import re
+import unicodedata
 from collections import Counter
 from math import log1p
 
 def tokens(text):
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
+    text = unicodedata.normalize("NFC", text)
     return re.findall(r"\w+", text.casefold())
 
 def search(documents, tenant, query, k=5):

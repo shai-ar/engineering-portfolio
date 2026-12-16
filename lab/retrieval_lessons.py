@@ -9,17 +9,26 @@ from .retrieval_eval import evaluate
 from .retrieval_primitives import chunks, fuse
 
 
-def corpus(tenant):
-    return {key: text for owner, key, text in DOCUMENTS if owner == tenant}
+def corpus(tenant, documents=DOCUMENTS):
+    if not isinstance(tenant, str) or not tenant.strip():
+        raise ValueError("invalid tenant")
+    items = {}
+    for owner, key, text in documents:
+        if owner != tenant:
+            continue
+        if key in items:
+            raise ValueError("duplicate document in tenant")
+        items[key] = text
+    return items
 
 
 def lexical(query, tenant="a", k=3):
     return [key for key, _ in search(DOCUMENTS, tenant, query, k)]
 
 
-def postings(tenant):
+def postings(tenant, documents=DOCUMENTS):
     index = {}
-    for key, text in corpus(tenant).items():
+    for key, text in corpus(tenant, documents).items():
         for term in sorted(set(tokens(text))):
             index.setdefault(term, []).append(key)
     return index
