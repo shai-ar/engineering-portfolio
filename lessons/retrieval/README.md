@@ -93,3 +93,22 @@ Repeated terms cannot inflate a coordinate. Unknown input yields a zero vector
 and non-text input fails validation. Binary term presence makes the mapping
 interpretable while losing word order and frequency. The dictionary needs
 manual maintenance and supplies no evidence of learned semantic quality.
+
+## Retrieval contracts for workshop 006–016
+
+Use the command in the second column from the repository root. Each test
+pairs a successful example with an adverse case using the shared corpus.
+
+| ID | Command | Architecture, tradeoff and limit |
+|---|---|---|
+| 006 | `python -m lessons.workshop 006` | Scan unit vectors and sort positive dot products. Exact scoring avoids index maintenance at linear scan cost. Unknown terms have no representation and produce no hit. |
+| 007 | `python -m lessons.workshop 007` | Restrict scoring to the strongest topic and compare against exhaustive results. This cuts comparisons but loses the second tied topic. The simulator still visits every item. Unknown queries return nothing. |
+| 008 | `python -m lessons.workshop 008` | Encode a profile from up to 100 tenant-visible history IDs and independently encode items. This enables item reuse but loses temporal order. Reject a bare string and ignore inaccessible history. |
+| 009 | `python -m lessons.workshop 009` | Rewrite terms before lexical scoring while retaining tenant scope. A small alias table closes known vocabulary gaps but cannot disambiguate context. Unknown words still miss. |
+| 010 | `python -m lessons.workshop 010` | Combine reciprocal ranks from lexical and topic search. This avoids calibrating scores but loses score margins. Reject duplicate IDs within a single source. |
+| 011 | `python -m lessons.workshop 011` | Stable phrase promotion reorders a supplied candidate list. It preserves prior order within groups but cannot recover omitted items. A reversed candidate fixture checks actual movement. An absent query yields no candidates. |
+| 012 | `python -m lessons.workshop 012` | Rank windows then retain each parent once. This diversifies the result at the cost of dropping repeated evidence. An empty window ranking cannot supply parents. |
+| 013 | `python -m lessons.workshop 013` | Compare reciprocal rank and discounted gain at fixed recall. Position sensitivity helps measure early hits but binary judgments ignore grades. Duplicates invalidate rankings. |
+| 014 | `python -m lessons.workshop 014` | Macro-average four query judgments, including one no-hit case. Each query carries equal weight regardless of traffic. Reject zero cutoff. The small sample cannot predict production relevance. |
+| 015 | `python -m lessons.workshop 015` | Validate scope before invoking both rankers. An explicit tenant list simplifies denial tests but requires updating on onboarding. Unknown scopes fail. Caller authentication remains external. |
+| 016 | `python -m lessons.workshop 016` | Truncate after fusion to keep response size predictable. This preserves rank order but leaves candidate generation cost unchanged. Reject blank or oversized queries and invalid result limits. |

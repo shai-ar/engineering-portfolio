@@ -62,42 +62,58 @@ class Lessons(unittest.TestCase):
         self.assertEqual(examples.lexical("payment"), [])
         self.assertEqual(examples.LESSONS["exact"](), ["ledger"])
         self.assertEqual(examples.nearest("payment", "b"), ["private"])
+        self.assertEqual(examples.nearest("unrelated"), [])
 
     def test_ann(self):
         self.assertEqual(examples.LESSONS["ann"](),
                          dict(exact=["ledger", "retry"], candidates=["ledger"], recall=.5))
+        self.assertEqual(examples.nearest("unrelated", approximate=True), [])
 
     def test_towers(self):
         self.assertEqual(examples.LESSONS["towers"](), ["retry", "trace"])
         self.assertEqual(examples.personalized(["private"]), [])
+        with self.assertRaises(ValueError):
+            examples.personalized("retry")
 
     def test_expansion(self):
         self.assertEqual(examples.lexical("outage"), [])
         self.assertEqual(examples.LESSONS["expansion"](), ["retry"])
+        self.assertEqual(examples.expand("payment", tenant="b"), ["private"])
+        self.assertEqual(examples.expand("unknown"), [])
 
     def test_fusion(self):
         self.assertEqual(examples.LESSONS["fusion"](), ["trace", "ledger"])
         self.assertEqual(examples.hybrid("trace payment", "b"), ["private"])
+        with self.assertRaises(ValueError):
+            examples.fuse([["ledger", "ledger"]])
 
     def test_rerank(self):
         self.assertEqual(examples.LESSONS["rerank"](), ["retry"])
         self.assertEqual(examples.rerank("absent"), [])
+        self.assertEqual(examples.promote("circuit breaker", ["ledger", "retry"],
+                                          examples.corpus("a")), ["retry", "ledger"])
 
     def test_diversity(self):
         result = examples.LESSONS["diversity"]()
         self.assertEqual(result["windows"].count("retry"), 2)
         self.assertCountEqual(result["parents"], ["retry", "trace"])
+        self.assertEqual(examples.diversify("unknown"), {"windows": [], "parents": []})
 
     def test_metrics(self):
         first, second = examples.LESSONS["metrics"]()
         self.assertEqual(first["recall"], second["recall"])
         self.assertEqual(second["mrr"], .5)
         self.assertLess(second["ndcg"], first["ndcg"])
+        with self.assertRaises(ValueError):
+            examples.evaluate(["ledger", "ledger"], {"ledger"})
 
     def test_benchmark(self):
         report = examples.LESSONS["benchmark"]()
         self.assertEqual(len(report["queries"]), 4)
         self.assertEqual(report["macro"]["recall"], .75)
+        self.assertEqual(report["queries"][-1]["ranked"], [])
+        with self.assertRaises(ValueError):
+            examples.benchmark(0)
 
     def test_isolation(self):
         self.assertEqual(examples.LESSONS["isolation"](),

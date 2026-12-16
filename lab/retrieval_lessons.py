@@ -82,6 +82,9 @@ def ann_recall():
 
 def personalized(history, tenant="a"):
     items = corpus(tenant)
+    if (not isinstance(history, (tuple, list)) or len(history) > 100
+            or any(not isinstance(key, str) for key in history)):
+        raise ValueError("history must contain up to 100 document IDs")
     profile = " ".join(items[key] for key in history if key in items)
     return nearest(profile, tenant)
 
@@ -100,14 +103,17 @@ def hybrid(query, tenant="a"):
 
 def rerank(query, tenant="a"):
     items = corpus(tenant)
-    candidates = hybrid(query, tenant)
+    return promote(query, hybrid(query, tenant), items)
+
+
+def promote(query, candidates, items):
     # A stable sort preserves fusion order within each phrase-match group.
-    return sorted(candidates, key=lambda key: query.casefold() not in items[key])
+    return sorted(candidates, key=lambda key: query.casefold() not in items[key].casefold())
 
 
-def expand(query):
+def expand(query, tenant="a"):
     aliases = {"payment": "transfer", "outage": "recovery"}
-    return lexical(" ".join(aliases.get(term, term) for term in tokens(query)))
+    return lexical(" ".join(aliases.get(term, term) for term in tokens(query)), tenant)
 
 
 def diversify(query, tenant="a"):
