@@ -19,8 +19,8 @@ The reference uses two independent SQLite models. A reservation represents a dur
 
 | Portfolio module | Decision | Evidence |
 |---|---|---|
-| M04 · Database engineering | Commit the decrement and booking together. Scope a request key to one tenant. | [Booking model](https://github.com/shai-ar/secure-travel-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/booking.py) |
-| M10 · System architecture | Restore inventory once when the caller’s clock reaches expiry. | [Hold model](https://github.com/shai-ar/secure-travel-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/holds.py) · [Transaction decision](https://github.com/shai-ar/secure-travel-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/docs/adr-001-transactional-inventory.md) |
+| M04 · Database engineering | Commit the decrement and booking together. Scope a request key to one tenant. | [Booking model](https://github.com/shai-ar/enterprise-resource-allocation-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/booking.py) |
+| M10 · System architecture | Restore inventory once when the caller’s clock reaches expiry. | [Hold model](https://github.com/shai-ar/enterprise-resource-allocation-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/holds.py) · [Transaction decision](https://github.com/shai-ar/enterprise-resource-allocation-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/docs/adr-001-transactional-inventory.md) |
 | M07 · Data engineering | Preserve a stable asset fingerprint when reports repeat. | [Shared findings implementation](../lab/findings.py) |
 | M09 · Security engineering | Require trusted verification before closing a finding. | [Security cases](security-cases.md) · [Lifecycle tests](../tests/test_findings.py) |
 
@@ -30,14 +30,14 @@ The booking model serializes SQLite writers. Two tenants can each use the same r
 
 The hold model has its own inventory and no tenant field. A hold created at time 10 for five ticks expires at 15. Replaying at 14 with a longer duration leaves the original deadline intact. At 15, one expiry restores one unit. A second expiry restores nothing.
 
-These are independent databases. A successful hold cannot be converted into a confirmed booking atomically. [Lifecycle issue 8](https://github.com/shai-ar/secure-travel-architecture/issues/8) tracks the unified lifecycle. The caller supplies tenant identity and time. The examples do not authenticate users or process payments.
+These are independent databases. A successful hold cannot be converted into a confirmed booking atomically. [Lifecycle issue 8](https://github.com/shai-ar/enterprise-resource-allocation-architecture/issues/8) tracks the unified lifecycle. The caller supplies tenant identity and time. The examples do not authenticate users or process payments.
 
 ## Reproduce the checks
 
-Use Python 3.11+, SQLite and Git. From the Engineering Portfolio root, clone any missing sibling repositories once. Skip a clone if the corresponding checkout already contains the pinned commit.
+Use Python 3.11+, SQLite and Git. From the Engineering Portfolio root, clone any missing sibling repositories once. For an existing checkout, use the directory name shown below and update its Git remote to the current address. Skip cloning if it already contains the pinned commit.
 
 ```sh
-git clone https://github.com/shai-ar/secure-travel-architecture.git ../secure-travel-architecture
+git clone https://github.com/shai-ar/enterprise-resource-allocation-architecture.git ../enterprise-resource-allocation-architecture
 git clone https://github.com/shai-ar/vulnerability-management.git ../vulnerability-management
 python scripts/check_case_studies.py
 ```
@@ -50,5 +50,5 @@ The third test uses a fictional finding report. It compares unique SARIF coordin
 
 The reference repository contains the booking and hold implementations. The portfolio maintains the cross-project checks. Review the upstream changes and rerun the checks before moving either pin.
 
-- [Enterprise Resource Allocation Architecture](https://github.com/shai-ar/secure-travel-architecture/tree/9d99267cafc558233692a69eaaa83b7bee50522f) · [Rights](https://github.com/shai-ar/secure-travel-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/NOTICE.md)
+- [Enterprise Resource Allocation Architecture](https://github.com/shai-ar/enterprise-resource-allocation-architecture/tree/9d99267cafc558233692a69eaaa83b7bee50522f) · [Rights](https://github.com/shai-ar/enterprise-resource-allocation-architecture/blob/9d99267cafc558233692a69eaaa83b7bee50522f/NOTICE.md)
 - [Vulnerability Management](https://github.com/shai-ar/vulnerability-management/tree/10a7e8e3cf05b1d46a85fc01ce6e4df2ff134425) · [Rights](https://github.com/shai-ar/vulnerability-management/blob/10a7e8e3cf05b1d46a85fc01ce6e4df2ff134425/NOTICE.md)
