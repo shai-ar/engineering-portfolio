@@ -1,24 +1,23 @@
-# Engineering capability milestones
+# Engineering milestones
 
-Educational prototypes using synthetic data; not production experience. This register is a reviewable fallback, not a native GitHub milestone or board assignment.
+[Portfolio](README.md) · [Workshop](lessons/workshop/README.md) · [Acceptance procedure](docs/integrated-acceptance.md)
 
-## M02 — Reliable enterprise integration
+These milestones describe reproducible experiments with synthetic data. Run commands from the repository root with Python 3.11 or later.
 
-- Owner: engineering specialist. [Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2), [merged baseline PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6), [draft follow-up PR #8](https://github.com/shai-ar/engineering-portfolio/pull/8).
-- Stage: draft review; deployment unverified. [Runnable lesson](lessons/002-event-contract/README.md).
-- Acceptance: version equivalence, malformed input, tenant isolation, concurrent duplicate delivery, conflicting replay and before/after commit process exits.
-- Historical regression evidence: [48 passing tests](https://github.com/shai-ar/engineering-portfolio/actions/runs/48875342418/job/150302428960), recorded at head `97759261d3f713ef0eea68c151a40ddeebd2c0e8`.
-- Workflow snapshot at `dda6fa7238f212dd0ac263c8aaf8aee2c2dd8b95`: [Distributed integration](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545794): completed/success; [Regression checks](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545940): completed/success; [Secret audit](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545877): completed/success; [Security analysis](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916546023): completed/success; [Hardened local deployment](https://github.com/shai-ar/engineering-portfolio/actions/runs/48916545917): completed/success. Subsequent commits require fresh CI.
-- Reproduce: `python -m unittest discover -s tests -v`.
-- Limits: SQLite acceptance only; not exactly-once external effects, power-loss durability or broker recovery. No vendor runtime deployment.
-- Remaining gates: revision-specific CI (see the [maintained PR evidence checkpoint](https://github.com/shai-ar/engineering-portfolio/pull/8#issuecomment-7646780855) for the latest verified revision), maintainer review, central documentation and native board reconciliation. Proposed board: [Data engineering and integration](https://github.com/users/shai-ar/projects/4); membership unverified.
+| Capability | Experiment | Acceptance criterion |
+|---|---|---|
+| Transaction integrity | [Concurrent transfers](lessons/001-concurrent-transactions/README.md) | Duplicate requests produce one balanced transfer. |
+| Event replay | [Versioned events](lessons/002-event-contract/README.md) | An interrupted process can retry across either side of commit. |
+| Distributed resilience | [Recovery and load](lessons/003-distributed-resilience/README.md) | Failed probes renew cooldown. Concurrent callers admit one probe. |
+| Retrieval | [Ranking](docs/retrieval-determinism/README.md) · [Evaluation](lessons/retrieval-evaluation/README.md) · [Chunking and fusion](lessons/retrieval-primitives/README.md) | Rankings are stable across hash seeds. The four-query benchmark returns 0.75 macro scores. |
+| Authorization | [Single-use grants](lessons/approvals/README.md) | Only one competing caller can consume a matching, unexpired grant. |
 
-## Next capability tracks
+## Event replay at the commit boundary
 
-| Track | Work | Stage | Dependency |
-|---|---|---|---|
-| M01 — Transactional integrity | [Lesson 001](lessons/001-concurrent-transactions/README.md) | Existing lesson; milestone verification pending | None |
-| M03 — Distributed system resilience | [Issue #3](https://github.com/shai-ar/engineering-portfolio/issues/3): load, latency, fault recovery | Planned | M02 review gates |
-| M05 — Personalized retrieval | Exact search, ANN, representation, two-tower models, evaluation, serving | Proposed | Bounded runnable lessons and measured evidence |
+[PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6) established the replay baseline. The [crash test](tests/test_replay_crash.py) terminates a child process immediately before or after SQLite commit. Before commit the retry inserts one event. After commit the retry finds the existing event. In both cases a changed payload must leave the accepted record intact.
 
-Worker 3 owns independent central README, roadmap, curriculum, library and project reconciliation; avoid concurrent edits to PR #8. Native milestone and project assignments remain pending.
+Run `python3 -m unittest discover -s tests -p 'test_replay*.py' -v` for the focused checks or `bash scripts/acceptance.sh` for the integrated suite. The [historical checkpoint](https://github.com/shai-ar/engineering-portfolio/pull/8#issuecomment-7646780855) applies to its recorded revision. Process exits do not simulate power loss or guarantee exactly-once delivery to an external system.
+
+## Operational evidence
+
+The [architecture register](lessons/003-distributed-resilience/architecture.md) distinguishes standalone experiments from connected services. See the [operator access checks](lessons/003-distributed-resilience/observability.md) and [workflow history](https://github.com/shai-ar/engineering-portfolio/actions) for container-based verification.

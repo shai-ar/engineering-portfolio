@@ -8,4 +8,6 @@ CI runs real containers and a bounded 40-request concurrent smoke benchmark. Not
 
 Reference: https://www.rabbitmq.com/docs/confirms
 
+For operator metrics, set a separate `METRICS_TOKEN` of at least 32 characters. See [operator isolation](../lessons/003-distributed-resilience/observability.md), the [architecture register](../lessons/003-distributed-resilience/architecture.md) and the [credential policy](credential-management.md).
+
 [Release gates and operational runbook](release-runbook.md).

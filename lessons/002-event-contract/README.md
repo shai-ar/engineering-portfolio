@@ -1,6 +1,6 @@
 # P002 · Versioned events
 
-[Lessons](../README.md) · [Event contract](../../lab/event_contract.py) · [Replay ledger](../../lab/replay.py) · [Crash test](../../tests/test_replay_crash.py)
+[Lessons](../README.md) · [Event contract](../../lab/event_contract.py) · [Replay ledger](../../lab/replay.py) · [Milestones](../../MILESTONES.md) · [Crash test](../../tests/test_replay_crash.py)
 
 A sender times out after submitting an order. Can it retry safely if the receiver has already committed the event?
 
