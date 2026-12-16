@@ -14,6 +14,12 @@ Permit historical aliases while enforcing one active alias. Observe the rejected
     >>> rows
     [(0,), (1,)]
 
+An index on active rows keeps history cheap to store. Ignoring duplicates hides diagnostics, so verify that a second active alias did not survive.
+
+    >>> rows.count((1,))>1
+    False
+
+
 ## 078 Referential cleanup
 
 Enable foreign keys on the current connection and remove a parent. Compare child counts with enforcement disabled.
@@ -26,6 +32,12 @@ Enable foreign keys on the current connection and remove a parent. Compare child
     >>> count
     (0,)
 
+Database-side cascades prevent orphan rows but can amplify writes. A nonzero child count after deletion would violate the relationship.
+
+    >>> count[0]>0
+    False
+
+
 ## 079 Keyset pagination
 
 Continue after a compound cursor. A timestamp alone would skip the second item with the same time.
@@ -36,6 +48,12 @@ Continue after a compound cursor. A timestamp alone would skip the second item w
     >>> db.close()
     >>> rows
     [(3, 2), (4, 1)]
+
+A compound cursor handles equal timestamps with an index. The earlier boundary row must never recur. Concurrent changes to sort keys still require snapshots.
+
+    >>> (3,1) in rows
+    False
+
 
 ## 080 Monotone projections
 
