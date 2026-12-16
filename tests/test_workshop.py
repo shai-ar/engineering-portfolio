@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class WorkshopTests(unittest.TestCase):
     def test_inventory(self):
         rows = list(catalog())
-        self.assertEqual([row[0] for row in rows], [f"{i:03}" for i in range(1, 252)])
+        self.assertEqual([row[0] for row in rows], [f"{i:03}" for i in range(1, 264)])
         self.assertEqual(len({row[1] for row in rows}), len(rows))
         self.assertEqual(len({body or target for _, _, target, body in rows}), len(rows))
         sources = {target for _, _, target, body in rows if body}
@@ -47,9 +47,34 @@ class WorkshopTests(unittest.TestCase):
                 self.assertIn("Ran 1 test", run.stderr)
                 self.assertIn(title, run.stdout)
 
+    def test_lesson_names_and_links(self):
+        lessons = ROOT / "lessons"
+        guide = (lessons / "README.md").read_text()
+        index = (lessons / "workshop" / "README.md").read_text()
+        for folder in lessons.glob("[0-9]*"):
+            self.assertRegex(folder.name, r"^[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*$")
+            heading = (folder / "README.md").read_text().splitlines()[0]
+            self.assertTrue(heading.startswith(f"# P{folder.name[:3]} · "))
+            self.assertIn(f"[{heading[2:]}]({folder.name}/README.md)", guide)
+        files = {}
+        for number, _, path, body in catalog():
+            if body is not None:
+                files.setdefault(path, []).append(number)
+        for path, ids in files.items():
+            with self.subTest(path=path.name):
+                self.assertRegex(path.name, rf"^{ids[0]}-[a-z0-9]+(-[a-z0-9]+)*[.]md$")
+                row = next(line for line in index.splitlines() if f"]({path.name})" in line)
+                self.assertTrue(row.startswith(f"| {ids[0]}–{ids[-1]} |"), row)
+
     def test_fundamentals(self):
-        rows = [row for row in catalog() if int(row[0]) >= 182]
-        self.assertEqual(len(rows), 70)
+        self.check_track("fundamentals", 182, 251)
+
+    def test_ai_essentials(self):
+        self.check_track("ai-essentials", 252, 263)
+
+    def check_track(self, name, first, last):
+        rows = [row for row in catalog() if first <= int(row[0]) <= last]
+        self.assertEqual(len(rows), last - first + 1)
         parser = doctest.DocTestParser()
         for number, _, _, body in rows:
             with self.subTest(number=number):
@@ -58,10 +83,10 @@ class WorkshopTests(unittest.TestCase):
                 self.assertGreaterEqual(len(checks), 2)
                 self.assertIn(f"python -m lessons.workshop {number}", body)
         run = subprocess.run(
-            [sys.executable, "-m", "lessons.workshop", "fundamentals"],
+            [sys.executable, "-m", "lessons.workshop", name],
             cwd=ROOT, capture_output=True, text=True, timeout=15)
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("Ran 70 tests", run.stderr)
+        self.assertIn(f"Ran {len(rows)} tests", run.stderr)
         for number, title, *_ in rows:
             self.assertIn(f"{number} {title}", run.stderr)
 

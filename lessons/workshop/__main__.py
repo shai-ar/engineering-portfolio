@@ -8,6 +8,10 @@ import unittest
 from .modules import load_modules
 
 ROOT = Path(__file__).resolve().parent
+TRACKS = {
+    "fundamentals": ("182", "251"),
+    "ai-essentials": ("252", "263"),
+}
 
 
 def core_tracks():
@@ -47,7 +51,8 @@ def suite(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lesson", help="exercise ID, module code, list, modules, fundamentals, core, or all")
+    parser.add_argument("lesson", help="exercise ID, module code, list, modules, "
+                        + ", ".join(TRACKS) + ", core, or all")
     name = parser.parse_args().lesson
     sys.path.insert(0, str(ROOT.parent.parent / "tests"))
     rows = list(catalog())
@@ -60,8 +65,9 @@ def main():
         for module in modules.values():
             print(f"{module.label} ({len(module.ids)} exercises)")
         return
-    if name == "fundamentals":
-        selected = [row for row in rows if "182" <= row[0] <= "251"]
+    if name in TRACKS:
+        first, last = TRACKS[name]
+        selected = [row for row in rows if first <= row[0] <= last]
     elif name == "core" or name in modules:
         groups = modules.values() if name == "core" else [modules[name]]
         by_id = {row[0]: row for row in rows}
@@ -70,7 +76,7 @@ def main():
         selected = [row for row in rows if name in ("all", row[0])]
     if not selected:
         parser.error("unknown ID, use list to see available lessons")
-    if name not in modules and name not in ("all", "core", "fundamentals"):
+    if name == selected[0][0]:
         number, title, target, body = selected[0]
         print(number, title, body or target, sep="\n", flush=True)
     result = unittest.TextTestRunner(verbosity=2).run(suite(selected))
