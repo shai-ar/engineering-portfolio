@@ -13,3 +13,7 @@ Each command starts with the same synthetic documents and judgments in
 | windows | Two overlapping three-word windows preserve circuit breaker. | Set overlap to zero and inspect the last window. |
 | postings | The tenant-local inverted index maps transfer to ledger. | Switch to tenant b and compare IDs. |
 | bm25 | Lexical scoring retrieves retry for circuit breaker. | Replace both terms with synonyms and observe the miss. |
+| representation | L2 normalization gives payment and outage equal weight. | Compare an unknown term to a single topic. |
+| exact | Exhaustive cosine search maps payment to ledger via the topic dictionary. | Remove payment from the dictionary. |
+| ann | Probing only the strongest topic bucket loses one of two exact hits, giving 0.5 recall. | Probe both tied buckets. |
+| towers | Encode user history separately from items and compare by dot product. Retry outranks trace by vocabulary coverage. | Replace history with an inaccessible item and observe cold start. |

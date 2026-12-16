@@ -33,6 +33,58 @@ LESSONS = {
 }
 
 
+# Hand-built topic axes shared by the item and query encoders.
+TOPICS = ({"ledger", "transfer", "balance", "payment"},
+          {"retry", "circuit", "breaker", "recovery", "outage"},
+          {"trace", "span", "telemetry", "monitoring"})
+
+
+def encode(text):
+    terms = set(tokens(text))
+    counts = [len(topic & terms) for topic in TOPICS]
+    norm = hypot(*counts) or 1
+    return tuple(value / norm for value in counts)
+
+
+def bucket(vector):
+    return max(range(len(vector)), key=vector.__getitem__)
+
+
+def nearest(query, tenant="a", approximate=False):
+    items = {key: encode(text) for key, text in corpus(tenant).items()}
+    vector = encode(query)
+    scores = {}
+    for key, item in items.items():
+        if approximate and bucket(item) != bucket(vector):
+            continue
+        score = sum(a * b for a, b in zip(vector, item, strict=True))
+        if score > 0:
+            scores[key] = score
+    return sorted(scores, key=lambda key: (-scores[key], key))
+
+
+def ann_recall():
+    query = "payment outage"
+    exact = nearest(query)
+    candidates = nearest(query, approximate=True)
+    return {"exact": exact, "candidates": candidates,
+            "recall": evaluate(candidates, exact)["recall"]}
+
+
+def personalized(history, tenant="a"):
+    items = corpus(tenant)
+    profile = " ".join(items[key] for key in history if key in items)
+    return nearest(profile, tenant)
+
+
+LESSONS.update({
+    "representation": lambda: encode("payment outage"),
+    "exact": lambda: nearest("payment"),
+    "ann": ann_recall,
+    "towers": lambda: personalized(["retry", "trace"]),
+})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lesson", choices=[*LESSONS, "all"])

@@ -18,3 +18,22 @@ class Lessons(unittest.TestCase):
     def test_bm25(self):
         self.assertEqual(examples.LESSONS["bm25"](), ["retry"])
         self.assertEqual(examples.lexical("unmatched"), [])
+
+    def test_representation(self):
+        x, y, z = examples.LESSONS["representation"]()
+        self.assertAlmostEqual(x*x + y*y, 1)
+        self.assertEqual(z, 0)
+        self.assertEqual(examples.encode(""), (0, 0, 0))
+
+    def test_exact(self):
+        self.assertEqual(examples.lexical("payment"), [])
+        self.assertEqual(examples.LESSONS["exact"](), ["ledger"])
+        self.assertEqual(examples.nearest("payment", "b"), ["private"])
+
+    def test_ann(self):
+        self.assertEqual(examples.LESSONS["ann"](),
+                         dict(exact=["ledger", "retry"], candidates=["ledger"], recall=.5))
+
+    def test_towers(self):
+        self.assertEqual(examples.LESSONS["towers"](), ["retry", "trace"])
+        self.assertEqual(examples.personalized(["private"]), [])
