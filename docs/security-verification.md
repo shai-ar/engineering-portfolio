@@ -9,7 +9,8 @@ This is a scoped learning assessment, not ASVS compliance or certification.
 | Document service | [Threats and regression tests](document-security.md) | upstream identity and network enforcement |
 | SQL injection prevention | lab/ledger.py | broader query review |
 | AI approval replay | lab/approvals.py | integration with tool executor and trusted approver authentication |
-| Finding triage | lab/findings.py | CVSS/EPSS and asset context, durable tracking |
+| API authorization and quotas | [Policy tests](../tests/test_api_policy.py) | trusted identity, cross-process admission |
+| Finding triage | [Triage and closure](security-cases.md#finding-triage-and-remediation) | CVSS/EPSS and asset context, durable tracking |
 | Dependency scanning | security workflow | verify scanner execution |
 | Dynamic testing | pending | disposable HTTP service and ZAP |
 | Privacy | token redaction example | full data inventory and retention |
