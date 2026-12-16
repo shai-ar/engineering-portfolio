@@ -10,7 +10,7 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 ## Enterprise case studies
 
-[Download the searchable HTML edition](https://github.com/shai-ar/engineering-portfolio/raw/refs/heads/gh-pages/index.html) and open it in a browser. Search and filters work offline.
+**[Explore the live archive](https://shai-ar.github.io/engineering-portfolio/)** · [Download the offline edition](https://github.com/shai-ar/engineering-portfolio/raw/refs/heads/gh-pages/index.html)
 
 [Browse 90 cases across nine business domains](docs/cases/README.md) by industry or by the authority an agent needs. Each case describes a failure, a design decision and a way to check the result.
 

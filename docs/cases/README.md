@@ -1,6 +1,6 @@
 # Enterprise case studies
 
-[Engineering portfolio](../../README.md) / **Case archive**
+[Engineering portfolio](../../README.md) / **Case archive** · [Search all cases](https://shai-ar.github.io/engineering-portfolio/)
 
 90 scenarios across nine business domains explore a practical question. **Which decisions can software make, and which require a person?** Each case pairs a design decision with a failure you can introduce to check it.
 
