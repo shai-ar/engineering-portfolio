@@ -8,13 +8,14 @@ def tokens(text):
 
 def search(documents, tenant, query, k=5):
     """Documents are (tenant_id, document_id, text); caller authenticates tenant."""
-    if not tenant or not 1 <= k <= 100 or len(query) > 4096:
+    if (not isinstance(tenant, str) or not tenant.strip() or type(k) is not int
+            or not 1 <= k <= 100 or not isinstance(query, str) or len(query) > 4096):
         raise ValueError("invalid query")
     corpus = [(i, Counter(tokens(t))) for owner,i,t in documents if owner == tenant]
     if not corpus:
         return []
     avg = sum(sum(c.values()) for _,c in corpus) / len(corpus) or 1
-    terms = set(tokens(query))
+    terms = sorted(set(tokens(query)))
     df = {t:sum(t in c for _,c in corpus) for t in terms}
     scores = []
     for i,c in corpus:
