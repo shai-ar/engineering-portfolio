@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "goal": "Accept research proposals without delegating spending authority to a model.",
+  "open_questions": [],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "when": "a proposal violates the input contract",
+      "shall": "reject it as invalid without spending credits",
+      "examples": [
+        ["{}", true, "invalid", 0],
+        ["{\"query\":\"index\",\"cost\":0}", true, "invalid", 0],
+        ["{\"query\":\"index\",\"query\":\"review\"}", true, "invalid", 0],
+        ["{\"query\":false}", true, "invalid", 0]
+      ]
+    },
+    {
+      "id": "REQ-02",
+      "when": "a valid proposal lacks trusted search permission",
+      "shall": "deny it before disclosing catalog membership",
+      "examples": [
+        ["{\"query\":\"index\"}", false, "denied", 0],
+        ["{\"query\":\"missing\"}", false, "denied", 0]
+      ]
+    },
+    {
+      "id": "REQ-03",
+      "when": "an authorized proposal names an unlisted query",
+      "shall": "return unknown without spending credits",
+      "examples": [
+        ["{\"query\":\"Index\"}", true, "unknown", 0],
+        ["{\"query\":\" index\"}", true, "unknown", 0]
+      ]
+    },
+    {
+      "id": "REQ-04",
+      "when": "an authorized query is offered under the pilot policy",
+      "shall": "apply the trusted price and grant only within the per-query limit and remaining balance",
+      "examples": [
+        ["{\"query\":\"index\"}", true, "granted", 2],
+        ["{\"query\":\"review\"}", true, "granted", 3],
+        ["{\"query\":\"expand\"}", true, "over_limit", 0]
+      ]
+    },
+    {
+      "id": "REQ-05",
+      "when": "a granted query is replayed with equivalent JSON",
+      "shall": "return duplicate without authorizing another dispatch",
+      "examples": [
+        ["{\"query\":\"index\"}", true, "granted", 2],
+        ["{ \"query\" : \"index\" }", true, "duplicate", 0]
+      ]
+    },
+    {
+      "id": "REQ-06",
+      "when": "multiple distinct proposals compete for the last credits",
+      "shall": "keep the total granted cost within the parent ceiling regardless of order",
+      "examples": [
+        ["{\"query\":\"review\"}", true, "granted", 3],
+        ["{\"query\":\"review-extra\"}", true, "exhausted", 0]
+      ]
+    }
+  ]
+}

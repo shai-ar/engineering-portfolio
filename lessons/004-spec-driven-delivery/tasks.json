@@ -1,0 +1,7 @@
+[
+  {"id":"T01","deliverable":"Parse the bounded proposal and reject ambiguous fields","requirements":["REQ-01"],"implementation":"lab/research_proposals.py","test":"test_invalid_envelope"},
+  {"id":"T02","deliverable":"Check scope before exact catalog lookup","requirements":["REQ-02","REQ-03"],"implementation":"lab/research_proposals.py","test":"test_permission_precedes_lookup"},
+  {"id":"T03","deliverable":"Bind trusted prices to the existing budget ledger","requirements":["REQ-04"],"implementation":"lab/research_proposals.py","test":"test_policy_boundary"},
+  {"id":"T04","deliverable":"Preserve canonical identity after restart","requirements":["REQ-05"],"implementation":"lab/research_proposals.py","test":"test_replay_after_restart"},
+  {"id":"T05","deliverable":"Compare every ordering with an independent reference model","requirements":["REQ-06"],"implementation":"lab/research_budget.py","test":"test_all_orders"}
+]
