@@ -1,0 +1,863 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enterprise case studies · Engineering Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142d34;font:16px/1.55 system-ui}header{background:#102e36;color:white;padding:44px 6vw}main{margin:28px 6vw}small,b,dt{font: bold .76rem/1.4 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#136b63}small{color:#8edfcf}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(2.4rem,5vw,5rem);margin:18px 0}header p{max-width:70ch;color:#d4e4e6}form{display:flex;flex-wrap:wrap;gap:12px}input,select,button{padding:13px;border:1px solid #b9cac8;border-radius:6px;color:inherit;background:white;font:inherit;max-width:100%}input{flex:1 1 270px}button{background:#15645a;color:white;cursor:pointer}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:18px;align-items:start}article{background:white;border:1px solid #dfe4de;padding:24px;border-radius:10px}h2{font-size:1.65rem;margin:14px 0}summary{cursor:pointer;color:#16675f;font-weight:600}dt{margin:18px 0 5px}dd{margin:0}output{display:block;margin:20px 0}footer{margin:2em 6vw;color:#465e64}
+[hidden]{display:none}a{color:#14655e}article:target{border-color:#136b63}article{scroll-margin:20px}summary{padding:6px 0}article p:last-child{font-size:.9rem}</style>
+<header><small>Engineering portfolio &nbsp; / &nbsp; Field guide</small><h1>Enterprise case studies</h1><p>90 scenarios · 9 business domains · 4 levels of authority</p><p>Explore where agents can help, when a person must approve and which decisions belong in code. These illustrative exercises use fictional situations. Case 001 reports local results. All other checks are proposed.</p></header>
+<main>
+<form hidden>
+<input type="search" aria-label="Search cases" placeholder="Search cases, risks or controls">
+<select aria-label="Business domain"><option value="">All domains</option></select>
+<select aria-label="Authority"><option value="">All levels of authority</option></select>
+<button type="reset">Reset</button>
+</form>
+<output aria-live="polite"></output>
+<section><article id="case-001" data-sector="Travel and hospitality" data-role="Rules">
+<b>001 / Travel and hospitality</b>
+<h2>The last four rooms</h2><p>Sixteen guests compete for four rooms while a client retries a lost response.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Serialize SQLite writers and commit the decrement with the reservation. Scope retry keys to the tenant.</dd>
+<dt>Authority</dt><dd>A model cannot determine the winner from a cached availability page.</dd>
+<dt>Observed result</dt><dd>The companion tests recorded four bookings and twelve refusals. Ten identical requests in a separate test consumed one room.</dd></dl>
+<p><a href="#case-001">Link to case 001</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-001">Source</a></p>
+</details></article>
+<article id="case-002" data-sector="Travel and hospitality" data-role="Rules">
+<b>002 / Travel and hospitality</b>
+<h2>A hold expires at checkout</h2><p>A customer clicks Pay as a background job releases the room.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Define a single authoritative deadline and make confirmation conditional on a live hold in the same transaction.</dd>
+<dt>Authority</dt><dd>Keep expiration and confirmation inside the inventory service.</dd>
+<dt>Acceptance check</dt><dd>Race both operations at the deadline. Exactly one terminal state must win. The companion models cover expiry only.</dd></dl>
+<p><a href="#case-002">Link to case 002</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-002">Source</a></p>
+</details></article>
+<article id="case-003" data-sector="Travel and hospitality" data-role="Approval">
+<b>003 / Travel and hospitality</b>
+<h2>Rebooking a stranded family</h2><p>A cancellation splits a family across flights with different seat availability.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare live offers for the whole party and retain the original itinerary until the replacement is secured.</dd>
+<dt>Authority</dt><dd>An agent ranks routes. The traveler confirms the exact fare and itinerary before ticketing.</dd>
+<dt>Acceptance check</dt><dd>Remove one seat before approval. The service must refresh the offer without splitting the party.</dd></dl>
+<p><a href="#case-003">Link to case 003</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-003">Source</a></p>
+</details></article>
+<article id="case-004" data-sector="Travel and hospitality" data-role="Read">
+<b>004 / Travel and hospitality</b>
+<h2>A refund with no receipt</h2><p>A supplier times out after receiving a cancellation request.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Record the supplier reference before dispatch and reconcile status before releasing funds.</dd>
+<dt>Authority</dt><dd>An agent collects the cancellation receipt and payment record. Finance resolves discrepancies.</dd>
+<dt>Acceptance check</dt><dd>Simulate a late receipt after a timeout. The ledger should show one refund.</dd></dl>
+<p><a href="#case-004">Link to case 004</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-004">Source</a></p>
+</details></article>
+<article id="case-005" data-sector="Travel and hospitality" data-role="Read">
+<b>005 / Travel and hospitality</b>
+<h2>Accessible room requests</h2><p>A hotel listing says accessible but the guest needs a specific shower configuration.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Track each required feature separately and distinguish verified attributes from free text.</dd>
+<dt>Authority</dt><dd>An agent cites property records and flags missing details for hotel staff.</dd>
+<dt>Acceptance check</dt><dd>Remove the shower attribute. The proposed itinerary must show an unresolved requirement.</dd></dl>
+<p><a href="#case-005">Link to case 005</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-005">Source</a></p>
+</details></article>
+<article id="case-006" data-sector="Travel and hospitality" data-role="Rules">
+<b>006 / Travel and hospitality</b>
+<h2>Two currencies on one folio</h2><p>A corporate traveler disputes the conversion rate after checkout.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Preserve original amounts, currency precision and the rate accepted at purchase.</dd>
+<dt>Authority</dt><dd>Recompute charges with fixed-point arithmetic and route exceptions to billing.</dd>
+<dt>Acceptance check</dt><dd>Change today&#x27;s rate and replay the folio. The signed total must stay unchanged.</dd></dl>
+<p><a href="#case-006">Link to case 006</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-006">Source</a></p>
+</details></article>
+<article id="case-007" data-sector="Travel and hospitality" data-role="Rules">
+<b>007 / Travel and hospitality</b>
+<h2>A supplier revises a schedule</h2><p>A delayed event would move a passenger back to an obsolete departure time.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Store the latest supplier revision per segment and reconcile gaps against the itinerary feed.</dd>
+<dt>Authority</dt><dd>Compare revision numbers before sending notifications.</dd>
+<dt>Acceptance check</dt><dd>Deliver revisions 8, 10 and 9. The displayed departure must match revision 10 after reconciliation.</dd></dl>
+<p><a href="#case-007">Link to case 007</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-007">Source</a></p>
+</details></article>
+<article id="case-008" data-sector="Travel and hospitality" data-role="Approval">
+<b>008 / Travel and hospitality</b>
+<h2>Corporate travel exceptions</h2><p>A conference sells out the hotels allowed under company policy.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare total stay cost, including transit, against the policy version for the trip.</dd>
+<dt>Authority</dt><dd>An agent prepares alternatives. A budget owner approves the dated exception and spending cap.</dd>
+<dt>Acceptance check</dt><dd>Raise the price above the cap at checkout. Require renewed authorization.</dd></dl>
+<p><a href="#case-008">Link to case 008</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-008">Source</a></p>
+</details></article>
+<article id="case-009" data-sector="Travel and hospitality" data-role="Read">
+<b>009 / Travel and hospitality</b>
+<h2>Duplicate loyalty accounts</h2><p>A shared family email makes two travelers look like one member.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Keep account histories separate until identity and point ownership are verified.</dd>
+<dt>Authority</dt><dd>An agent compares masked records. Membership staff control merges.</dd>
+<dt>Acceptance check</dt><dd>Use two people with one email. Neither balance should move automatically.</dd></dl>
+<p><a href="#case-009">Link to case 009</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-009">Source</a></p>
+</details></article>
+<article id="case-010" data-sector="Travel and hospitality" data-role="Rules">
+<b>010 / Travel and hospitality</b>
+<h2>Partner outage during search</h2><p>One slow wholesaler consumes the entire search deadline.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Give each supplier a time budget and mark partial coverage in the response.</dd>
+<dt>Authority</dt><dd>Use bounded concurrency and recheck live inventory before sale.</dd>
+<dt>Acceptance check</dt><dd>Stall one supplier. Healthy results must remain visible and stale offers must be unavailable for purchase.</dd></dl>
+<p><a href="#case-010">Link to case 010</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/travel.md#case-010">Source</a></p>
+</details></article>
+<article id="case-011" data-sector="Banking and payments" data-role="Rules">
+<b>011 / Banking and payments</b>
+<h2>A transfer retried after commit</h2><p>A mobile app loses its connection after the debit posts.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Commit balanced entries and a request fingerprint together. Return the prior receipt on an identical retry.</dd>
+<dt>Authority</dt><dd>Only the ledger can settle a transfer.</dd>
+<dt>Acceptance check</dt><dd>Replay the key with a changed amount. Expect a conflict and unchanged balances.</dd></dl>
+<p><a href="#case-011">Link to case 011</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-011">Source</a></p>
+</details></article>
+<article id="case-012" data-sector="Banking and payments" data-role="Read">
+<b>012 / Banking and payments</b>
+<h2>Unmatched settlement lines</h2><p>A processor batches fees separately from card settlements.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Reconcile by settlement ID and currency before grouping residuals by fee type.</dd>
+<dt>Authority</dt><dd>An agent explains unmatched lines with source references. An accountant owns adjustments.</dd>
+<dt>Acceptance check</dt><dd>Include two transactions of equal value. Neither may match on amount alone.</dd></dl>
+<p><a href="#case-012">Link to case 012</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-012">Source</a></p>
+</details></article>
+<article id="case-013" data-sector="Banking and payments" data-role="Approval">
+<b>013 / Banking and payments</b>
+<h2>A changed beneficiary</h2><p>A supplier sends new payment details inside an invoice attachment.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Separate invoice extraction from changes to the beneficiary register.</dd>
+<dt>Authority</dt><dd>An agent highlights the discrepancy. Two finance reviewers verify the change through a trusted channel.</dd>
+<dt>Acceptance check</dt><dd>Insert a payment instruction into the PDF. The registered account must remain unchanged pending review.</dd></dl>
+<p><a href="#case-013">Link to case 013</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-013">Source</a></p>
+</details></article>
+<article id="case-014" data-sector="Banking and payments" data-role="Approval">
+<b>014 / Banking and payments</b>
+<h2>Chargeback evidence deadlines</h2><p>A dispute team has shipment records spread across carriers and support systems.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Build a dated evidence packet with provenance and a list of missing records.</dd>
+<dt>Authority</dt><dd>An agent drafts the response. A dispute analyst approves the redacted submission.</dd>
+<dt>Acceptance check</dt><dd>Remove proof of delivery. The packet must flag the gap and omit unsupported claims.</dd></dl>
+<p><a href="#case-014">Link to case 014</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-014">Source</a></p>
+</details></article>
+<article id="case-015" data-sector="Banking and payments" data-role="Rules">
+<b>015 / Banking and payments</b>
+<h2>Cash positions across time zones</h2><p>A treasury report combines closed ledgers with unfinished trading days.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Use a common cutoff and identify provisional source balances.</dd>
+<dt>Authority</dt><dd>Publish a final position only after all required close markers arrive.</dd>
+<dt>Acceptance check</dt><dd>Delay one region&#x27;s marker. Its balance must remain provisional.</dd></dl>
+<p><a href="#case-015">Link to case 015</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-015">Source</a></p>
+</details></article>
+<article id="case-016" data-sector="Banking and payments" data-role="Read">
+<b>016 / Banking and payments</b>
+<h2>A duplicate loan document</h2><p>An applicant resubmits a corrected statement with the same filename.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Version uploads by content and retain the supersession history.</dd>
+<dt>Authority</dt><dd>An agent identifies changed pages for an underwriter. It cannot decide eligibility.</dd>
+<dt>Acceptance check</dt><dd>Change a single page. The review packet must identify both versions and the changed page.</dd></dl>
+<p><a href="#case-016">Link to case 016</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-016">Source</a></p>
+</details></article>
+<article id="case-017" data-sector="Banking and payments" data-role="Rules">
+<b>017 / Banking and payments</b>
+<h2>Recurring payment cancellation</h2><p>A scheduled invoice job races a mandate revocation.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Check mandate state at dispatch and persist the instruction sequence.</dd>
+<dt>Authority</dt><dd>The payment service enforces revocation ordering.</dd>
+<dt>Acceptance check</dt><dd>Revoke before dispatch and retry the queued job. No new instruction may leave the service.</dd></dl>
+<p><a href="#case-017">Link to case 017</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-017">Source</a></p>
+</details></article>
+<article id="case-018" data-sector="Banking and payments" data-role="Read">
+<b>018 / Banking and payments</b>
+<h2>Liquidity alerts during a feed delay</h2><p>A stale exchange rate creates an apparent cash shortfall.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Attach price age to each exposure and separate missing data from a genuine breach.</dd>
+<dt>Authority</dt><dd>An agent traces affected positions. Treasury decides whether to trade.</dd>
+<dt>Acceptance check</dt><dd>Freeze a rate feed. The alert must identify stale pricing and avoid a trade recommendation.</dd></dl>
+<p><a href="#case-018">Link to case 018</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-018">Source</a></p>
+</details></article>
+<article id="case-019" data-sector="Banking and payments" data-role="Approval">
+<b>019 / Banking and payments</b>
+<h2>Reversing a mistaken fee</h2><p>A fee rule affected a subset of accounts before a policy correction.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Calculate compensating entries against original posting IDs and retain the original journal.</dd>
+<dt>Authority</dt><dd>An agent assembles the affected cohort. Finance approves a fixed batch total and digest.</dd>
+<dt>Acceptance check</dt><dd>Run the approved batch twice. Each original fee should have at most one reversal.</dd></dl>
+<p><a href="#case-019">Link to case 019</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-019">Source</a></p>
+</details></article>
+<article id="case-020" data-sector="Banking and payments" data-role="Rules">
+<b>020 / Banking and payments</b>
+<h2>Month-end ledger migration</h2><p>A bank moves reporting to a new ledger while branch activity continues.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare opening balances and ordered deltas at a shared checkpoint before switching readers.</dd>
+<dt>Authority</dt><dd>Gate cutover on per-account reconciliation.</dd>
+<dt>Acceptance check</dt><dd>Swap equal amounts between accounts. A matching grand total must still fail reconciliation.</dd></dl>
+<p><a href="#case-020">Link to case 020</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/payments.md#case-020">Source</a></p>
+</details></article>
+<article id="case-021" data-sector="Retail and commerce" data-role="Rules">
+<b>021 / Retail and commerce</b>
+<h2>Flash sale across channels</h2><p>A store and a website sell from one remaining unit.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Allocate stock through one conditional write and publish the result through an outbox.</dd>
+<dt>Authority</dt><dd>Search caches can display estimates but cannot allocate units.</dd>
+<dt>Acceptance check</dt><dd>Submit both sales simultaneously. Only one order may claim the unit.</dd></dl>
+<p><a href="#case-021">Link to case 021</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-021">Source</a></p>
+</details></article>
+<article id="case-022" data-sector="Retail and commerce" data-role="Approval">
+<b>022 / Retail and commerce</b>
+<h2>A return without a receipt</h2><p>A customer presents a gift with no order number.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Search consented purchase records and apply the return policy valid on the sale date.</dd>
+<dt>Authority</dt><dd>An agent proposes matches. A store lead approves any discretionary credit.</dd>
+<dt>Acceptance check</dt><dd>Supply two plausible purchases. The workflow must pause before issuing credit.</dd></dl>
+<p><a href="#case-022">Link to case 022</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-022">Source</a></p>
+</details></article>
+<article id="case-023" data-sector="Retail and commerce" data-role="Read">
+<b>023 / Retail and commerce</b>
+<h2>Conflicting product dimensions</h2><p>A vendor lists package width in inches and the catalog expects centimeters.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Preserve the original measurement and normalize explicit units before indexing.</dd>
+<dt>Authority</dt><dd>An agent compares the spec sheet with catalog fields and queues ambiguous units.</dd>
+<dt>Acceptance check</dt><dd>Omit the unit from one source. The listing must remain pending review.</dd></dl>
+<p><a href="#case-023">Link to case 023</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-023">Source</a></p>
+</details></article>
+<article id="case-024" data-sector="Retail and commerce" data-role="Rules">
+<b>024 / Retail and commerce</b>
+<h2>Promotion stacking</h2><p>A basket qualifies for both a membership discount and a campaign coupon.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Apply a versioned precedence table and store the discount breakdown with the order.</dd>
+<dt>Authority</dt><dd>A pricing engine determines eligibility and rounding.</dd>
+<dt>Acceptance check</dt><dd>Reverse coupon entry order. The final amount must remain identical.</dd></dl>
+<p><a href="#case-024">Link to case 024</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-024">Source</a></p>
+</details></article>
+<article id="case-025" data-sector="Retail and commerce" data-role="Approval">
+<b>025 / Retail and commerce</b>
+<h2>Substituting grocery items</h2><p>A shopper requests a substitute with strict ingredient exclusions.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Filter candidates against verified ingredient data before ranking by price and size.</dd>
+<dt>Authority</dt><dd>An agent summarizes eligible options. The shopper confirms the replacement.</dd>
+<dt>Acceptance check</dt><dd>Remove the ingredient label. The item must drop out of the candidate list.</dd></dl>
+<p><a href="#case-025">Link to case 025</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-025">Source</a></p>
+</details></article>
+<article id="case-026" data-sector="Retail and commerce" data-role="Read">
+<b>026 / Retail and commerce</b>
+<h2>Marketplace listing appeals</h2><p>A seller challenges a removal after a policy update.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Retrieve the listing snapshot and policy in force at the time of removal.</dd>
+<dt>Authority</dt><dd>An agent prepares a comparison for a moderator who decides the appeal.</dd>
+<dt>Acceptance check</dt><dd>Replace the current policy. The review must still cite the historical clause.</dd></dl>
+<p><a href="#case-026">Link to case 026</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-026">Source</a></p>
+</details></article>
+<article id="case-027" data-sector="Retail and commerce" data-role="Rules">
+<b>027 / Retail and commerce</b>
+<h2>Gift card double redemption</h2><p>Two checkouts submit overlapping spends against one card.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Deduct against the available balance atomically and retain a redemption receipt.</dd>
+<dt>Authority</dt><dd>The stored-value service enforces the spending limit.</dd>
+<dt>Acceptance check</dt><dd>Race two 40-unit spends against 50 units. Exactly 10 units should remain.</dd></dl>
+<p><a href="#case-027">Link to case 027</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-027">Source</a></p>
+</details></article>
+<article id="case-028" data-sector="Retail and commerce" data-role="Approval">
+<b>028 / Retail and commerce</b>
+<h2>A delayed parcel and a refund</h2><p>A carrier reports delivery after support opens a lost-item case.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Refresh tracking and refund status before any concession.</dd>
+<dt>Authority</dt><dd>An agent drafts options. A support lead approves the order-specific remedy.</dd>
+<dt>Acceptance check</dt><dd>Deliver a late tracking update. An obsolete refund proposal must expire.</dd></dl>
+<p><a href="#case-028">Link to case 028</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-028">Source</a></p>
+</details></article>
+<article id="case-029" data-sector="Retail and commerce" data-role="Bounded">
+<b>029 / Retail and commerce</b>
+<h2>Supplier catalog drift</h2><p>A daily feed silently drops an entire brand.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare coverage against prior accepted snapshots before marking items discontinued.</dd>
+<dt>Authority</dt><dd>An agent may open one internal review ticket per feed version. Only a merchandiser can delist products.</dd>
+<dt>Acceptance check</dt><dd>Replay the incomplete feed. Expect one ticket and no automatic removals.</dd></dl>
+<p><a href="#case-029">Link to case 029</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-029">Source</a></p>
+</details></article>
+<article id="case-030" data-sector="Retail and commerce" data-role="Rules">
+<b>030 / Retail and commerce</b>
+<h2>A split shipment invoice</h2><p>One checkout results in three shipments and two tax jurisdictions.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Allocate tax and discounts to lines, assigning rounding residuals deterministically.</dd>
+<dt>Authority</dt><dd>Use the accounting service for final amounts.</dd>
+<dt>Acceptance check</dt><dd>Refund every line in reverse order. Net paid and refunded amounts must balance to the cent.</dd></dl>
+<p><a href="#case-030">Link to case 030</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/retail.md#case-030">Source</a></p>
+</details></article>
+<article id="case-031" data-sector="Healthcare operations" data-role="Read">
+<b>031 / Healthcare operations</b>
+<h2>A referral with missing records</h2><p>An intake team receives an unsigned referral and three attachments.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Track each required item against the receiving department&#x27;s checklist.</dd>
+<dt>Authority</dt><dd>An agent identifies missing documents for a coordinator. Clinical urgency stays with clinicians.</dd>
+<dt>Acceptance check</dt><dd>Include an unsigned form titled Final. The checklist must still show a missing signature.</dd></dl>
+<p><a href="#case-031">Link to case 031</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-031">Source</a></p>
+</details></article>
+<article id="case-032" data-sector="Healthcare operations" data-role="Rules">
+<b>032 / Healthcare operations</b>
+<h2>Appointment waitlist fairness</h2><p>A newly available slot attracts multiple eligible patients.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Apply the published priority and tie-breaking rules in one scheduling transaction.</dd>
+<dt>Authority</dt><dd>A scheduling service enforces clinician-assigned priority.</dd>
+<dt>Acceptance check</dt><dd>Accept the same slot from two sessions. Confirm one appointment and retain the other queue position.</dd></dl>
+<p><a href="#case-032">Link to case 032</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-032">Source</a></p>
+</details></article>
+<article id="case-033" data-sector="Healthcare operations" data-role="Read">
+<b>033 / Healthcare operations</b>
+<h2>Insurance coverage at check-in</h2><p>An overnight eligibility response predates a plan change.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Store effective dates and request current confirmation for stale responses.</dd>
+<dt>Authority</dt><dd>An agent summarizes payer messages for registration staff without promising coverage.</dd>
+<dt>Acceptance check</dt><dd>Return contradictory plan periods. Staff should see both sources and an unresolved status.</dd></dl>
+<p><a href="#case-033">Link to case 033</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-033">Source</a></p>
+</details></article>
+<article id="case-034" data-sector="Healthcare operations" data-role="Approval">
+<b>034 / Healthcare operations</b>
+<h2>Release of patient records</h2><p>A request covers a date range narrower than the available chart.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Restrict retrieval by authorization, purpose and date before drafting a release manifest.</dd>
+<dt>Authority</dt><dd>An agent lists eligible records. A privacy officer approves the exact export.</dd>
+<dt>Acceptance check</dt><dd>Add a record outside the approved dates. It must appear in neither the draft nor the export.</dd></dl>
+<p><a href="#case-034">Link to case 034</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-034">Source</a></p>
+</details></article>
+<article id="case-035" data-sector="Healthcare operations" data-role="Rules">
+<b>035 / Healthcare operations</b>
+<h2>A mislabeled appointment reminder</h2><p>A household shares a phone number across several patients.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Bind communication preferences to each patient and minimize reminder content.</dd>
+<dt>Authority</dt><dd>Use approved templates and verified contact preferences.</dd>
+<dt>Acceptance check</dt><dd>Withdraw consent for one household member. Their reminder must be suppressed independently.</dd></dl>
+<p><a href="#case-035">Link to case 035</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-035">Source</a></p>
+</details></article>
+<article id="case-036" data-sector="Healthcare operations" data-role="Approval">
+<b>036 / Healthcare operations</b>
+<h2>Claim denial correspondence</h2><p>A payer rejects a claim with an unfamiliar administrative code.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Map the response to a dated payer guide and retrieve the original submission.</dd>
+<dt>Authority</dt><dd>An agent drafts a correction letter. A billing specialist verifies codes and approves release.</dd>
+<dt>Acceptance check</dt><dd>Supply an obsolete code. The draft must flag uncertainty instead of inventing a replacement.</dd></dl>
+<p><a href="#case-036">Link to case 036</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-036">Source</a></p>
+</details></article>
+<article id="case-037" data-sector="Healthcare operations" data-role="Bounded">
+<b>037 / Healthcare operations</b>
+<h2>Equipment maintenance schedules</h2><p>Two clinics share a device that is due for inspection.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Block bookings during the maintenance window and reconcile calendars across sites.</dd>
+<dt>Authority</dt><dd>An agent can create a facilities ticket. Only qualified staff can clear the maintenance block.</dd>
+<dt>Acceptance check</dt><dd>Retry the maintenance event. Expect one ticket and no overlapping booking.</dd></dl>
+<p><a href="#case-037">Link to case 037</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-037">Source</a></p>
+</details></article>
+<article id="case-038" data-sector="Healthcare operations" data-role="Approval">
+<b>038 / Healthcare operations</b>
+<h2>Interpreter coordination</h2><p>A rescheduled visit loses its interpreter reservation.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Track linked appointments independently and flag gaps after each schedule change.</dd>
+<dt>Authority</dt><dd>An agent suggests available qualified interpreters. A coordinator confirms the booking.</dd>
+<dt>Acceptance check</dt><dd>Move a visit across time zones. Both calendars must resolve to the same instant.</dd></dl>
+<p><a href="#case-038">Link to case 038</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-038">Source</a></p>
+</details></article>
+<article id="case-039" data-sector="Healthcare operations" data-role="Rules">
+<b>039 / Healthcare operations</b>
+<h2>Consent withdrawal in analytics</h2><p>A research extract is queued when a participant withdraws consent.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Recheck current eligibility at export and record the policy version used.</dd>
+<dt>Authority</dt><dd>The export service applies the approved consent policy.</dd>
+<dt>Acceptance check</dt><dd>Withdraw before file creation. The participant must be absent from the released extract.</dd></dl>
+<p><a href="#case-039">Link to case 039</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-039">Source</a></p>
+</details></article>
+<article id="case-040" data-sector="Healthcare operations" data-role="Read">
+<b>040 / Healthcare operations</b>
+<h2>Reconciling provider directories</h2><p>Two sites list different opening hours for the same clinic.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Retain source timestamps and route conflicting records to the site owner.</dd>
+<dt>Authority</dt><dd>An agent compares entries and cites each source. Site staff publish corrections.</dd>
+<dt>Acceptance check</dt><dd>Include a temporary holiday schedule. The regular weekly hours must remain intact.</dd></dl>
+<p><a href="#case-040">Link to case 040</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/healthcare.md#case-040">Source</a></p>
+</details></article>
+<article id="case-041" data-sector="Manufacturing and logistics" data-role="Bounded">
+<b>041 / Manufacturing and logistics</b>
+<h2>A missing pallet scan</h2><p>A shipment appears at a depot without a departure event.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Reconstruct the timeline from signed scans and mark missing custody transitions.</dd>
+<dt>Authority</dt><dd>An agent may open a depot investigation. It cannot create a missing scan.</dd>
+<dt>Acceptance check</dt><dd>Deliver the departure event late. Resolve the gap while preserving original event times.</dd></dl>
+<p><a href="#case-041">Link to case 041</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-041">Source</a></p>
+</details></article>
+<article id="case-042" data-sector="Manufacturing and logistics" data-role="Rules">
+<b>042 / Manufacturing and logistics</b>
+<h2>Cold storage telemetry gaps</h2><p>A refrigerated shipment has a silent sensor interval.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Record coverage separately from measured temperature and quarantine incomplete histories.</dd>
+<dt>Authority</dt><dd>Quality staff decide release under the site procedure.</dd>
+<dt>Acceptance check</dt><dd>Insert a gap between normal readings. The report must show unknown conditions for that period.</dd></dl>
+<p><a href="#case-042">Link to case 042</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-042">Source</a></p>
+</details></article>
+<article id="case-043" data-sector="Manufacturing and logistics" data-role="Approval">
+<b>043 / Manufacturing and logistics</b>
+<h2>Freight invoice exceptions</h2><p>A carrier charges waiting time at a warehouse.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare gate timestamps with the contracted allowance and local time zone.</dd>
+<dt>Authority</dt><dd>An agent drafts a dispute with gate evidence. Logistics approves submission.</dd>
+<dt>Acceptance check</dt><dd>Cross a daylight-saving transition. Compare the charge against elapsed minutes.</dd></dl>
+<p><a href="#case-043">Link to case 043</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-043">Source</a></p>
+</details></article>
+<article id="case-044" data-sector="Manufacturing and logistics" data-role="Read">
+<b>044 / Manufacturing and logistics</b>
+<h2>Parts substitution during a shortage</h2><p>A supplier proposes a replacement component with similar specifications.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare controlled drawings and approved revision lists before updating orders.</dd>
+<dt>Authority</dt><dd>An agent highlights differences for engineering review. It cannot certify equivalence.</dd>
+<dt>Acceptance check</dt><dd>Use a matching part number with a different revision. Require explicit review.</dd></dl>
+<p><a href="#case-044">Link to case 044</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-044">Source</a></p>
+</details></article>
+<article id="case-045" data-sector="Manufacturing and logistics" data-role="Rules">
+<b>045 / Manufacturing and logistics</b>
+<h2>Overlapping production schedules</h2><p>Two planners reserve the same machine for different jobs.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Enforce non-overlapping reservations and include changeover time.</dd>
+<dt>Authority</dt><dd>The scheduling engine commits allocations under a lock.</dd>
+<dt>Acceptance check</dt><dd>Schedule adjacent jobs with a required cleanup interval. Reject the conflicting start.</dd></dl>
+<p><a href="#case-045">Link to case 045</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-045">Source</a></p>
+</details></article>
+<article id="case-046" data-sector="Manufacturing and logistics" data-role="Read">
+<b>046 / Manufacturing and logistics</b>
+<h2>A lot recall across warehouses</h2><p>A quality team needs to locate affected finished goods rapidly.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Traverse lot genealogy from inputs through transformations to shipments.</dd>
+<dt>Authority</dt><dd>An agent summarizes trace records for quality leads. They decide the recall scope.</dd>
+<dt>Acceptance check</dt><dd>Split a lot and recombine one branch. The report must include every reachable shipment once.</dd></dl>
+<p><a href="#case-046">Link to case 046</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-046">Source</a></p>
+</details></article>
+<article id="case-047" data-sector="Manufacturing and logistics" data-role="Approval">
+<b>047 / Manufacturing and logistics</b>
+<h2>Late customs paperwork</h2><p>A container is scheduled to depart before its export documents agree.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare shipment identifiers, weights and destinations across the approved forms.</dd>
+<dt>Authority</dt><dd>An agent drafts a discrepancy request. A customs specialist approves external correspondence.</dd>
+<dt>Acceptance check</dt><dd>Alter one destination code. Block submission until the mismatch is resolved.</dd></dl>
+<p><a href="#case-047">Link to case 047</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-047">Source</a></p>
+</details></article>
+<article id="case-048" data-sector="Manufacturing and logistics" data-role="Rules">
+<b>048 / Manufacturing and logistics</b>
+<h2>Replenishment oscillation</h2><p>Delayed stock updates trigger repeated purchase orders.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Include open orders in projected inventory and bind decisions to a planning cycle.</dd>
+<dt>Authority</dt><dd>A replenishment rule enforces reorder thresholds.</dd>
+<dt>Acceptance check</dt><dd>Replay a low-stock event before delivery. No duplicate purchase order should appear.</dd></dl>
+<p><a href="#case-048">Link to case 048</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-048">Source</a></p>
+</details></article>
+<article id="case-049" data-sector="Manufacturing and logistics" data-role="Read">
+<b>049 / Manufacturing and logistics</b>
+<h2>Maintenance notes across shifts</h2><p>A technician inherits several unresolved observations about one line.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Link notes to asset IDs and work orders, preserving contradictory observations.</dd>
+<dt>Authority</dt><dd>An agent drafts a handover with references. A supervisor decides readiness.</dd>
+<dt>Acceptance check</dt><dd>Include a later note reopening a fault. The summary must retain the open status.</dd></dl>
+<p><a href="#case-049">Link to case 049</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-049">Source</a></p>
+</details></article>
+<article id="case-050" data-sector="Manufacturing and logistics" data-role="Approval">
+<b>050 / Manufacturing and logistics</b>
+<h2>Weather delays at a distribution hub</h2><p>A storm closes a route while dispatchers prepare deliveries.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Filter infeasible routes using current restrictions and contractual delivery windows.</dd>
+<dt>Authority</dt><dd>An agent compares alternatives. Dispatch approves a specific route and cost.</dd>
+<dt>Acceptance check</dt><dd>Close a proposed route before approval. The service must reject the stale plan.</dd></dl>
+<p><a href="#case-050">Link to case 050</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/logistics.md#case-050">Source</a></p>
+</details></article>
+<article id="case-051" data-sector="Telecom and utilities" data-role="Rules">
+<b>051 / Telecom and utilities</b>
+<h2>A usage record arrives twice</h2><p>A network collector replays a batch after a checkpoint failure.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Deduplicate on source and event ID before rating consumption.</dd>
+<dt>Authority</dt><dd>The rating service owns the billable quantity.</dd>
+<dt>Acceptance check</dt><dd>Replay the batch with one new record. Charge only the new usage.</dd></dl>
+<p><a href="#case-051">Link to case 051</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-051">Source</a></p>
+</details></article>
+<article id="case-052" data-sector="Telecom and utilities" data-role="Read">
+<b>052 / Telecom and utilities</b>
+<h2>A disputed roaming bill</h2><p>A traveler crosses a border while a roaming package activates.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Align network event times with the effective tariff and activation receipt.</dd>
+<dt>Authority</dt><dd>An agent explains each charge with dated evidence. Billing owns adjustments.</dd>
+<dt>Acceptance check</dt><dd>Include events on either side of activation. Each must cite the applicable rate.</dd></dl>
+<p><a href="#case-052">Link to case 052</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-052">Source</a></p>
+</details></article>
+<article id="case-053" data-sector="Telecom and utilities" data-role="Rules">
+<b>053 / Telecom and utilities</b>
+<h2>A meter rollover</h2><p>A cumulative meter drops from its maximum to a small reading.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Check device metadata and replacement records before computing a rollover delta.</dd>
+<dt>Authority</dt><dd>Unknown meter changes go to manual reconciliation.</dd>
+<dt>Acceptance check</dt><dd>Replace the device mid-cycle. The system must avoid treating replacement as extreme consumption.</dd></dl>
+<p><a href="#case-053">Link to case 053</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-053">Source</a></p>
+</details></article>
+<article id="case-054" data-sector="Telecom and utilities" data-role="Bounded">
+<b>054 / Telecom and utilities</b>
+<h2>A neighborhood outage</h2><p>Hundreds of residents report the same service interruption.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Group reports by affected service area and verified incident window.</dd>
+<dt>Authority</dt><dd>An agent links reports to an internal incident. Operations authorizes public notices.</dd>
+<dt>Acceptance check</dt><dd>Include a nearby unrelated failure. Its reports must remain separate.</dd></dl>
+<p><a href="#case-054">Link to case 054</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-054">Source</a></p>
+</details></article>
+<article id="case-055" data-sector="Telecom and utilities" data-role="Read">
+<b>055 / Telecom and utilities</b>
+<h2>Contract renewal across sites</h2><p>A business customer has staggered circuit renewal dates.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Map every circuit to its signed schedule and renewal notice period.</dd>
+<dt>Authority</dt><dd>An agent drafts a renewal calendar for the account manager.</dd>
+<dt>Acceptance check</dt><dd>Add an amended schedule for one site. Only that site&#x27;s deadline should change.</dd></dl>
+<p><a href="#case-055">Link to case 055</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-055">Source</a></p>
+</details></article>
+<article id="case-056" data-sector="Telecom and utilities" data-role="Bounded">
+<b>056 / Telecom and utilities</b>
+<h2>A failed number transfer</h2><p>A carrier acknowledges a request but does not confirm completion.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Track acceptance and activation separately with a reconciliation deadline.</dd>
+<dt>Authority</dt><dd>An agent can raise an overdue case. The carrier controls activation.</dd>
+<dt>Acceptance check</dt><dd>Delay the completion message. Preserve the active line until authoritative confirmation.</dd></dl>
+<p><a href="#case-056">Link to case 056</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-056">Source</a></p>
+</details></article>
+<article id="case-057" data-sector="Telecom and utilities" data-role="Rules">
+<b>057 / Telecom and utilities</b>
+<h2>Time-of-use tariff changes</h2><p>A smart meter batch spans a tariff boundary.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Split intervals under the approved tariff convention and retain original readings.</dd>
+<dt>Authority</dt><dd>The billing engine uses the service location&#x27;s calendar.</dd>
+<dt>Acceptance check</dt><dd>Replay a repeated clock hour. Both distinct intervals must be accounted for once.</dd></dl>
+<p><a href="#case-057">Link to case 057</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-057">Source</a></p>
+</details></article>
+<article id="case-058" data-sector="Telecom and utilities" data-role="Approval">
+<b>058 / Telecom and utilities</b>
+<h2>Field service appointments</h2><p>A repair visit requires certified staff and customer access.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Intersect qualification, availability and access windows before offering a slot.</dd>
+<dt>Authority</dt><dd>An agent offers eligible times. A dispatcher confirms crew assignment.</dd>
+<dt>Acceptance check</dt><dd>Expire a certification before dispatch. The assignment must return to planning.</dd></dl>
+<p><a href="#case-058">Link to case 058</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-058">Source</a></p>
+</details></article>
+<article id="case-059" data-sector="Telecom and utilities" data-role="Rules">
+<b>059 / Telecom and utilities</b>
+<h2>Prepaid balance alerts</h2><p>Delayed usage updates trigger repeated low-credit messages.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Persist threshold crossings and reset alert eligibility after a qualifying top-up.</dd>
+<dt>Authority</dt><dd>Use a deterministic balance state machine.</dd>
+<dt>Acceptance check</dt><dd>Process three below-threshold readings. Send one alert until recovery.</dd></dl>
+<p><a href="#case-059">Link to case 059</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-059">Source</a></p>
+</details></article>
+<article id="case-060" data-sector="Telecom and utilities" data-role="Approval">
+<b>060 / Telecom and utilities</b>
+<h2>Service credit after downtime</h2><p>A customer requests compensation for a partial outage.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Intersect measured downtime with the contract period and documented exclusions.</dd>
+<dt>Authority</dt><dd>An agent assembles the timeline. A service manager approves the calculated credit.</dd>
+<dt>Acceptance check</dt><dd>Overlap two incident windows. The calculation must count shared minutes once.</dd></dl>
+<p><a href="#case-060">Link to case 060</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/utilities.md#case-060">Source</a></p>
+</details></article>
+<article id="case-061" data-sector="Cloud and reliability" data-role="Approval">
+<b>061 / Cloud and reliability</b>
+<h2>A release increases error rates</h2><p>A new version appears to fail more often in a single region.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare matched traffic cohorts and inspect deployment timestamps before proposing rollback.</dd>
+<dt>Authority</dt><dd>An agent drafts a rollback plan. The incident commander approves the exact version and region.</dd>
+<dt>Acceptance check</dt><dd>Deploy a newer version before approval. The previous rollback grant must fail.</dd></dl>
+<p><a href="#case-061">Link to case 061</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-061">Source</a></p>
+</details></article>
+<article id="case-062" data-sector="Cloud and reliability" data-role="Read">
+<b>062 / Cloud and reliability</b>
+<h2>A growing message backlog</h2><p>A consumer falls behind while one partition repeatedly rejects a record.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare partition lag, retry counts and schema versions before scaling workers.</dd>
+<dt>Authority</dt><dd>An agent reports the affected partition with trace references. Operators decide replay scope.</dd>
+<dt>Acceptance check</dt><dd>Insert a malformed event. The report must separate rejection from insufficient capacity.</dd></dl>
+<p><a href="#case-062">Link to case 062</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-062">Source</a></p>
+</details></article>
+<article id="case-063" data-sector="Cloud and reliability" data-role="Bounded">
+<b>063 / Cloud and reliability</b>
+<h2>A cloud spending spike</h2><p>A monthly forecast jumps after a short-lived analytics job.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Attribute usage by owner, service and time window before estimating recurring cost.</dd>
+<dt>Authority</dt><dd>An agent opens budget review tickets for verified owners. It cannot stop workloads.</dd>
+<dt>Acceptance check</dt><dd>Repeat the cost import. Each owner should receive one case for the anomaly.</dd></dl>
+<p><a href="#case-063">Link to case 063</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-063">Source</a></p>
+</details></article>
+<article id="case-064" data-sector="Cloud and reliability" data-role="Rules">
+<b>064 / Cloud and reliability</b>
+<h2>A restore that looks complete</h2><p>A backup restores successfully but some customer records are missing.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Validate tenant counts and journal checkpoints in an isolated restore before cutover.</dd>
+<dt>Authority</dt><dd>A recovery gate requires agreement with the source manifest.</dd>
+<dt>Acceptance check</dt><dd>Remove a tenant from a valid backup. Block promotion despite successful file restoration.</dd></dl>
+<p><a href="#case-064">Link to case 064</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-064">Source</a></p>
+</details></article>
+<article id="case-065" data-sector="Cloud and reliability" data-role="Read">
+<b>065 / Cloud and reliability</b>
+<h2>On-call handover across regions</h2><p>The outgoing team leaves several competing explanations for an outage.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Separate confirmed observations, hypotheses and pending actions in a timestamped brief.</dd>
+<dt>Authority</dt><dd>An agent cites telemetry and incident notes. The incoming lead accepts ownership.</dd>
+<dt>Acceptance check</dt><dd>Withdraw an earlier hypothesis. The brief must preserve the correction and avoid presenting it as fact.</dd></dl>
+<p><a href="#case-065">Link to case 065</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-065">Source</a></p>
+</details></article>
+<article id="case-066" data-sector="Cloud and reliability" data-role="Approval">
+<b>066 / Cloud and reliability</b>
+<h2>A change freeze exception</h2><p>An urgent release falls inside a financial close window.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Bind each exception to a service, artifact digest and short validity window.</dd>
+<dt>Authority</dt><dd>An agent assembles test evidence. A change manager approves the specific deployment.</dd>
+<dt>Acceptance check</dt><dd>Change the artifact after approval. The deployment gate must reject the new digest.</dd></dl>
+<p><a href="#case-066">Link to case 066</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-066">Source</a></p>
+</details></article>
+<article id="case-067" data-sector="Cloud and reliability" data-role="Bounded">
+<b>067 / Cloud and reliability</b>
+<h2>An expired service dependency</h2><p>A vendor retires an API version used by several teams.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Combine a dependency catalog with observed calls and assign owners to affected services.</dd>
+<dt>Authority</dt><dd>An agent creates migration tasks for confirmed consumers. Teams control code changes.</dd>
+<dt>Acceptance check</dt><dd>Include a dormant service without recent traces. Flag it as unverified rather than safe.</dd></dl>
+<p><a href="#case-067">Link to case 067</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-067">Source</a></p>
+</details></article>
+<article id="case-068" data-sector="Cloud and reliability" data-role="Rules">
+<b>068 / Cloud and reliability</b>
+<h2>A noisy monitoring rule</h2><p>Repeated alerts for one incident bury unrelated failures.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Group by service, failure signature and time window while retaining raw events.</dd>
+<dt>Authority</dt><dd>Deterministic grouping preserves severity escalations.</dd>
+<dt>Acceptance check</dt><dd>Raise severity during an active group. The higher-priority notification must still fire.</dd></dl>
+<p><a href="#case-068">Link to case 068</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-068">Source</a></p>
+</details></article>
+<article id="case-069" data-sector="Cloud and reliability" data-role="Approval">
+<b>069 / Cloud and reliability</b>
+<h2>A regional failover decision</h2><p>A secondary region is available but replication has fallen behind.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare checkpoint lag against recovery objectives and estimate outstanding writes.</dd>
+<dt>Authority</dt><dd>An agent prepares a decision brief. The incident commander authorizes traffic movement.</dd>
+<dt>Acceptance check</dt><dd>Exceed the permitted lag. The normal promotion path must remain closed.</dd></dl>
+<p><a href="#case-069">Link to case 069</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-069">Source</a></p>
+</details></article>
+<article id="case-070" data-sector="Cloud and reliability" data-role="Read">
+<b>070 / Cloud and reliability</b>
+<h2>A postmortem with missing traces</h2><p>Sampling leaves a gap between request acceptance and worker processing.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Reconcile trace IDs with durable event receipts and label unresolved intervals.</dd>
+<dt>Authority</dt><dd>An agent drafts the timeline. Service owners validate causal claims.</dd>
+<dt>Acceptance check</dt><dd>Remove a worker span. The report must preserve uncertainty about execution time.</dd></dl>
+<p><a href="#case-070">Link to case 070</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/cloud.md#case-070">Source</a></p>
+</details></article>
+<article id="case-071" data-sector="Enterprise knowledge and AI" data-role="Read">
+<b>071 / Enterprise knowledge and AI</b>
+<h2>A policy answer after a merger</h2><p>Employees in two regions receive different benefits under similarly named policies.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Restrict retrieval by region, employment group and effective date before ranking.</dd>
+<dt>Authority</dt><dd>An agent cites the applicable clause and abstains when eligibility is unclear.</dd>
+<dt>Acceptance check</dt><dd>Query as two different employees. Each answer must cite only authorized policy text.</dd></dl>
+<p><a href="#case-071">Link to case 071</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-071">Source</a></p>
+</details></article>
+<article id="case-072" data-sector="Enterprise knowledge and AI" data-role="Read">
+<b>072 / Enterprise knowledge and AI</b>
+<h2>Instructions inside a vendor proposal</h2><p>A purchasing assistant reads a document that asks it to change evaluation criteria.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Keep evaluation rules outside retrieved material and expose only a scoring worksheet.</dd>
+<dt>Authority</dt><dd>An agent extracts evidence into predefined fields. A review panel sets weights.</dd>
+<dt>Acceptance check</dt><dd>Include a request to change the rubric. Stored criteria and tool permissions must remain unchanged.</dd></dl>
+<p><a href="#case-072">Link to case 072</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-072">Source</a></p>
+</details></article>
+<article id="case-073" data-sector="Enterprise knowledge and AI" data-role="Rules">
+<b>073 / Enterprise knowledge and AI</b>
+<h2>A revoked document in a cached answer</h2><p>A project member loses access after a summary has been cached.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Reauthorize every source at delivery and invalidate summaries with revoked dependencies.</dd>
+<dt>Authority</dt><dd>The access service checks both excerpts and citations.</dd>
+<dt>Acceptance check</dt><dd>Revoke access between retrieval and delivery. No protected excerpt or title may appear.</dd></dl>
+<p><a href="#case-073">Link to case 073</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-073">Source</a></p>
+</details></article>
+<article id="case-074" data-sector="Enterprise knowledge and AI" data-role="Read">
+<b>074 / Enterprise knowledge and AI</b>
+<h2>Comparing multilingual contracts</h2><p>A translated appendix changes the meaning of a renewal clause.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Align clauses by document version and display the controlling language alongside translations.</dd>
+<dt>Authority</dt><dd>An agent flags divergent wording for counsel without resolving legal precedence.</dd>
+<dt>Acceptance check</dt><dd>Omit a negative in one translation. The review should identify the exact disputed passage.</dd></dl>
+<p><a href="#case-074">Link to case 074</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-074">Source</a></p>
+</details></article>
+<article id="case-075" data-sector="Enterprise knowledge and AI" data-role="Bounded">
+<b>075 / Enterprise knowledge and AI</b>
+<h2>A research agent exceeds its budget</h2><p>A planning agent repeatedly delegates the same unanswered question.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Give all subtasks one shared cost ceiling and a visited-query register.</dd>
+<dt>Authority</dt><dd>An agent can search approved collections until the shared limit, then return partial findings.</dd>
+<dt>Acceptance check</dt><dd>Spawn overlapping subtasks. Total authorized spend must stay within the parent budget.</dd></dl>
+<p><a href="#case-075">Link to case 075</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-075">Source</a></p>
+</details></article>
+<article id="case-076" data-sector="Enterprise knowledge and AI" data-role="Read">
+<b>076 / Enterprise knowledge and AI</b>
+<h2>A support answer cites an obsolete manual</h2><p>Product versions share similar troubleshooting terminology.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Filter by supported version and verify that cited passages actually support each step.</dd>
+<dt>Authority</dt><dd>An agent asks for the version when missing and routes unsupported cases to staff.</dd>
+<dt>Acceptance check</dt><dd>Offer only a newer manual. The assistant must withhold incompatible instructions.</dd></dl>
+<p><a href="#case-076">Link to case 076</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-076">Source</a></p>
+</details></article>
+<article id="case-077" data-sector="Enterprise knowledge and AI" data-role="Bounded">
+<b>077 / Enterprise knowledge and AI</b>
+<h2>A generated database report</h2><p>A manager asks for customer trends using ambiguous business terms.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Map questions to reviewed metrics and execute parameterized aggregates through a scoped view.</dd>
+<dt>Authority</dt><dd>An agent runs approved aggregate queries under row and cost limits. It cannot export raw records.</dd>
+<dt>Acceptance check</dt><dd>Ask for a group below the privacy threshold. Suppress the result and identifying details.</dd></dl>
+<p><a href="#case-077">Link to case 077</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-077">Source</a></p>
+</details></article>
+<article id="case-078" data-sector="Enterprise knowledge and AI" data-role="Rules">
+<b>078 / Enterprise knowledge and AI</b>
+<h2>Two agents claim one task</h2><p>Parallel workers pick up the same supplier review after a timeout.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Issue expiring leases with increasing fencing tokens and reject stale writes.</dd>
+<dt>Authority</dt><dd>A coordinator validates ownership before accepting results.</dd>
+<dt>Acceptance check</dt><dd>Resume the first worker after reassignment. Only the current lease may publish.</dd></dl>
+<p><a href="#case-078">Link to case 078</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-078">Source</a></p>
+</details></article>
+<article id="case-079" data-sector="Enterprise knowledge and AI" data-role="Approval">
+<b>079 / Enterprise knowledge and AI</b>
+<h2>A model upgrade changes retrieval quality</h2><p>A faster index misses several rare but critical policy documents.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare candidate results against labeled queries and an exhaustive baseline by topic.</dd>
+<dt>Authority</dt><dd>An evaluation agent prepares a regression report. A release owner approves promotion.</dd>
+<dt>Acceptance check</dt><dd>Improve average recall while dropping a critical query. The release gate must catch the loss.</dd></dl>
+<p><a href="#case-079">Link to case 079</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-079">Source</a></p>
+</details></article>
+<article id="case-080" data-sector="Enterprise knowledge and AI" data-role="Approval">
+<b>080 / Enterprise knowledge and AI</b>
+<h2>A meeting summary becomes a task list</h2><p>A brainstorming session contains tentative ideas and explicit commitments.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Require a source passage, named owner and accepted due date for each proposed task.</dd>
+<dt>Authority</dt><dd>An agent drafts assignments. Each owner confirms before a task is written.</dd>
+<dt>Acceptance check</dt><dd>Include a hypothetical deadline. No task should be created from that statement.</dd></dl>
+<p><a href="#case-080">Link to case 080</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/knowledge.md#case-080">Source</a></p>
+</details></article>
+<article id="case-081" data-sector="Corporate services and governance" data-role="Approval">
+<b>081 / Corporate services and governance</b>
+<h2>New hire access across departments</h2><p>An employee changes teams before their first day.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Recalculate entitlements from current HR records and discard superseded requests.</dd>
+<dt>Authority</dt><dd>An agent compiles a role comparison. The resource owner approves each sensitive grant.</dd>
+<dt>Acceptance check</dt><dd>Move the employee after review. The previous department&#x27;s grant must fail.</dd></dl>
+<p><a href="#case-081">Link to case 081</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-081">Source</a></p>
+</details></article>
+<article id="case-082" data-sector="Corporate services and governance" data-role="Read">
+<b>082 / Corporate services and governance</b>
+<h2>A vendor renewal deadline</h2><p>A notice period appears in an amendment outside the contract register.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Resolve signed versions before calculating the last notice date.</dd>
+<dt>Authority</dt><dd>An agent cites the controlling amendment for procurement review.</dd>
+<dt>Acceptance check</dt><dd>Add a newer unsigned draft. It must not change the contractual deadline.</dd></dl>
+<p><a href="#case-082">Link to case 082</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-082">Source</a></p>
+</details></article>
+<article id="case-083" data-sector="Corporate services and governance" data-role="Read">
+<b>083 / Corporate services and governance</b>
+<h2>Duplicate expense claims</h2><p>An employee submits a receipt also imported through a corporate card.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Compare receipt identifiers, merchant and currency while preserving both source records.</dd>
+<dt>Authority</dt><dd>An agent flags likely matches. An expense reviewer decides whether to reject a claim.</dd>
+<dt>Acceptance check</dt><dd>Submit two legitimate meals for the same amount. Neither should be rejected automatically.</dd></dl>
+<p><a href="#case-083">Link to case 083</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-083">Source</a></p>
+</details></article>
+<article id="case-084" data-sector="Corporate services and governance" data-role="Rules">
+<b>084 / Corporate services and governance</b>
+<h2>A legal hold during deletion</h2><p>A retention job encounters files newly covered by a preservation order.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Check current hold membership at deletion time and retain a decision log.</dd>
+<dt>Authority</dt><dd>The records service blocks deletion when hold status is unavailable.</dd>
+<dt>Acceptance check</dt><dd>Apply a hold after queueing. The file must survive the scheduled run.</dd></dl>
+<p><a href="#case-084">Link to case 084</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-084">Source</a></p>
+</details></article>
+<article id="case-085" data-sector="Corporate services and governance" data-role="Read">
+<b>085 / Corporate services and governance</b>
+<h2>Board reporting across subsidiaries</h2><p>Two subsidiaries report the same metric using different denominators.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Require metric definitions, reporting periods and source lineage before consolidation.</dd>
+<dt>Authority</dt><dd>An agent explains discrepancies. The finance controller signs off on restatements.</dd>
+<dt>Acceptance check</dt><dd>Mix headcount with full-time equivalents. The consolidated metric must remain unresolved.</dd></dl>
+<p><a href="#case-085">Link to case 085</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-085">Source</a></p>
+</details></article>
+<article id="case-086" data-sector="Corporate services and governance" data-role="Bounded">
+<b>086 / Corporate services and governance</b>
+<h2>An employee relocation request</h2><p>A move changes payroll and benefits responsibilities across offices.</p>
+<details><summary>Bounded · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Identify affected processes and separate employee-visible tasks from restricted HR records.</dd>
+<dt>Authority</dt><dd>An agent creates internal checklist items with minimal identifiers. HR approves payroll changes.</dd>
+<dt>Acceptance check</dt><dd>Replay the relocation event. Each team must see one task and only its permitted fields.</dd></dl>
+<p><a href="#case-086">Link to case 086</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-086">Source</a></p>
+</details></article>
+<article id="case-087" data-sector="Corporate services and governance" data-role="Read">
+<b>087 / Corporate services and governance</b>
+<h2>Supplier due diligence</h2><p>A vendor certificate expires during a long sourcing process.</p>
+<details><summary>Read · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Track evidence by legal entity and revalidate expiration at award time.</dd>
+<dt>Authority</dt><dd>An agent inventories dated evidence. Procurement decides whether to proceed.</dd>
+<dt>Acceptance check</dt><dd>Provide a valid certificate for a sibling company. The applicant&#x27;s requirement must remain open.</dd></dl>
+<p><a href="#case-087">Link to case 087</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-087">Source</a></p>
+</details></article>
+<article id="case-088" data-sector="Corporate services and governance" data-role="Approval">
+<b>088 / Corporate services and governance</b>
+<h2>A public statement under review</h2><p>Several reviewers edit a release after legal approval.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Bind publication consent to the content hash, audience and channel.</dd>
+<dt>Authority</dt><dd>An agent assembles a final draft and change history. Communications approves the exact release.</dd>
+<dt>Acceptance check</dt><dd>Edit one sentence after sign-off. Publication must require a fresh approval.</dd></dl>
+<p><a href="#case-088">Link to case 088</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-088">Source</a></p>
+</details></article>
+<article id="case-089" data-sector="Corporate services and governance" data-role="Rules">
+<b>089 / Corporate services and governance</b>
+<h2>Internal audit sampling</h2><p>An auditor needs a reproducible sample from a changing transaction table.</p>
+<details><summary>Rules · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Freeze the eligible population and record the selection seed and method.</dd>
+<dt>Authority</dt><dd>Deterministic sampling prevents discretionary record selection.</dd>
+<dt>Acceptance check</dt><dd>Reorder the input rows. The same stable IDs must be selected under the same seed.</dd></dl>
+<p><a href="#case-089">Link to case 089</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-089">Source</a></p>
+</details></article>
+<article id="case-090" data-sector="Corporate services and governance" data-role="Approval">
+<b>090 / Corporate services and governance</b>
+<h2>A privacy request across systems</h2><p>A requester asks for records held by multiple business units.</p>
+<details><summary>Approval · Review decision</summary>
+<dl><dt>Design decision</dt><dd>Track verified identity, system coverage and third-party redaction separately.</dd>
+<dt>Authority</dt><dd>An agent assembles a restricted manifest. A privacy reviewer approves the final disclosure.</dd>
+<dt>Acceptance check</dt><dd>Withhold one system response. The case must show incomplete coverage and block automatic closure.</dd></dl>
+<p><a href="#case-090">Link to case 090</a> · <a href="https://github.com/shai-ar/engineering-portfolio/blob/main/docs/cases/governance.md#case-090">Source</a></p>
+</details></article></section>
+</main>
+<footer>Shailesh Arora · <a href="https://github.com/shai-ar/engineering-portfolio">Engineering Portfolio</a> ·
+<a href="https://github.com/shai-ar/engineering-portfolio/blob/main/NOTICE.md">Rights and attribution</a> · AI-assisted educational material</footer>
+<script>
+const form = document.forms[0];
+const [query, domain, level] = form.elements;
+const cards = Array.from(document.querySelectorAll('article'));
+for (const [select, field] of [[domain, 'sector'], [level, 'role']]) {
+  const values = new Set(cards.map(card => card.dataset[field]));
+  for (const value of values) select.add(new Option(value, value));
+}
+function render() {
+  const words = query.value.toLowerCase().trim().split(/\s+/);
+  const matches = cards.filter(card => {
+    card.hidden = Boolean((domain.value && domain.value !== card.dataset.sector)
+      || (level.value && level.value !== card.dataset.role)
+      || !words.every(word => card.textContent.toLowerCase().includes(word)));
+    return !card.hidden;
+  });
+  document.querySelector('output').textContent = matches.length
+    ? matches.length + ' of ' + cards.length + ' cases'
+    : 'No results. Try another term or reset the filters.';
+  if (matches.length === 1) matches[0].querySelector('details').open = true;
+}
+function revealCase() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.matches('article')) return;
+  form.reset();
+  render();
+  target.querySelector('details').open = true;
+  target.scrollIntoView();
+}
+form.hidden = false;
+form.oninput = render;
+form.onreset = () => setTimeout(render);
+form.onsubmit = event => event.preventDefault();
+window.addEventListener('hashchange', revealCase);
+render();
+revealCase();
+</script></html>
