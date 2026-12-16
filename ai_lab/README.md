@@ -24,7 +24,7 @@ The workers are deterministic Python functions. Authentication happens upstream.
 7. Memory, context compression, skills, sandboxed execution.
 8. Evaluations: task success, groundedness, policy violations, latency, cost and adversarial tests.
 9. Model internals: tokenization, attention, fine-tuning, inference and quantization.
-10. Enterprise scenarios: telecom billing, travel reservations, security triage, MuleSoft/Boomi integration, cloud incident response, product research.
+10. Enterprise scenarios: telecom billing, resource allocations, security triage, MuleSoft/Boomi integration, cloud incident response, product research.
 
 Only the offline hub baseline is implemented in this directory. Other tracks are planned.
 
