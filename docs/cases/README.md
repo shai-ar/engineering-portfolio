@@ -4,7 +4,7 @@
 
 90 scenarios across nine business domains explore a practical question. **Which decisions can software make, and which require a person?** Each case pairs a design decision with a failure you can introduce to check it.
 
-These are original, AI-assisted design exercises based on common enterprise workflows. They use fictional situations and make no client or production claims. Case 001 reports local test results. The remaining checks are proposed acceptance criteria. Linked labs exercise individual mechanisms.
+These are original, AI-assisted design exercises based on common enterprise workflows. They use fictional situations and make no client or production claims. Cases 001 and [075](../../lessons/004-spec-driven-delivery/README.md) report local test results. The remaining checks are proposed acceptance criteria. Linked labs exercise individual mechanisms.
 
 ## Start with a decision
 

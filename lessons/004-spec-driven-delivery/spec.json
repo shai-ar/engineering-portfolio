@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "case": "075",
+  "unit": "synthetic credit",
+  "scenarios": [
+    {
+      "id": "BUD-01",
+      "rule": "Admit an exact fit and refuse the next query.",
+      "budget": 5,
+      "steps": [
+        {"query": "index", "cost": 2, "decision": "granted", "remaining": 3},
+        {"query": "review", "cost": 3, "decision": "granted", "remaining": 0},
+        {"query": "expand", "cost": 1, "decision": "exhausted", "remaining": 0}
+      ]
+    },
+    {
+      "id": "BUD-02",
+      "rule": "A visited query cannot authorize a second dispatch, even after exhaustion.",
+      "budget": 3,
+      "steps": [
+        {"query": "index", "cost": 3, "decision": "granted", "remaining": 0},
+        {"query": "index", "cost": 3, "decision": "duplicate", "remaining": 0},
+        {"query": "index", "cost": 2, "decision": "conflict", "remaining": 0}
+      ]
+    },
+    {
+      "id": "BUD-03",
+      "rule": "A denied request leaves the balance and visited set unchanged.",
+      "budget": 2,
+      "steps": [
+        {"query": "expand", "cost": 3, "decision": "exhausted", "remaining": 2},
+        {"query": "expand", "cost": 2, "decision": "granted", "remaining": 0}
+      ]
+    }
+  ],
+  "race": {
+    "id": "BUD-04",
+    "budget": 10,
+    "workers": 8,
+    "cost": 3,
+    "granted": 3,
+    "remaining": 1
+  }
+}
