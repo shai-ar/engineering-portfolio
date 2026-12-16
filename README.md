@@ -8,6 +8,10 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 **[Workshop](lessons/workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
 
+## Spec-driven software delivery
+
+[Follow a shared agent budget from specification to rollback](lessons/004-spec-driven-delivery/README.md). Eight workers compete for ten credits. Change the per-query limit and verify that rollback preserves prior spending. Run `python -m scripts.deliver_budget` locally with Python 3.11+.
+
 ## Enterprise case studies
 
 **[Explore the live archive](https://shai-ar.github.io/engineering-portfolio/)** · [Download the offline edition](https://github.com/shai-ar/engineering-portfolio/raw/refs/heads/gh-pages/index.html)

@@ -71,7 +71,9 @@ A planning agent repeatedly delegates the same unanswered question.
 
 **Bounded** — An agent can search approved collections until the shared limit, then return partial findings.
 
-**Acceptance check** — Spawn overlapping subtasks. Total authorized spend must stay within the parent budget.
+**Observed result** — Eight concurrent requests at three credits each shared a ten-credit parent budget. Three received grants, five were denied and one credit remained in the local SQLite test.
+
+[Run the spec-driven delivery case](../../lessons/004-spec-driven-delivery/README.md) · [Review the acceptance tests](../../tests/test_research_budget.py)
 
 <a id="case-076"></a>
 

@@ -19,7 +19,10 @@ def _identifier(value):
 class Budget:
     """Trusted scheduler interface. Only 'granted' permits a new dispatch."""
 
-    def __init__(self, path, parent, ceiling):
+    def __init__(self, path, parent, ceiling, *, policy=1):
+        if type(policy) is not int or policy not in (1, 2):
+            raise ValueError("unknown policy")
+        self.policy = policy
         _identifier(parent)
         _positive(ceiling)
         self.path = Path(path)
@@ -63,6 +66,8 @@ class Budget:
                                (self.parent, query_id)).fetchone()
             if prior:
                 return "duplicate" if prior[0] == cost else "conflict"
+            if self.policy == 2 and cost > 4:
+                return "over_limit"
             changed = db.execute(
                 "UPDATE budgets SET balance=balance-? WHERE parent=? AND balance>=?",
                 (cost, self.parent, cost))

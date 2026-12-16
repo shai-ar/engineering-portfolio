@@ -90,8 +90,13 @@ class BudgetAcceptance(unittest.TestCase):
         self.assertEqual((change["id"], change["version"], change["cap"]), ("BUD-05", 2, 4))
         self.assertEqual([step["policy"] for step in change["steps"]], [1, 2, 2, 2, 1, 1])
         for step in change["steps"]:
-            ledger = Budget(self.path, "canary", change["budget"])
+            ledger = Budget(self.path, "canary", change["budget"], policy=step["policy"])
             with self.subTest(policy=step["policy"], query=step["query"]):
                 decision = ledger.request(step["query"], step["cost"])
                 self.assertEqual(decision, step["decision"])
                 self.assertEqual(ledger.remaining(), step["remaining"])
+
+    def test_unknown_policy_cannot_fall_back(self):
+        for policy in (True, 3, "2", None):
+            with self.assertRaises(ValueError):
+                Budget(self.path, "canary", 12, policy=policy)

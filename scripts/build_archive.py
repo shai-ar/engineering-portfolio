@@ -32,8 +32,13 @@ def build():
             link = f"{path.name}#{anchor}"
             if number in cards or f"[{number} · {row[1]}]({link})" not in index:
                 raise ValueError(f"Duplicate or unindexed case {number}")
-            if (label == "Observed result") != (number == "001"):
+            if (label == "Observed result") != (number in {"001", "075"}):
                 raise ValueError(f"Review evidence status for case {number}")
+            delivery = ""
+            if number == "075":
+                delivery = ('<p><a href="https://github.com/shai-ar/engineering-portfolio/blob/'
+                            'main/lessons/004-spec-driven-delivery/README.md">'
+                            'Run the spec-driven delivery case</a></p>')
             cards[number] = f'''<article id="{anchor}" data-sector="{sector}" data-role="{role}">
 <b>{number} / {sector}</b>
 <h2>{title}</h2><p>{problem}</p>
@@ -41,7 +46,7 @@ def build():
 <dl><dt>Design decision</dt><dd>{design}</dd>
 <dt>Authority</dt><dd>{limit}</dd>
 <dt>{label}</dt><dd>{check}</dd></dl>
-<p><a href="#{anchor}">Link to case {number}</a> · <a href="{REPO}/cases/{link}">Source</a></p>
+{delivery}<p><a href="#{anchor}">Link to case {number}</a> · <a href="{REPO}/cases/{link}">Source</a></p>
 </details></article>'''
     if sorted(cards) != [f"{i:03}" for i in range(1, 91)]:
         raise ValueError("Expected cases 001 through 090")
