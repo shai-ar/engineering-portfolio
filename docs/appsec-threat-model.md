@@ -1,5 +1,7 @@
 # Travel reservation reference threat model
 
+[Booking and hold tests](travel.md) cover the SQLite models. The broader service boundaries below describe a design.
+
 Independent synthetic scenario; no affiliation with or access to Booking.com systems.
 
 ## Assets and boundaries
