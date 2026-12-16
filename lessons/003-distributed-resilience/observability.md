@@ -1,0 +1,3 @@
+# HTTP observability
+
+The API emits generated request IDs in `X-Request-ID`, request duration and status logs, and bounded Prometheus-format counters at authenticated `/metrics`. Counters reset on process restart and aggregate across tenants; access requires a distinct operator METRICS_TOKEN of at least 32 characters; tenant tokens are rejected. No request bodies, tokens or order identifiers are logged by this middleware. Run `python -m unittest discover -s tests -p 'test_telemetry.py' -v`. [Operator isolation CI](https://github.com/shai-ar/engineering-portfolio/actions/runs/49055395972) passed. See [span tracing](span-tracing.md) and [live collection](live-collection.md) for cross-service instrumentation. This is not a production monitoring stack.

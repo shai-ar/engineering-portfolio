@@ -1,6 +1,6 @@
-# Lesson 001 — Concurrent transactions and idempotency
+# P001 · Concurrent transactions
 
-**Discipline:** database engineering / systems architecture. **Prerequisites:** SQL, atomicity, unique keys, threads. **Roadmap:** [issue #1](https://github.com/shai-ar/engineering-portfolio/issues/1).
+[Lessons](../README.md) · [Ledger source](../../lab/ledger.py) · [Concurrent tests](../../tests/test_concurrent_ledger.py) · [Issue #1](https://github.com/shai-ar/engineering-portfolio/issues/1)
 
 ## Problem and contract
 
@@ -43,4 +43,4 @@ Proposed HTTP contract: POST /transfers with authenticated tenant context, Idemp
 - [PostgreSQL transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
 - [Python sqlite3](https://docs.python.org/3/library/sqlite3.html)
 
-CI evidence is recorded separately in the central roadmap after the workflow completes.
+[Regression history](https://github.com/shai-ar/engineering-portfolio/actions/workflows/ci.yml) · [Next lesson — Versioned events](../002-event-contract/README.md)

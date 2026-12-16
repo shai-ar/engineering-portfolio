@@ -1,5 +1,5 @@
 import os, secrets, json
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 import psycopg
 import httpx
@@ -24,12 +24,12 @@ def health():
         c.execute("SELECT 1")
     return {"ok":True}
 @app.post("/orders")
-def submit(order:Order,authorization:str=Header(default="")):
+def submit(order:Order,request:Request,authorization:str=Header(default="")):
     t=tenant(authorization)
     with db() as c:
         row=c.execute("INSERT INTO orders VALUES (%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id",(t,order.id,order.amount)).fetchone()
         if row:
-            c.execute("INSERT INTO outbox(tenant,id) VALUES (%s,%s)",(t,order.id))
+            c.execute("INSERT INTO outbox(tenant,id,trace_id,parent_span_id) VALUES (%s,%s,%s,%s)",(t,order.id,request.state.trace_id,request.state.span_id))
         elif c.execute("SELECT amount FROM orders WHERE tenant=%s AND id=%s",(t,order.id)).fetchone()[0]!=order.amount:
             raise HTTPException(409,"conflicting replay")
     return {"created":bool(row)}
@@ -53,3 +53,15 @@ def investigate(authorization:str=Header(default="")):
     except (httpx.HTTPError,KeyError,ValueError,TypeError):
         raise HTTPException(503,"model unavailable") from None
     return {"evidence":evidence,"advisory":summary,"action_authorized":False}
+
+from fastapi.responses import PlainTextResponse
+from distributed.telemetry import metrics, observe
+app.middleware("http")(observe)
+@app.get("/metrics",response_class=PlainTextResponse)
+def metrics_endpoint(authorization:str=Header(default="")):
+    token=os.environ.get('METRICS_TOKEN','')
+    if len(token)<32 or any(secrets.compare_digest(token,os.environ.get(key,'')) for key in ('TOKEN_A','TOKEN_B')):
+        raise HTTPException(503,'metrics unavailable')
+    if not secrets.compare_digest(authorization,'Bearer '+token):
+        raise HTTPException(401,'unauthorized')
+    return metrics.render()

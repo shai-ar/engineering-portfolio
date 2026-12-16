@@ -1,0 +1,13 @@
+services:
+  api:
+    environment:
+      LIVE_TRACE_COLLECTION: "1"
+  worker:
+    environment:
+      LIVE_TRACE_COLLECTION: "1"
+  collector:
+    build:
+      context: .
+      dockerfile: distributed/Dockerfile
+    command: ["python", "-m", "distributed.live_collector"]
+    restart: on-failure

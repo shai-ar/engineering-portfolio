@@ -1,0 +1,26 @@
+name: Broker recovery
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate disposable credentials
+        shell: bash
+        run: |
+          for key in DB_PASSWORD BROKER_PASSWORD TOKEN_A TOKEN_B; do
+            value=$(openssl rand -hex 24)
+            echo "::add-mask::$value"
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done
+      - name: Verify persistent broker redelivery
+        run: sh distributed/broker-recovery.sh
+      - name: Remove disposable environment
+        if: always()
+        run: docker compose down -v

@@ -1,11 +1,31 @@
-# Lesson 002 — Versioned event contracts and durable replay
+# P002 · Versioned events
 
-Status: Merged via PR #6 at `3b33c634e4f3e74f246ef49083397cae26f6bab2`; five post-merge workflows passed ([regression](https://github.com/shai-ar/engineering-portfolio/actions/runs/48846566119)). Follow-up [PR #8](https://github.com/shai-ar/engineering-portfolio/pull/8) is draft; historical [regression job](https://github.com/shai-ar/engineering-portfolio/actions/runs/48875342418/job/150302428960) recorded 48 passing tests including crash recovery at head `97759261d3f713ef0eea68c151a40ddeebd2c0e8` (synthetic merge `7bbcea5b4b80fa85750d9a26768d00ea8fec0dac`). For revision-specific CI and regression results, see the [maintained PR evidence checkpoint](https://github.com/shai-ar/engineering-portfolio/pull/8#issuecomment-7646780855). Subsequent revisions require fresh CI. Production deployment unverified.
+[Lessons](../README.md) · [Event contract](../../lab/event_contract.py) · [Replay ledger](../../lab/replay.py) · [Crash test](../../tests/test_replay_crash.py)
 
-[Issue #2](https://github.com/shai-ar/engineering-portfolio/issues/2) · [PR #6](https://github.com/shai-ar/engineering-portfolio/pull/6)
+A sender times out after submitting an order. Can it retry safely if the receiver has already committed the event?
 
-Python 3.11+ and SQLite, synthetic data only. From repository root run `python -m unittest discover -s tests -v`. For replay alone run `python -m unittest discover -s tests -p test_replay.py -v`.
+## Run the experiment
 
-The [contract](../../lab/event_contract.py) maps v1 decimal strings and v2 integer minor units to one canonical event. The [ledger](../../lab/replay.py) uses a tenant/event composite primary key and BEGIN IMMEDIATE to serialize acceptance; identical replays return false and conflicting content raises ReplayConflict. Tests cover reopening the database, cross-version equivalence, tenant isolation and 32 concurrent attempts.
+From the repository root, use Python 3.11+ with SQLite. The tests create their own synthetic events and temporary databases.
 
-API-led integration can validate synchronously; asynchronous messaging needs durable deduplication and acknowledgement after commit. MuleSoft/Boomi adapters could map partner payloads to this contract; vendor runtimes are not deployed. Alternatives include PostgreSQL unique constraints and transactional outbox for external effects. Upstream authentication is assumed; tenant context must not come from untrusted payloads. Acceptance is atomic, not exactly-once external processing. The follow-up `python -m unittest discover -s tests -p test_replay_crash.py -v` exercises real SQLite commit boundaries with subprocess `os._exit` before and after commit, checks reopening, redelivery and conflict preservation. One test with two subcases passed locally against the exact merged source blobs. This is process-exit testing, not power-loss or broker recovery; load and broker recovery remain unverified.
+```sh
+python -m unittest discover -s tests -p test_event_contract.py -v
+python -m unittest discover -s tests -p 'test_replay*.py' -v
+```
+
+| Scenario | Expected result |
+|---|---|
+| Version 1 sends `"1.23"` and version 2 sends `123` minor units | Both normalize to the same amount. |
+| A process exits immediately before commit | Reopening shows no accepted event. Redelivery inserts it. |
+| A process exits immediately after commit | Reopening shows one accepted event. Redelivery returns `False`. |
+| The same identity carries a different amount | `ReplayConflict` preserves the original record. |
+
+## Why the transaction boundary matters
+
+The ledger keys each record by tenant and event ID. SQLite serializes writers with `BEGIN IMMEDIATE`, so concurrent deliveries compare against a consistent record. The test suite also races 32 deliveries and checks that one wins.
+
+An API can validate a payload before responding. An asynchronous consumer should acknowledge delivery only after commit. A transactional outbox can coordinate later publication. External effects still need their own idempotency controls.
+
+The caller supplies authenticated tenant context. The process-exit tests do not simulate power loss. See the [integration design](../../docs/enterprise-integration.md) for adapter alternatives and the [broker drill](../003-distributed-resilience/broker-recovery.md) for a separate recovery experiment.
+
+[Original contract](https://github.com/shai-ar/engineering-portfolio/pull/6) · [Crash recovery integration](https://github.com/shai-ar/engineering-portfolio/pull/56) · [Acceptance evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
