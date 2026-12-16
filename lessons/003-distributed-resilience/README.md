@@ -1,33 +1,40 @@
-# Distributed resilience — issue #3
+# Distributed resilience
 
-[Architecture and acceptance register](architecture.md)
+[Lessons](../README.md) · [Architecture](architecture.md) · [Benchmark design](../../docs/resilience-benchmark.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions)
 
-## Reproduce merged experiments
+How many requests should a client send during an outage? Compare immediate retries with a circuit breaker, then inspect the cost of duplicate delivery in a local ledger.
+
+## Run locally
+
+From the repository root, use Python 3.11+ with SQLite.
 
 ```sh
-python -m lab.load_harness
-python -m unittest discover -s tests -v
+python -m lab.resilience_benchmark
+python -m lab.load_harness --count 200 --workers 4
+python -m unittest discover -s tests -p 'test_*breaker*.py' -v
 ```
 
-- Concurrent ledger: bounded workload, duplicate keys, balance conservation, throughput and latency percentiles.
-- Durable outbox: atomic order/event creation, crash before acknowledgement, idempotent replay.
-- [Network replication](network-replication.md): loopback HTTP failure and repair.
-- [Persistent replicas](persistent-replicas.md): independent processes, durable state and restart.
-- [Durable saga](durable-saga.md): persistent cursor, replay and compensation.
-- CAP/PACELC, quorum, convergence, retry, dead-letter, bulkhead and order-flow teaching models: `lab/distributed_examples.py`.
+The benchmark uses a simulated clock. The backend recovers at tick 6.
 
-PRs #9, #12, #13, #14 and #15 are merged. Broker recovery, HTTP observability and consensus extensions are tracked in PRs #16–18. See the operational baseline below. These experiments do not establish production capacity, custom consensus or production deployment.
+| Policy | Downstream attempts | First successful tick |
+|---|---:|---:|
+| Up to three attempts per tick | 22 | 6 |
+| Breaker with a three-tick cooldown | 6 | 7 |
 
-### Reproduce a bounded workload
+The breaker makes fewer calls but discovers recovery one tick later. [Concurrent probe tests](concurrent-breaker.md) check that only one caller probes at a time.
 
-`python -m lab.load_harness --count 200 --workers 4` reports throughput, nearest-rank p50/p95/p99 latency, ledger invariants, workload parameters and Python/SQLite/platform versions. Count is bounded to 1–10,000 and workers to 1–16. Compare repeated runs on the same host; this is a local SQLite workload, not a production capacity estimate.
+The second command submits 200 unique transfers twice. Look for 200 accepted transfers, 200 duplicates and 400 entries. It reports throughput and nearest-rank p50, p95 and p99 latency. Compare repeated runs on the same host. The harness supports 1–10,000 transfers and 1–16 workers.
 
-## Operational validation
+## Choose a failure scenario
 
-- [Architecture and acceptance register](architecture.md)
-- [Structured span tracing](span-tracing.md)
-- [Live trace collection and outage recovery](live-collection.md)
-- [Broker recovery](broker-recovery.md)
-- [Consensus recovery](consensus.md)
+| Experiment | Observation |
+|---|---|
+| [Network interruption](network-replication.md) | Disconnect and repair an HTTP replica on loopback. |
+| [Persistent replica restart](persistent-replicas.md) | Compare persisted state before and after a process exit. |
+| [Durable saga](durable-saga.md) | Resume a workflow and compensate completed steps. |
+| [Broker recovery](broker-recovery.md) | Inspect delivery and projection after a RabbitMQ restart. |
+| [Consensus](consensus.md) | Observe quorum loss and recovery in a separate etcd cluster. |
+| [Request correlation](trace-propagation.md) · [Structured spans](span-tracing.md) | Trace a request across the API, database and worker. |
+| [Live collection](live-collection.md) · [Operator metrics](observability.md) | Inspect collector outages and access to aggregate metrics. |
 
-The eleven main workflows passed on [9cb423fa](https://github.com/shai-ar/engineering-portfolio/commit/9cb423fa6274b80c90de9309cdd6959bafe94602). These are local synthetic experiments, not production deployment evidence.
+The [distributed setup](../../docs/distributed-enterprise.md) uses containers. The standalone replica and saga experiments run separately from the order API. These exercises do not measure production capacity.

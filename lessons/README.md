@@ -1,17 +1,28 @@
-# Independent engineering lessons
+# Engineering lessons
 
-[Engineering workshop](workshop/README.md) · [Retrieval contracts](retrieval/README.md) · [Integrated acceptance](../docs/integrated-acceptance.md)
+[Portfolio](../README.md) · [Workshop catalog](workshop/README.md) · [Subject library](https://github.com/shai-ar/engineering-intelligence-lab/blob/main/LIBRARY.md)
 
-| Lesson | Discipline | Implementation |
+Choose a project below to follow one system through design, failure and recovery. For a smaller exercise, pick an ID from the workshop.
+
+## Three project guides
+
+| Guide | Experiment | Evidence to inspect |
 |---|---|---|
-| [001 — Concurrent transactions and idempotency](001-concurrent-transactions/README.md) | Database engineering | Python / SQLite |
-| [002 — Versioned event contracts and durable replay](002-event-contract/README.md) | Enterprise integration / data engineering | Python / SQLite; [merged baseline](https://github.com/shai-ar/engineering-portfolio/pull/6) |
+| [Concurrent transactions](001-concurrent-transactions/README.md) | Race independent writers against the same SQLite ledger. | Exactly two balanced postings per accepted transfer. |
+| [Versioned events](002-event-contract/README.md) | Stop a process on either side of a commit and deliver the event again. | Only a previously uncommitted event is accepted again. |
+| [Distributed resilience](003-distributed-resilience/README.md) | Compare retries with breaker admission during an outage. | Downstream attempts, first recovery tick and tail latency. |
 
+## Workshop paths
 
-### Network resilience extension
+Workshop IDs are independent of the three project directory numbers. From the repository root, run `python -m lessons.workshop 020` to check whether four competing callers can consume the same approval.
 
-[HTTP replica disconnection and state repair](003-distributed-resilience/network-replication.md) — loopback transport, bounded input validation, state transfer and circuit-breaker recovery tests. Merged in [PR #12](https://github.com/shai-ar/engineering-portfolio/pull/12). The experiment covers loopback transport. It does not establish consensus or production readiness.
+| Topic | Guide | Try this ID |
+|---|---|---|
+| Retrieval | [Lexical search, ranking and evaluation](retrieval/README.md) | `007` · approximate search |
+| Security | [Approval lifecycle](approvals/README.md) | `020` · one-time consumption |
+| Algorithms | [Routing, range queries and caching](algorithms/README.md) | `021` · cache pressure |
+| Databases | [SQLite isolation and rollback](persistence/README.md) | `026` · savepoints |
+| Product engineering | [Usage pricing](rating/README.md) | `029` · late corrections |
+| Reliability | [Availability and latency](reliability/README.md) | `036` · quorum latency |
 
-## Enterprise resilience architecture
-
-[Architecture, reproduction and acceptance register](003-distributed-resilience/architecture.md). Includes merged transactional, network, persistent replica and saga experiments; pending extensions are explicitly tracked.
+The [full catalog](workshop/README.md) includes all twelve subjects, the required exercise assignments and reproduction commands.
