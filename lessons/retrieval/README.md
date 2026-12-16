@@ -17,3 +17,7 @@ Each command starts with the same synthetic documents and judgments in
 | exact | Exhaustive cosine search maps payment to ledger via the topic dictionary. | Remove payment from the dictionary. |
 | ann | Probing only the strongest topic bucket loses one of two exact hits, giving 0.5 recall. | Probe both tied buckets. |
 | towers | Encode user history separately from items and compare by dot product. Retry outranks trace by vocabulary coverage. | Replace history with an inaccessible item and observe cold start. |
+| expansion | Rewrite outage as recovery to recover a lexical miss. | Remove the alias and measure recall. |
+| fusion | Reciprocal rank fusion puts trace first and adds ledger for payment. | Compare each candidate list separately. |
+| rerank | Promote literal phrase matches while preserving other candidates. | Reverse the phrase and compare. |
+| diversity | Collapse two matching circuit windows to one parent alongside trace. | Reduce the window cutoff and check parent coverage. |

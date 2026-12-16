@@ -37,3 +37,20 @@ class Lessons(unittest.TestCase):
     def test_towers(self):
         self.assertEqual(examples.LESSONS["towers"](), ["retry", "trace"])
         self.assertEqual(examples.personalized(["private"]), [])
+
+    def test_expansion(self):
+        self.assertEqual(examples.lexical("outage"), [])
+        self.assertEqual(examples.LESSONS["expansion"](), ["retry"])
+
+    def test_fusion(self):
+        self.assertEqual(examples.LESSONS["fusion"](), ["trace", "ledger"])
+        self.assertEqual(examples.hybrid("trace payment", "b"), ["private"])
+
+    def test_rerank(self):
+        self.assertEqual(examples.LESSONS["rerank"](), ["retry"])
+        self.assertEqual(examples.rerank("absent"), [])
+
+    def test_diversity(self):
+        result = examples.LESSONS["diversity"]()
+        self.assertEqual(result["windows"].count("retry"), 2)
+        self.assertCountEqual(result["parents"], ["retry", "trace"])

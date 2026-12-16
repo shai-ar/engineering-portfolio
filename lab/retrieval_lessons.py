@@ -85,6 +85,38 @@ LESSONS.update({
 })
 
 
+def hybrid(query, tenant="a"):
+    return fuse([lexical(query, tenant), nearest(query, tenant)])
+
+
+def rerank(query, tenant="a"):
+    items = corpus(tenant)
+    candidates = hybrid(query, tenant)
+    # A stable sort preserves fusion order within each phrase-match group.
+    return sorted(candidates, key=lambda key: query.casefold() not in items[key])
+
+
+def expand(query):
+    aliases = {"payment": "transfer", "outage": "recovery"}
+    return lexical(" ".join(aliases.get(term, term) for term in tokens(query)))
+
+
+def diversify(query, tenant="a"):
+    items = corpus(tenant)
+    windows = [(tenant, (key, i), window) for key, text in items.items()
+               for i, window in enumerate(chunks(text, 3, 2))]
+    ranked = [key for (key, _), _score in search(windows, tenant, query)]
+    return {"windows": ranked, "parents": list(dict.fromkeys(ranked))}
+
+
+LESSONS.update({
+    "expansion": lambda: expand("outage"),
+    "fusion": lambda: hybrid("trace payment"),
+    "rerank": lambda: rerank("circuit breaker"),
+    "diversity": lambda: diversify("circuit trace"),
+})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lesson", choices=[*LESSONS, "all"])
