@@ -10,6 +10,15 @@ A dependency must precede every consumer. Add another dependency to the final ta
     >>> tuple(TopologicalSorter({'ship': ['test'], 'test': ['build']}).static_order())
     ('build', 'test', 'ship')
 
+Topological sorting stores dependencies to avoid repeated scans. A cycle prevents a full order.
+
+    >>> try:
+    ...     _ = list(TopologicalSorter({'a':['a']}).static_order())
+    ... except __import__('graphlib').CycleError:
+    ...     print("rejected")
+    rejected
+
+
 ## 043 Detecting a cyclic plan
 
 A back edge makes a build unschedulable. Inspect the cycle without relying on its starting vertex.
@@ -21,6 +30,12 @@ A back edge makes a build unschedulable. Inspect the cycle without relying on it
     ... except CycleError as error:
     ...     print(sorted(set(error.args[1])))
     ['a', 'b']
+
+Cycle detection visits edges before dispatch. It adds startup work but avoids deadlock. A repaired dependency should now admit the prerequisite.
+
+    >>> TopologicalSorter({'a':['b']}).static_order().__next__()
+    'b'
+
 
 ## 044 Parallel build waves
 
@@ -35,6 +50,15 @@ Release two tasks together and check that one completion alone cannot unblock th
     >>> plan.done('right')
     >>> ready, waiting, plan.get_ready()
     (('left', 'right'), (), ('join',))
+
+An explicit completion barrier allows parallel work but depends on correct worker acknowledgments. Duplicate completion is illegal.
+
+    >>> try:
+    ...     _ = plan.done('left')
+    ... except ValueError:
+    ...     print("rejected")
+    rejected
+
 
 ## 045 Reachability with cycles
 
