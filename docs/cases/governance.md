@@ -1,6 +1,6 @@
 # Corporate services and governance
 
-[All cases](README.md) / Collection 9 of 9 · [Approval experiments](../../lessons/approvals/README.md)
+[All cases](README.md) / Collection 9 of 9 · [Approval experiments](../../lessons/008-approval-lifecycle/README.md)
 
 - [081 · New hire access across departments](#case-081)
 - [082 · A vendor renewal deadline](#case-082)

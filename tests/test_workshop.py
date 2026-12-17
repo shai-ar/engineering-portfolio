@@ -50,7 +50,7 @@ class WorkshopTests(unittest.TestCase):
     def test_lesson_names_and_links(self):
         lessons = ROOT / "lessons"
         guide = (lessons / "README.md").read_text()
-        index = (lessons / "workshop" / "README.md").read_text()
+        index = (lessons / "013-engineering-workshop" / "README.md").read_text()
         for folder in lessons.glob("[0-9]*"):
             self.assertRegex(folder.name, r"^[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*$")
             heading = (folder / "README.md").read_text().splitlines()[0]

@@ -2,6 +2,24 @@
 
 [Lessons](../README.md) · [Event contract](../../lab/event_contract.py) · [Replay ledger](../../lab/replay.py) · [Milestones](../../MILESTONES.md) · [Crash test](../../tests/test_replay_crash.py)
 
+## Can an upgrade change the replay identity?
+
+A producer upgrades between delivery attempts. Compare the normalized events, then change one minor unit. Run `python -m lessons P002` from the portfolio root.
+
+```pycon
+>>> from lab.event_contract import normalize_event
+>>> identity = dict(tenantId="a", eventId="e", customerId="c", currency="EUR")
+>>> old = normalize_event(dict(identity, version=1, amount="1.23"), tenant="a")
+>>> def upgraded(cents):
+...     return normalize_event(dict(identity, version=2, amountMinor=cents), tenant="a")
+>>> old == upgraded(123)
+True
+>>> old == upgraded(124)
+False
+```
+
+Compare normalized values before deciding whether a delivery is a replay. Retain the tenant in that comparison. Equal amounts alone cannot identify an event. The crash tests below identify the point where a retry becomes safe.
+
 A sender times out after submitting an order. Can it retry safely if the receiver has already committed the event?
 
 ## Run the experiment

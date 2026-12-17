@@ -1,4 +1,27 @@
-# Retrieval lab
+# P006 · Retrieval ranking
+
+[Engineering lessons](../README.md) · [Workshop catalog](../013-engineering-workshop/README.md)
+
+## Where did the second document go?
+
+Search for a payment outage. Hold the corpus, tenant and query fixed while changing only the candidate policy. Run `python -m lessons P006` from the portfolio root.
+
+```pycon
+>>> from lab.retrieval_lessons import nearest
+>>> query = "payment outage"
+>>> exact = nearest(query)
+>>> approximate = nearest(query, approximate=True)
+>>> exact, approximate
+(['ledger', 'retry'], ['ledger'])
+>>> sorted(set(exact) - set(approximate))
+['retry']
+>>> len(set(approximate) & set(exact)) / len(exact)
+0.5
+```
+
+A ranker cannot recover a document omitted by candidate generation. More buckets may improve recall while increasing scoring work. These topic vectors are hand-built. Compare the [evaluation guide](../007-retrieval-evaluation/README.md) to distinguish candidate coverage from user relevance.
+
+## Experiments and verification
 
 Run any row from the repository root with Python 3.11+ using
 `python -m lab.retrieval_lessons NAME`. Replace NAME with the first column.

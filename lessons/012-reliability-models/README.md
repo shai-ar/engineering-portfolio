@@ -1,4 +1,23 @@
-# Four reliability experiments
+# P012 · Reliability models
+
+[Engineering lessons](../README.md) · [Workshop catalog](../013-engineering-workshop/README.md)
+
+## When does a straggler affect the caller?
+
+Compare a two-replica read with waiting for every response. Increase one slow response, then slow the second replica as well. Run `python -m lessons P012` from the portfolio root.
+
+```pycon
+>>> from lab.distributed_examples import latency_model
+>>> samples = [[2, 4, 8], [2, 4, 800], [2, 400, 800]]
+>>> [latency_model(row, 2) for row in samples]
+[4, 4, 400]
+>>> [latency_model(row, 3) for row in samples]
+[8, 800, 800]
+```
+
+For two required replies the middle completion controls latency. Extra replicas only help while enough responses arrive promptly. Compare the [breaker timeline](../003-distributed-resilience/README.md) before adding retries that could amplify load.
+
+## Experiments and verification
 
 From the repository root run `PYTHONPATH=tests python -m unittest -v test_reliability_lessons.Reliability.test_partition`.
 Substitute any method below. Run the batch with

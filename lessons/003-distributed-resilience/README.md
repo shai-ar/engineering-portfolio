@@ -2,6 +2,22 @@
 
 [Lessons](../README.md) · [Architecture](architecture.md) · [Benchmark design](../../docs/resilience-benchmark.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions)
 
+## What does the cooldown cost?
+
+The service recovers at tick six. Estimate the number of backend calls saved and the delay before the first successful response. Run `python -m lessons P003` from the portfolio root.
+
+```pycon
+>>> from lab.resilience_benchmark import compare
+>>> timeline = compare()
+>>> retry, breaker = timeline["retry"], timeline["breaker"]
+>>> retry["attempts"] - breaker["attempts"]
+16
+>>> breaker["success_ticks"][0] - retry["success_ticks"][0]
+1
+```
+
+The breaker saves sixteen attempts but leaves one healthy tick unused. Try the second timeline below before selecting a policy. A logical tick measures ordering here. Wall-clock tail latency needs a separate load test.
+
 How many requests should a client send during an outage? Compare immediate retries with a circuit breaker, then inspect the cost of duplicate delivery in a local ledger.
 
 ## Run locally

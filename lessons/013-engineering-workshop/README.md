@@ -1,4 +1,25 @@
-# Engineering workshop
+# P013 · Engineering workshop
+
+[Engineering lessons](../README.md) · [Module guide](../../docs/modules.md)
+
+## Which exercises count toward a module?
+
+A contributor wants to add an elective without altering required assignments. Compare the catalog with the module manifest. Run `python -m lessons P013` from the portfolio root.
+
+```pycon
+>>> from lessons.workshop.__main__ import catalog
+>>> from lessons.workshop.modules import load_modules
+>>> required = {i for module in load_modules().values() for i in module.ids}
+>>> available = {row[0] for row in catalog()}
+>>> len(required), len(available - required), required <= available
+(150, 113, True)
+>>> "007" in required, "253" in required
+(True, False)
+```
+
+The manifest controls required membership independently of file order. A valid ID can still be elective. Run `python -m lessons.workshop 253` to see a model contract exercise and `python -m lessons.workshop M11` to check the required retrieval set.
+
+## Experiments and verification
 
 Run any of the 263 exercises from the repository root with Python 3.11+ and
 SQLite. Each uses synthetic data and runs offline. No package install is required.
@@ -52,12 +73,12 @@ Run `python -m lessons.workshop modules` to list the modules. Use a code such as
 
 | Workshop IDs | Topic |
 |---|---|
-| 001–016 | [Retrieval](../retrieval/README.md) |
-| 017–020 | [Approval lifecycle](../approvals/README.md) |
-| 021–024 | [Algorithm experiments](../algorithms/README.md) |
-| 025–028 | [Persistence](../persistence/README.md) |
-| 029–032 | [Usage rating](../rating/README.md) |
-| 033–036 | [Reliability](../reliability/README.md) |
+| 001–016 | [Retrieval](../006-retrieval-ranking/README.md) |
+| 017–020 | [Approval lifecycle](../008-approval-lifecycle/README.md) |
+| 021–024 | [Algorithm experiments](../009-algorithm-design/README.md) |
+| 025–028 | [Persistence](../010-sqlite-isolation/README.md) |
+| 029–032 | [Usage rating](../011-usage-pricing/README.md) |
+| 033–036 | [Reliability](../012-reliability-models/README.md) |
 | 037–041 | [Searching ordered data](037-sequences.md) |
 | 042–046 | [Graph scheduling and connectivity](042-graphs.md) |
 | 047–051 | [Dynamic programming and greedy choices](047-dynamic.md) |
@@ -139,7 +160,7 @@ Python examples execute with the permissions of your local interpreter.
 
 ## Design notes for the original experiments
 
-For 001–016 see the [retrieval contracts](../retrieval/README.md). For each
+For 001–016 see the [retrieval contracts](../006-retrieval-ranking/README.md). For each
 row below run `python -m lessons.workshop` followed by its three-digit ID.
 Use the topic links above for the fixtures and expected observations.
 

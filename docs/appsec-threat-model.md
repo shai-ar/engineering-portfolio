@@ -65,7 +65,7 @@ SAST: Bandit or Semgrep; SCA: pip-audit and SBOM; secrets: Gitleaks; DAST: OWASP
 The proposal policy binds request ID, tool and booking ID. The separate
 [approval store](../lab/approvals.py) checks actor, tenant, tool, target and
 expiry in the same transaction that consumes a grant. The
-[approval experiments](../lessons/approvals/README.md) cover type coercion,
+[approval experiments](../lessons/008-approval-lifecycle/README.md) cover type coercion,
 scope changes, deadline expiry and concurrent use. The caller must authenticate
 the principal and protect the database. Atomic consumption does not make an
 external action atomic. Independent review remains pending.

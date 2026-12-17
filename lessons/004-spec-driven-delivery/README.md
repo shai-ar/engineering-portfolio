@@ -2,6 +2,30 @@
 
 [Engineering lessons](../README.md) · [Enterprise case 075](../../docs/cases/knowledge.md#case-075) · [Implementation](../../lab/research_budget.py) · [Acceptance tests](../../tests/test_research_budget.py)
 
+## Can a retry bypass the specification?
+
+REQ-05 covers an authorized retry. Change only the formatting, then remove permission and observe whether replay discloses an earlier decision. Run `python -m lessons P004` from the portfolio root.
+
+```pycon
+>>> from pathlib import Path
+>>> from tempfile import TemporaryDirectory
+>>> from lab.research_budget import Budget
+>>> from lab.research_proposals import propose
+>>> scope = frozenset({"search:read"})
+>>> with TemporaryDirectory() as tmp:
+...     budget = Budget(Path(tmp) / "pilot.db", "parent", 5, policy=2)
+...     propose('{"query":"index"}', scope, budget)
+...     propose('{ "query" : "index" }', scope, budget)
+...     propose('{"query":"index"}', frozenset(), budget)
+...     budget.remaining()
+'granted'
+'duplicate'
+'denied'
+3
+```
+
+REQ-02 checks permission before lookup. Without that boundary a retry could disclose a prior grant. Only the first decision authorizes dispatch. The [full contract](requirements.json) also covers invalid input and competing proposals.
+
 [Eight-module SDD field guide](field-guide.md) · [GitHub Spec Kit, OpenSpec, MySpec and Kiro compared](tooling.md)
 
 ## Start with the specification

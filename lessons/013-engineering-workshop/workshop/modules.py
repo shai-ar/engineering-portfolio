@@ -20,7 +20,7 @@ class Module:
         return f"| {self.label} | {len(self.ids)} | {self.ranges.replace(' ', ', ')} |"
 
 
-def load_modules(path=Path(__file__).with_name("core.tsv")):
+def load_modules(path=Path(__file__).resolve().parents[1] / "core.tsv"):
     modules = {}
     assigned = set()
     for line in path.read_text(encoding="utf-8").splitlines():

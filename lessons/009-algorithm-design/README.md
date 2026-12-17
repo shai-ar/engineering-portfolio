@@ -1,4 +1,26 @@
-# Four algorithm experiments
+# P009 · Algorithm design
+
+[Engineering lessons](../README.md) · [Workshop catalog](../013-engineering-workshop/README.md)
+
+## Why revisit an expensive route?
+
+A router sees a direct link to a destination before discovering a lower-cost relay. Predict which route wins and how a disconnected node appears. Run `python -m lessons P009` from the portfolio root.
+
+```pycon
+>>> from lab.algorithms import shortest_paths
+>>> graph = {"edge": [("db", 9), ("relay", 2)], "relay": [("db", 1)], "archive": []}
+>>> distances = shortest_paths(graph, "edge")
+>>> distances["db"], "archive" in distances
+(3, False)
+>>> shortest_paths({"edge": [("db", -1)]}, "edge")
+Traceback (most recent call last):
+...
+ValueError: weights must be finite and nonnegative
+```
+
+A tentative distance can improve before the cheapest queued route is settled. The heap spends memory to avoid scanning every node at each step. Negative weights violate the ordering assumption. Try exercise 024 for equal priorities and zero-cost cycles.
+
+## Experiments and verification
 
 Run `PYTHONPATH=tests python -m unittest -v test_algorithm_lessons.Algorithms.test_routing`
 from the repository root. Substitute any method below for the last component.

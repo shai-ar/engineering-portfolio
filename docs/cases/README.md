@@ -27,7 +27,7 @@ These are original, AI-assisted design exercises based on common enterprise work
 | [Telecom and utilities](utilities.md) | 051–060 | [Usage billing design](../product-engineering.md) |
 | [Cloud and reliability](cloud.md) | 061–070 | [Recovery experiments](../resilience-benchmark.md) |
 | [Enterprise knowledge and AI](knowledge.md) | 071–080 | [Retrieval evaluation](../retrieval-benchmark.md) |
-| [Corporate services and governance](governance.md) | 081–090 | [Approval experiments](../../lessons/approvals/README.md) |
+| [Corporate services and governance](governance.md) | 081–090 | [Approval experiments](../../lessons/008-approval-lifecycle/README.md) |
 
 ## Find a case by level of authority
 

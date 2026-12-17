@@ -12,8 +12,8 @@ depend on the host and are deliberately outside the digest.
 |---|---|---|
 | Event ingestion | [Version normalization and crash replay](../lessons/002-event-contract/README.md) | Trusted upstream identity and acknowledgement after commit |
 | Recovery | [Concurrent probes](../lessons/003-distributed-resilience/concurrent-breaker.md) and [workload](resilience-benchmark.md) | Local SQLite and synthetic outage clock |
-| Data access | [Retrieval](../lessons/retrieval/README.md) | Authenticated tenant, fixed documents and offline evaluation |
-| Approval | [Grant consumption](../lessons/approvals/README.md) | Trusted issuer, protected database and reliable clock |
+| Data access | [Retrieval](../lessons/006-retrieval-ranking/README.md) | Authenticated tenant, fixed documents and offline evaluation |
+| Approval | [Grant consumption](../lessons/008-approval-lifecycle/README.md) | Trusted issuer, protected database and reliable clock |
 | Distributed order flow | [Architecture and operational tests](../lessons/003-distributed-resilience/architecture.md) | Separate container workflows on GitHub Actions |
 
 The examples share a regression command. They run in separate processes or
