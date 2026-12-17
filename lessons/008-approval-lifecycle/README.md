@@ -1,4 +1,26 @@
-# Four SQLite approval experiments
+# P008 · Approval lifecycle
+
+[Engineering lessons](../README.md) · [Workshop catalog](../013-engineering-workshop/README.md)
+
+## Does a failed attempt consume the grant?
+
+Issue one approval, switch tenants for the first attempt, then repeat the correct request twice. Run `python -m lessons P008` from the portfolio root.
+
+```pycon
+>>> from lab.approvals import Approvals
+>>> store = Approvals(":memory:", clock=lambda: 10)
+>>> scope = ("operator", "east", "export", "report")
+>>> grant = store.issue(*scope)
+>>> store.consume(grant, "operator", "west", "export", "report")
+False
+>>> store.consume(grant, *scope), store.consume(grant, *scope)
+(True, False)
+>>> store.close()
+```
+
+The [store](../../lab/approvals.py) checks every binding during deletion. An unrelated caller cannot invalidate the approval. Moving the delete before the checks would allow denial of service. Explore exercise 020 for the concurrent case.
+
+## Experiments and verification
 
 From the repository root run `PYTHONPATH=tests python -m unittest -v test_approval_lessons.ApprovalLessons.test_scope`.
 Replace the final method with any entry below. Each lesson creates and closes a fresh database.

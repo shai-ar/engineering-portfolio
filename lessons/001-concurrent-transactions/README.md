@@ -2,6 +2,28 @@
 
 [Lessons](../README.md) · [Ledger source](../../lab/ledger.py) · [Concurrent tests](../../tests/test_concurrent_ledger.py) · [Issue #1](https://github.com/shai-ar/engineering-portfolio/issues/1)
 
+## When does a retry move money twice?
+
+A client repeats a transfer after losing the response. Predict the two return values and balances before running the example. Run `python -m lessons P001` from the portfolio root.
+
+```pycon
+>>> from lab.ledger import Ledger
+>>> ledger = Ledger(":memory:")
+>>> ledger.transfer("t1", "source", "sink", 7)
+True
+>>> ledger.transfer("t1", "source", "sink", 7)
+False
+>>> ledger.transfer("t1", "source", "sink", 8)
+Traceback (most recent call last):
+...
+ValueError: idempotency conflict
+>>> ledger.balance("source"), ledger.balance("sink")
+(-7, 7)
+>>> ledger.close()
+```
+
+A stable key identifies one intent. A changed amount must fail even though a second balanced posting would still sum to zero. The in-memory example isolates identity. The file-backed tests below exercise contention and rollback.
+
 ## Problem and contract
 
 Multiple clients submit transfers concurrently. A successful transfer must append exactly two opposite signed integer postings, once per idempotency key. Identical replay returns false; changed payload under the same key raises a conflict. The winning request in a race is nondeterministic; the conflict rule is deterministic. This is a synthetic single-currency accounting primitive, not a banking service.

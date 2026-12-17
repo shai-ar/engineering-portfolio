@@ -7,7 +7,7 @@ import unittest
 
 from .modules import load_modules
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 TRACKS = {
     "fundamentals": ("182", "251"),
     "ai-essentials": ("252", "263"),

@@ -1,6 +1,6 @@
 # Public engineering ecosystem
 
-[Portfolio](../README.md) · [Lessons](../lessons/README.md) · [Workshop](../lessons/workshop/README.md)
+[Portfolio](../README.md) · [Lessons](../lessons/README.md) · [Workshop](../lessons/013-engineering-workshop/README.md)
 
 Engineering Portfolio is the umbrella and learning entry point. The following ten public engineering repositories were returned by the public owner inventory on 16 December 2026. Each has a distinct proposed maintenance boundary; this is not a claim that all duplicated code has already been migrated.
 

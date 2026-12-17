@@ -6,7 +6,17 @@
 
 What happens when an order arrives twice, a worker exits during a commit, or a search index misses a relevant document? These Python and SQL experiments use synthetic data to reproduce each failure and test the recovery path.
 
-**[Workshop](lessons/workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
+**[Workshop](lessons/013-engineering-workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
+
+## Run a project
+
+The [13 project guides](lessons/README.md#project-guides) pair engineering decisions with executable examples. Run `python -m lessons list` to browse or `python -m lessons all` to check every guide. Use Python 3.11+ with SQLite from the repository root.
+
+| Question | Project command |
+|---|---|
+| Can an event survive a schema upgrade and a retry? | [`python -m lessons P002`](lessons/002-event-contract/README.md) |
+| Why does a search miss a relevant document? | [`python -m lessons P006`](lessons/006-retrieval-ranking/README.md) |
+| Can a second customer reserve the last unit? | [`python -m lessons P010`](lessons/010-sqlite-isolation/README.md) |
 
 ## Spec-driven software delivery
 
@@ -45,7 +55,7 @@ The query **payment outage** matches two documents in an exhaustive search. Prob
 | Exhaustive | `ledger`, `retry` | 100% |
 | Single bucket | `ledger` | 50% |
 
-Run `python -m lessons.workshop 007` to check the result. The [retrieval lab](lessons/retrieval/README.md) explains the hand-built vectors and why this example measures recall without establishing a speed advantage.
+Run `python -m lessons.workshop 007` to check the result. The [retrieval lab](lessons/006-retrieval-ranking/README.md) explains the hand-built vectors and why this example measures recall without establishing a speed advantage.
 
 ## Explore the projects
 
@@ -54,13 +64,13 @@ Run `python -m lessons.workshop 007` to check the result. The [retrieval lab](le
 | Can two clients debit the same transfer twice? | [SQLite ledger](lab/ledger.py) | [Concurrent transfers and rollback](lessons/001-concurrent-transactions/README.md) |
 | What survives a crash at commit time? | [Event ledger](lab/replay.py) | [Cross-version replay](lessons/002-event-contract/README.md) |
 | When should a service retry? | [Circuit breaker](lab/resilience.py) | [Workload and recovery benchmark](docs/resilience-benchmark.md) |
-| Can a second caller consume the same approval? | [Approval store](lab/approvals.py) | [Identity, expiry and concurrency](lessons/approvals/README.md) |
+| Can a second caller consume the same approval? | [Approval store](lab/approvals.py) | [Identity, expiry and concurrency](lessons/008-approval-lifecycle/README.md) |
 | How does an order reach a reporting view? | [API](distributed/app.py) and [worker](distributed/worker.py) | [Broker recovery and tracing](lessons/003-distributed-resilience/README.md) |
 | How does a coordinator handle a failed worker? | [Offline hub](ai_lab/hub.py) | [Authorization and partial results](ai_lab/README.md) |
 
 ## Run the workshop
 
-The [catalog](lessons/workshop/README.md) maps **150 required exercises** to **12 modules**. Another **113 electives** extend the same collection. Run these commands from the repository root.
+The [catalog](lessons/013-engineering-workshop/README.md) maps **150 required exercises** to **12 modules**. Another **113 electives** extend the same collection. Run these commands from the repository root.
 
 | Command | Scope |
 |---|---|
@@ -68,7 +78,7 @@ The [catalog](lessons/workshop/README.md) maps **150 required exercises** to **1
 | `python -m lessons.workshop M04` | Run Database engineering (12 exercises) |
 | `python -m lessons.workshop list` | Find exercises by ID and title |
 | `python -m lessons.workshop ai-essentials` | Run [12 software essentials for AI systems](lessons/README.md#software-essentials-for-ai-systems) |
-| `python -m lessons.workshop fundamentals` | Run [70 fundamentals electives](lessons/workshop/README.md#fundamentals) |
+| `python -m lessons.workshop fundamentals` | Run [70 fundamentals electives](lessons/013-engineering-workshop/README.md#fundamentals) |
 | `python -m lessons.workshop core` | Run the 150 required exercises |
 | `python -m lessons.workshop all` | Run all 263 exercises, including electives |
 | `python -m lab.enterprise` | Follow one synthetic order through processing and reconciliation |

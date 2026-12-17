@@ -1,4 +1,26 @@
-# Four usage rating experiments
+# P011 · Usage pricing
+
+[Engineering lessons](../README.md) · [Workshop catalog](../013-engineering-workshop/README.md)
+
+## What should a correction refund?
+
+A meter revises seven units down to four. Compare the difference between invoices with the price of three new units. Run `python -m lessons P011` from the portfolio root.
+
+```pycon
+>>> from lab.rating import Tier, rate
+>>> def bill(units):
+...     return rate(units, [Tier(3, 10), Tier(5, 6)], 2)
+>>> bill(7), bill(4)
+(46, 36)
+>>> bill(7) - bill(4), bill(3)
+(10, 30)
+>>> sum(map(bill, [2, 2, 3])) - bill(7)
+24
+```
+
+Reversing the last three units removes two charges of two and one charge of six. Starting a new period would reset the tiers. Persist the original tariff and period when replaying a correction. The [rating function](../../lab/rating.py) assumes integer quantities.
+
+## Experiments and verification
 
 Run `PYTHONPATH=tests python -m unittest -v test_rating_lessons.Rating.test_marginal_price`
 from the repository root. Replace the last component with any method below.

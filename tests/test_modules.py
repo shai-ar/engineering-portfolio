@@ -11,7 +11,7 @@ class ModuleTests(unittest.TestCase):
     def test_commands_and_index(self):
         modules = load_modules()
         self.assertEqual(list(modules), [f"M{i:02}" for i in range(1, 13)])
-        index = Path("lessons/workshop/README.md").read_text()
+        index = Path("lessons/013-engineering-workshop/README.md").read_text()
         command = [sys.executable, "-m", "lessons.workshop"]
         listing = subprocess.check_output(command + ["modules"], text=True)
         for code, module in modules.items():

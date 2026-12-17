@@ -1,6 +1,6 @@
 # Offline orchestration hub
 
-[Portfolio](../README.md) · [Hub implementation](hub.py) · [Tests](../tests/test_ai_hub.py) · [Orchestration exercises](../lessons/workshop/107-orchestration.md)
+[Portfolio](../README.md) · [Hub implementation](hub.py) · [Tests](../tests/test_ai_hub.py) · [Orchestration exercises](../lessons/013-engineering-workshop/107-orchestration.md)
 
 Investigate a synthetic billing discrepancy with three local workers. The hub checks tenant, domain and role permissions before dispatching any work.
 

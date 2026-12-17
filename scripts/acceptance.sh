@@ -8,7 +8,7 @@ export PYTHONPYCACHEPREFIX="$scratch/cache"
 python3 -VV
 git rev-parse HEAD
 git status --short
-python3 -m compileall -q lab ai_lab tests distributed lessons/workshop
+python3 -m compileall -q lab ai_lab tests distributed lessons
 python3 -m unittest discover -s tests -v
 python3 -m lab.enterprise
 python3 -m lab.resilience_benchmark

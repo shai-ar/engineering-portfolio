@@ -1,4 +1,29 @@
-# Four inventory consistency experiments
+# P010 · SQLite isolation
+
+[Engineering lessons](../README.md) · [Workshop catalog](../013-engineering-workshop/README.md)
+
+## What if two clients both saw the last unit?
+
+Both callers read version zero. Replay their conditional updates in sequence to isolate the stale-write decision from lock scheduling. Run `python -m lessons P010` from the portfolio root.
+
+```pycon
+>>> import sqlite3
+>>> db = sqlite3.connect(":memory:")
+>>> _ = db.execute("CREATE TABLE stock(qty INTEGER, version INTEGER)")
+>>> _ = db.execute("INSERT INTO stock VALUES (1, 0)")
+>>> def reserve(version):
+...     sql = "UPDATE stock SET qty=qty-1, version=version+1 WHERE version=? AND qty>0"
+...     return db.execute(sql, (version,)).rowcount
+>>> reserve(0), reserve(0), reserve(1)
+(1, 0, 0)
+>>> db.execute("SELECT qty, version FROM stock").fetchone()
+(0, 1)
+>>> db.close()
+```
+
+A fresh version alone cannot authorize an empty reservation. Try starting with two units to separate a stale version from depleted stock. The [two-connection tests](../../tests/test_persistence_lessons.py) also exercise writer contention and snapshots.
+
+## Experiments and verification
 
 Run `PYTHONPATH=tests python -m unittest -v test_persistence_lessons.Persistence.test_snapshot`
 from the root with Python 3.11+ and SQLite WAL support. Substitute any final method below.
