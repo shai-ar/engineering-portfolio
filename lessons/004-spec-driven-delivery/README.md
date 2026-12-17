@@ -2,6 +2,16 @@
 
 [Engineering lessons](../README.md) · [Enterprise case 075](../../docs/cases/knowledge.md#case-075) · [Implementation](../../lab/research_budget.py) · [Acceptance tests](../../tests/test_research_budget.py)
 
+## Start with the specification
+
+[Follow the five-stage development workflow](governance.md) from measurable requirements to a verified release candidate. A new proposal adapter lets a model suggest a search while the scheduler controls authority and cost.
+
+```sh
+python -m scripts.verify_research_spec
+```
+
+[Project constitution and agent instructions](constitution.md) · [Requirements](requirements.json) · [Architecture plan](plan.md) · [Task map](tasks.json)
+
 ## Can eight research workers safely share ten credits?
 
 A planning agent delegates searches to parallel workers. A check on each individual call allows eight three-credit calls to pass, even though together they cost 24. A trusted scheduler must decide whether to authorize each search against one parent budget.

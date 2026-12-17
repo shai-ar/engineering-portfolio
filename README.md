@@ -12,6 +12,8 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 [Follow a shared agent budget from specification to rollback](lessons/004-spec-driven-delivery/README.md). Eight workers compete for ten credits. Change the per-query limit and verify that rollback preserves prior spending. Run `python -m scripts.deliver_budget` locally with Python 3.11+.
 
+[Govern model-proposed searches](lessons/004-spec-driven-delivery/governance.md) through six requirements, a five-task plan and executable checks. Run `python -m scripts.verify_research_spec` for the decision trace.
+
 ## Enterprise case studies
 
 **[Explore the live archive](https://shai-ar.github.io/engineering-portfolio/)** · [Download the offline edition](https://github.com/shai-ar/engineering-portfolio/raw/refs/heads/gh-pages/index.html)
