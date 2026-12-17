@@ -22,11 +22,14 @@ jobs:
           done
       - run: docker compose up -d --build
       - run: python3 -m pip install httpx==0.28.1
-      - run: python3 distributed/smoke.py
-      - name: Verify live local model
-        run: |
-          docker compose --profile ai up -d ollama
-          docker compose exec -T ollama ollama pull qwen2.5:0.5b
-          LIVE_MODEL=1 python3 distributed/smoke.py
+      - name: Verify tenant orders and reconciliation
+        run: python3 distributed/smoke.py
+      - name: Start Ollama and wait for its API
+        run: docker compose --profile ai up -d --wait --wait-timeout 90 ollama
+      - name: Download the local model
+        timeout-minutes: 5
+        run: sh distributed/pull-model.sh
+      - name: Verify live advisory and evidence without submitting more orders
+        run: python3 distributed/verify_advisory.py
       - if: always()
         run: docker compose --profile ai down -v

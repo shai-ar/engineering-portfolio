@@ -56,6 +56,11 @@ services:
   ollama:
     image: ollama/ollama
     profiles: ["ai"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
     volumes:
       - models:/root/.ollama
 volumes:

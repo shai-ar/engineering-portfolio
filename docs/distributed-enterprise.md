@@ -2,9 +2,41 @@
 
 PostgreSQL atomic order/outbox, RabbitMQ durable queue with publisher confirms and manual acknowledgements, FastAPI bearer-authenticated tenant endpoints, optional Ollama advisory inference. The worker uses authoritative database amounts rather than trusting message amounts. At-least-once delivery with idempotent projection, not exactly-once messaging.
 
-Generate four distinct random hexadecimal values locally (openssl rand -hex 32) and export DB_PASSWORD, BROKER_PASSWORD, TOKEN_A, TOKEN_B. Never commit them. Run docker compose up -d --build; install httpx from the manifest and run python distributed/smoke.py. For live inference run docker compose --profile ai up -d, docker compose exec ollama ollama pull qwen2.5:0.5b, then LIVE_MODEL=1 python distributed/smoke.py. Model download requires network and local compute. Review model license. Tear down with docker compose down (add -v only to delete disposable data).
+## Reproduce the integration check
 
-CI runs real containers and a bounded 40-request concurrent smoke benchmark. Not enterprise-scale load evidence. API binds loopback only; static tenant bearer tokens are lab credentials, not OIDC. No TLS, separate database roles, broker ACL separation, HA, dead-letter recovery, production deployment, or pinned image digests. Worker combines relay and consumer; restart handles transient exceptions, but poison-message handling and monitoring need further work. Model receives only aggregate synthetic evidence and cannot execute tools. Live inference is opt-in locally; the [distributed integration workflow](https://github.com/shai-ar/engineering-portfolio/actions/workflows/distributed.yml) checks model download and advisory inference. Dependencies and images need vulnerability review before any real deployment.
+From the repository root, export four distinct random hexadecimal values for `DB_PASSWORD`, `BROKER_PASSWORD`, `TOKEN_A` and `TOKEN_B`. Generate each with `openssl rand -hex 32`. Keep them out of source control. Use Docker Compose v2 with support for `--wait` and install the HTTP client in an isolated Python environment.
+
+```sh
+python -m pip install httpx==0.28.1
+docker compose up -d --build
+python distributed/smoke.py
+```
+
+The smoke check verifies tenant isolation, duplicate delivery and conflicting input. It measures 40 concurrent submissions after a single initial order. Expect 41 new reconciled orders and a revenue increase of 1,025 minor units. This is a bounded integration test.
+
+## Live advisory
+
+The [distributed integration workflow](https://github.com/shai-ar/engineering-portfolio/actions/workflows/distributed.yml) requires this phase. To run it locally, review the model license and allow network access for the download. Keep the synthetic stack idle after the first smoke check.
+
+```sh
+docker compose --profile ai up -d --wait --wait-timeout 90 ollama
+sh distributed/pull-model.sh
+python distributed/verify_advisory.py
+```
+
+| Phase | Evidence and failure behavior |
+|---|---|
+| Startup | Compose waits for a successful Ollama API probe. An unhealthy service fails the step. |
+| Download | The default model is `qwen2.5:0.5b`. Up to three attempts are separated by waits of five and ten seconds. CI bounds this step to five minutes. |
+| Inference | One request to `/investigate` must return nonempty text, the same aggregate evidence as `/report` and a Boolean false for action authority. A failure stops the check. |
+
+The standalone advisory check does not create orders. If another client updates the tenant between the report and the investigation, the evidence comparison can fail. The earlier `LIVE_MODEL=1 python distributed/smoke.py` command still runs a full order workload followed by inference. The test verifies the response contract, not the factual quality of generated prose. The model receives only aggregate synthetic evidence and cannot execute tools.
+
+Tear down the stack with `docker compose --profile ai down`. Add `-v` only when intentionally discarding disposable data, including the model cache.
+
+## Limitations
+
+The API binds to loopback. Static tenant tokens are lab credentials. This reference omits OIDC, TLS, separate database roles, broker ACL separation, high availability, dead-letter recovery and pinned image digests. The worker combines the relay and consumer. Restart handles transient failures, while poison-message recovery and monitoring require additional work. Review dependencies and images before any deployment.
 
 Reference: https://www.rabbitmq.com/docs/confirms
 
