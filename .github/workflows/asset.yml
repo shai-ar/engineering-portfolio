@@ -2,10 +2,10 @@
 name: ASSET verification and distribution
 on:
   pull_request:
-    paths: ['platforms/asset/**', '.github/workflows/asset.yml']
+    paths: ['platforms/asset/**', '.github/workflows/asset.yml', '.github/scripts/asset-image*.sh']
   push:
     branches: [main]
-    paths: ['platforms/asset/**', '.github/workflows/asset.yml']
+    paths: ['platforms/asset/**', '.github/workflows/asset.yml', '.github/scripts/asset-image*.sh']
   workflow_dispatch:
     inputs:
       revision:
@@ -41,6 +41,7 @@ jobs:
       - run: npx --no-install playwright install --only-shell chromium
       - run: npm test
       - run: bash scripts/check-package.sh
+      - run: bash ../../.github/scripts/asset-image-test.sh
       - run: docker build --tag asset:check .
       - run: docker run --init --rm --network none --shm-size=512m asset:check demo
 
@@ -57,6 +58,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
@@ -79,21 +81,17 @@ jobs:
         run: |
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.version=$VERSION" -t "$IMAGE" .
           docker run --init --rm --network none --shm-size=512m "$IMAGE" demo
-      - name: Publish new container version
+      - name: Authenticate to the container registry
         if: inputs.distribution != 'npm'
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          trap 'docker logout ghcr.io' EXIT
-          if docker manifest inspect "$IMAGE" > /dev/null 2> "$RUNNER_TEMP/registry-error"; then
-            echo "Version already exists"
-            exit 1
-          fi
-          grep -Eiq 'manifest unknown|no such manifest|name unknown|not found' "$RUNNER_TEMP/registry-error" || { cat "$RUNNER_TEMP/registry-error"; exit 1; }
-          docker push "$IMAGE"
-          docker pull "$IMAGE"
-          docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Publish or verify the exact container version
+        if: inputs.distribution != 'npm'
+        run: bash ../../.github/scripts/asset-image.sh
+      - name: Clear container credentials
+        if: always() && inputs.distribution != 'npm'
+        run: docker logout ghcr.io
       - name: Publish new npm version
         if: inputs.distribution != 'container'
         env:
