@@ -28,6 +28,10 @@ REQ-02 checks permission before lookup. Without that boundary a retry could disc
 
 [Eight-module SDD field guide](field-guide.md) · [GitHub Spec Kit, OpenSpec, MySpec and Kiro compared](tooling.md)
 
+## Apply the workflow to a testing platform
+
+[ASSET](../../platforms/asset/README.md) applies the same delivery stages to product assurance. Trace [A02](../../platforms/asset/specs/001-product-assurance/spec.md) from the requirement to a [counterexample](../../platforms/asset/test/contracts.test.mjs) where HTTP 200 carries an application error.
+
 ## Start with the specification
 
 [Follow the five-stage development workflow](governance.md) from measurable requirements to a verified release candidate. A new proposal adapter lets a model suggest a search while the scheduler controls authority and cost.
