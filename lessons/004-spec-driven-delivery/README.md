@@ -2,6 +2,8 @@
 
 [Engineering lessons](../README.md) · [Enterprise case 075](../../docs/cases/knowledge.md#case-075) · [Implementation](../../lab/research_budget.py) · [Acceptance tests](../../tests/test_research_budget.py)
 
+[Eight-module SDD field guide](field-guide.md) · [GitHub Spec Kit, OpenSpec, MySpec and Kiro compared](tooling.md)
+
 ## Start with the specification
 
 [Follow the five-stage development workflow](governance.md) from measurable requirements to a verified release candidate. A new proposal adapter lets a model suggest a search while the scheduler controls authority and cost.

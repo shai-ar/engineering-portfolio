@@ -2,6 +2,8 @@
 
 [P004 · Shared research budget](README.md) · [Constitution](constitution.md) · [Plan](plan.md) · [Requirements](requirements.json) · [Tasks](tasks.json)
 
+[Eight-module SDD field guide](field-guide.md) · [GitHub Spec Kit, OpenSpec, MySpec and Kiro compared](tooling.md)
+
 A team wants an agent to propose searches. The budget service already accepts a query ID and a cost from a trusted scheduler. Wiring model output directly into that interface would give the model control of the price. This extension narrows the interface before a single credit can move.
 
 ## Run the five stages
