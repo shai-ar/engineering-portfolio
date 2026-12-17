@@ -6,6 +6,8 @@ Choose a project to study an entire system, a module to practice one discipline,
 
 **[Spec-driven software delivery](004-spec-driven-delivery/README.md)** follows one feature from written requirements through a failing test, implementation, release rehearsal and rollback. Run `python -m scripts.deliver_budget` to try it.
 
+[Govern model-proposed searches](004-spec-driven-delivery/governance.md) through six requirements, a five-task plan and executable checks. Run `python -m scripts.verify_research_spec` for the decision trace.
+
 ## Software essentials for AI systems
 
 A support team wants to route tickets automatically. What should the application do when the model returns a plausible answer in the wrong format, the stream stops early or a new release hurts a small group of users?
