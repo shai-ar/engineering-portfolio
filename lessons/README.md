@@ -8,6 +8,8 @@ Choose a project to study an entire system, a module to practice one discipline,
 
 [Govern model-proposed searches](004-spec-driven-delivery/governance.md) through six requirements, a five-task plan and executable checks. Run `python -m scripts.verify_research_spec` for the decision trace.
 
+[Eight-module SDD field guide](004-spec-driven-delivery/field-guide.md) · [GitHub Spec Kit, OpenSpec, MySpec and Kiro compared](004-spec-driven-delivery/tooling.md)
+
 ## Software essentials for AI systems
 
 A support team wants to route tickets automatically. What should the application do when the model returns a plausible answer in the wrong format, the stream stops early or a new release hurts a small group of users?

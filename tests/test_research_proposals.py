@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from lab.research_budget import Budget
 from lab.research_proposals import propose
@@ -38,10 +39,16 @@ class ProposalTests(unittest.TestCase):
 
     @covers("REQ-02", "REQ-03")
     def test_permission_precedes_lookup(self):
-        for scopes in (frozenset(), "search:read", None, frozenset({"other"})):
-            for name in ("index", "missing"):
-                self.assertEqual(propose(json.dumps({"query": name}), scopes, self.budget), "denied")
-        self.assertEqual(propose('{"query":"Index"}', READ, self.budget), "unknown")
+        # A denied result alone cannot show whether the catalog was consulted.
+        with patch.object(self.budget, "request", wraps=self.budget.request) as request:
+            with patch("lab.research_proposals.PRICES") as catalog:
+                for scopes in (frozenset(), "search:read", None, frozenset({"other"})):
+                    for name in ("index", "missing"):
+                        raw = json.dumps({"query": name})
+                        self.assertEqual(propose(raw, scopes, self.budget), "denied")
+                self.assertEqual(catalog.mock_calls, [])
+            self.assertEqual(propose('{"query":"Index"}', READ, self.budget), "unknown")
+            request.assert_not_called()
         self.assertEqual(self.budget.remaining(), 5)
 
     @covers("REQ-04")
@@ -57,6 +64,12 @@ class ProposalTests(unittest.TestCase):
         self.assertEqual(propose('{"query":"index"}', READ, self.budget), "granted")
         reopened = Budget(self.path, "pilot", 5, policy=2)
         self.assertEqual(propose('{"query":"ind\\u0065x"}', READ, reopened), "duplicate")
+        for left, right in itertools.product(("", " ", "\t", "\r", "\n"), repeat=2):
+            with self.subTest(left=left, right=right):
+                raw = '{"query"' + left + ':' + right + '"index"}'
+                self.assertEqual(propose(raw, READ, reopened), "duplicate")
+                self.assertEqual(reopened.remaining(), 3)
+        self.assertEqual(propose('{"query":"index "}', READ, reopened), "unknown")
         self.assertEqual(reopened.remaining(), 3)
 
     @covers("REQ-06")

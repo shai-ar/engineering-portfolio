@@ -14,6 +14,8 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 [Govern model-proposed searches](lessons/004-spec-driven-delivery/governance.md) through six requirements, a five-task plan and executable checks. Run `python -m scripts.verify_research_spec` for the decision trace.
 
+[Eight-module SDD field guide](lessons/004-spec-driven-delivery/field-guide.md) · [GitHub Spec Kit, OpenSpec, MySpec and Kiro compared](lessons/004-spec-driven-delivery/tooling.md)
+
 ## Enterprise case studies
 
 **[Explore the live archive](https://shai-ar.github.io/engineering-portfolio/)** · [Download the offline edition](https://github.com/shai-ar/engineering-portfolio/raw/refs/heads/gh-pages/index.html)
