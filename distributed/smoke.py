@@ -37,7 +37,8 @@ with httpx.Client(timeout=5) as c:
     assert c.get(base+"/report",headers=b).json()==other
     print(json.dumps({"requests":40,"concurrency":8,"p95_ms":timings[37],"submission_rps":40/elapsed,"report":after}))
     if os.getenv("LIVE_MODEL")=="1":
-        r=c.post(base+"/investigate",headers=a,timeout=90)
-        r.raise_for_status()
-        assert r.json()["action_authorized"] is False
-        assert r.json()["advisory"]
+        if __package__:
+            from .verify_advisory import verify
+        else:
+            from verify_advisory import verify
+        verify(c, base, a, after)
