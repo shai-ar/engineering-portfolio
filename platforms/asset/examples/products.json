@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "inventory",
+      "origin": "http://127.0.0.1:4173",
+      "checks": [
+        {
+          "id": "stock",
+          "kind": "rest",
+          "path": "/stock",
+          "method": "GET",
+          "status": 200,
+          "expect": [{ "field": "items.0.available", "equals": 7 }]
+        },
+        {
+          "id": "availability",
+          "kind": "graphql",
+          "path": "/graphql",
+          "query": "query Stock($sku: ID!) { stock(sku: $sku) { available } }",
+          "variables": { "sku": "A1" },
+          "status": 200,
+          "expect": [{ "field": "data.stock.available", "equals": 7 }]
+        },
+        {
+          "id": "keyboard",
+          "kind": "ui",
+          "path": "/",
+          "title": "Inventory",
+          "viewport": { "width": 1280, "height": 800 },
+          "steps": [
+            { "action": "press", "key": "Tab" },
+            { "action": "focused", "role": "button", "name": "Check stock" },
+            { "action": "press", "key": "Enter" },
+            { "action": "text", "value": "7 units available" }
+          ],
+          "accessibility": true
+        },
+        {
+          "id": "document-policy",
+          "kind": "security",
+          "path": "/",
+          "status": 200,
+          "policies": ["nosniff", "csp", "frame-ancestors", "referrer"]
+        },
+        {
+          "id": "baseline",
+          "kind": "performance",
+          "mode": "load",
+          "path": "/stock",
+          "status": 200,
+          "requests": 12,
+          "concurrency": 2,
+          "maxP95Ms": 2000,
+          "maxErrorRate": 0
+        },
+        {
+          "id": "ramp",
+          "kind": "performance",
+          "mode": "stress",
+          "path": "/stock",
+          "status": 200,
+          "requests": 18,
+          "concurrency": 6,
+          "maxP95Ms": 2000,
+          "maxErrorRate": 0
+        },
+        {
+          "id": "endurance",
+          "kind": "performance",
+          "mode": "soak",
+          "path": "/stock",
+          "status": 200,
+          "requests": 10,
+          "durationSeconds": 1,
+          "concurrency": 2,
+          "maxP95Ms": 2000,
+          "maxErrorRate": 0
+        },
+        {
+          "id": "payload",
+          "kind": "performance",
+          "mode": "volume",
+          "path": "/stock",
+          "status": 200,
+          "requests": 6,
+          "minBytes": 24000,
+          "concurrency": 2,
+          "maxP95Ms": 2000,
+          "maxErrorRate": 0
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "origin": "http://127.0.0.1:4174",
+      "checks": [
+        {
+          "id": "quote",
+          "kind": "soap",
+          "path": "/quote",
+          "version": "1.1",
+          "action": "urn:Quote",
+          "status": 200,
+          "envelope": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><Quote xmlns=\"urn:dispatch\">A1</Quote></s:Body></s:Envelope>",
+          "expect": { "namespace": "urn:dispatch", "element": "Days", "equals": "2" }
+        },
+        {
+          "id": "mobile",
+          "kind": "ui",
+          "path": "/",
+          "title": "Dispatch",
+          "viewport": { "width": 360, "height": 780 },
+          "steps": [
+            { "action": "fill", "role": "textbox", "name": "Item code", "value": "A1" },
+            { "action": "click", "role": "button", "name": "Get estimate" },
+            { "action": "text", "value": "2 days" }
+          ],
+          "accessibility": true
+        }
+      ]
+    }
+  ]
+}

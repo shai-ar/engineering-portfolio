@@ -1,0 +1,52 @@
+{
+  "name": "@shai-ar/asset",
+  "version": "0.1.0",
+  "description": "ASSET · Product assurance for services and browser journeys",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Shailesh Arora",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shai-ar/engineering-portfolio.git",
+    "directory": "platforms/asset"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=22.20"
+  },
+  "bin": {
+    "asset": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./dist/schema.json"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "docs",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node dist/cli.js schema > dist/schema.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "node dist/cli.js demo --out reports/demo",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0",
+    "saxes": "6.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.0.2"
+  }
+}

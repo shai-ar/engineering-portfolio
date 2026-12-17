@@ -1,0 +1,103 @@
+# Copyright 2026 Shailesh Arora. See platforms/asset/LICENSE.
+name: ASSET verification and distribution
+on:
+  pull_request:
+    paths: ['platforms/asset/**', '.github/workflows/asset.yml']
+  push:
+    branches: [main]
+    paths: ['platforms/asset/**', '.github/workflows/asset.yml']
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Reviewed main commit SHA to publish
+        required: true
+        type: string
+      distribution:
+        description: Select the packages to publish
+        type: choice
+        required: true
+        options: [both, npm, container]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: platforms/asset
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-fund
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npx --no-install playwright install --only-shell chromium
+      - run: npm test
+      - run: bash scripts/check-package.sh
+      - run: docker build --tag asset:check .
+      - run: docker run --init --rm --network none --shm-size=512m asset:check demo
+
+  publish:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.revision == github.sha && github.repository == 'shai-ar/engineering-portfolio'
+    permissions:
+      contents: read
+      packages: write
+    concurrency: asset-publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+          scope: '@shai-ar'
+      - name: Identify release
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "IMAGE=ghcr.io/shai-ar/asset:$version" >> "$GITHUB_ENV"
+      - name: Prepare npm archive
+        if: inputs.distribution != 'container'
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm pack
+          sha256sum "shai-ar-asset-$VERSION.tgz"
+      - name: Check release image offline
+        if: inputs.distribution != 'npm'
+        run: |
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.version=$VERSION" -t "$IMAGE" .
+          docker run --init --rm --network none --shm-size=512m "$IMAGE" demo
+      - name: Publish new container version
+        if: inputs.distribution != 'npm'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          if docker manifest inspect "$IMAGE" > /dev/null 2> "$RUNNER_TEMP/registry-error"; then
+            echo "Version already exists"
+            exit 1
+          fi
+          grep -Eiq 'manifest unknown|no such manifest|name unknown|not found' "$RUNNER_TEMP/registry-error" || { cat "$RUNNER_TEMP/registry-error"; exit 1; }
+          docker push "$IMAGE"
+          docker pull "$IMAGE"
+          docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish new npm version
+        if: inputs.distribution != 'container'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm publish "./shai-ar-asset-$VERSION.tgz" --ignore-scripts --registry=https://npm.pkg.github.com
+          npm view "@shai-ar/asset@$VERSION" version dist.integrity --registry=https://npm.pkg.github.com >> "$GITHUB_STEP_SUMMARY"

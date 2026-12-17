@@ -8,6 +8,12 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 **[Workshop](lessons/013-engineering-workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
 
+## ASSET · Product assurance
+
+[Run the automation platform](platforms/asset/README.md) to check REST, GraphQL and SOAP services alongside desktop and mobile browser journeys. The [two-product example](platforms/asset/examples/products.json) includes automated accessibility checks, response policies and four local performance profiles. It produces HTML, JSON and JUnit evidence.
+
+[Specification](platforms/asset/specs/001-product-assurance/spec.md) · [Accessibility review](platforms/asset/docs/accessibility.md) · [Release workflow](.github/workflows/asset.yml)
+
 ## Run a project
 
 The [13 project guides](lessons/README.md#project-guides) pair engineering decisions with executable examples. Run `python -m lessons list` to browse or `python -m lessons all` to check every guide. Use Python 3.11+ with SQLite from the repository root.
