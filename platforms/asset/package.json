@@ -1,7 +1,7 @@
 {
   "name": "@shai-ar/asset",
-  "version": "0.1.0",
-  "description": "ASSET · Product assurance for services and browser journeys",
+  "version": "0.2.0",
+  "description": "ASSET \u00b7 Product assurance for services and browser journeys",
   "type": "module",
   "license": "UNLICENSED",
   "author": "Shailesh Arora",
@@ -34,10 +34,11 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc && node dist/cli.js schema > dist/schema.json",
+    "build": "tsc && node dist/cli.js schema > dist/schema.json && node -e \"require('node:fs').copyFileSync('package-lock.json','dist/demo-lock.json')\"",
     "test": "npm run build && node --test test/*.test.mjs",
     "demo": "node dist/cli.js demo --out reports/demo",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "security": "node dist/cli.js security demo"
   },
   "dependencies": {
     "axe-core": "4.14.1",

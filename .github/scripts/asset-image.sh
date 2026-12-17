@@ -48,5 +48,6 @@ actual=$(git rev-parse "$revision:platforms/asset")
 digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")
 [[ "$digest" =~ ^ghcr\.io/shai-ar/asset@sha256:[0-9a-f]{64}$ ]] || fail "Expected an ASSET image digest"
 docker run --init --rm --network none --shm-size=512m "$digest" demo
+docker run --init --rm --network none --shm-size=512m "$digest" security demo
 echo "::notice::Verified $digest from $revision"
 printf '%s\n' "$digest" >> "$GITHUB_STEP_SUMMARY"

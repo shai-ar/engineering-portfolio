@@ -15,7 +15,7 @@ export type Result = {
   kind: Check["kind"];
   elapsedMs: number;
   failures: string[];
-  evidence?: Evidence;
+  evidence?: Evidence | import("./security/evaluate.js").SecurityEvidence;
 };
 export type Report = { version: 1; started: string; passed: boolean; results: Result[] };
 
@@ -56,3 +56,8 @@ export async function run(value: unknown, options: Options): Promise<Report> {
   }
   return { version: 1, started, passed: results.every((r) => !r.failures.length), results };
 }
+
+export { createSecurityPlan, securitySchema, validateSecurity } from "./security/contracts.js";
+export type { SecurityPolicy, Observations, Control, Files, Profile } from "./security/contracts.js";
+export { securityCatalog } from "./security/metadata.js";
+export { runSecurity, type SecurityEvidence } from "./security/evaluate.js";

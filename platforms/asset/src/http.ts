@@ -71,6 +71,42 @@ function policy(headers: Headers, key: Kind<"security">["policies"][number], sec
       return ["no-referrer", "same-origin", "strict-origin-when-cross-origin"].includes(
         headers.get("referrer-policy") ?? "",
       );
+    case "no-store":
+      return (
+        headers
+          .get("cache-control")
+          ?.split(",")
+          .some((part) => part.trim().toLowerCase() === "no-store") ?? false
+      );
+    case "session-flags": {
+      const cookies = headers.getSetCookie();
+      return (
+        cookies.length > 0 &&
+        cookies.every((cookie) => {
+          const flags = cookie
+            .split(";")
+            .slice(1)
+            .map((s) => s.trim().toLowerCase());
+          const same = flags.filter((s) => s.startsWith("samesite="));
+          return (
+            flags.includes("secure") &&
+            flags.includes("httponly") &&
+            same.length === 1 &&
+            ["samesite=strict", "samesite=lax"].includes(same[0]!)
+          );
+        })
+      );
+    }
+    case "cors-restricted": {
+      const value = headers.get("access-control-allow-origin");
+      if (value === null) return true;
+      const url = URL.parse(value);
+      return url?.protocol === "https:" && url.origin === value;
+    }
+    case "no-banner":
+      return !headers.has("server") && !headers.has("x-powered-by");
+    case "resource-isolation":
+      return headers.get("cross-origin-resource-policy") === "same-origin";
     case "hsts":
       return secure && /^max-age=[1-9]\d*(?:;|$)/i.test(headers.get("strict-transport-security") ?? "");
   }

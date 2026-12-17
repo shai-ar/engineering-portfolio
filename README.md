@@ -12,7 +12,7 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 [Run the automation platform](platforms/asset/README.md) to check REST, GraphQL and SOAP services alongside desktop and mobile browser journeys. The [two-product example](platforms/asset/examples/products.json) includes automated accessibility checks, response policies and four local performance profiles. It produces HTML, JSON and JUnit evidence.
 
-[Specification](platforms/asset/specs/001-product-assurance/spec.md) · [Accessibility review](platforms/asset/docs/accessibility.md) · [Release workflow](.github/workflows/asset.yml)
+[Security controls and standards](platforms/asset/docs/security.md) · [Specification](platforms/asset/specs/001-product-assurance/spec.md) · [Accessibility review](platforms/asset/docs/accessibility.md) · [Release workflow](.github/workflows/asset.yml)
 
 ## Run a project
 

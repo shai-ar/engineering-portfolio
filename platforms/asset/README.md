@@ -4,7 +4,7 @@
 
 ASSET checks services and browser journeys across products from one versioned JSON plan. Run a synthetic release rehearsal, identify the failing product and check, then open the HTML report or send the JUnit output to a build gate.
 
-| Capability | What the first release verifies |
+| Capability | What ASSET verifies |
 |---|---|
 | REST and microservices | HTTP status and typed JSON values, including arrays and nested objects |
 | GraphQL | Query variables, response data and application errors returned with HTTP 200 |
@@ -12,7 +12,7 @@ ASSET checks services and browser journeys across products from one versioned JS
 | UI | Isolated Chromium sessions, viewport, title, accessible names, form input, focus and keyboard actions |
 | Accessibility | Automated WCAG 2.2 A and AA checks on each requested final state, with incomplete rules separated for manual review |
 | Performance | Local load, stress, soak and volume profiles with throughput, percentiles and error thresholds |
-| Security | Passive checks of selected response policies, including CSP, framing and HSTS |
+| Security | Twenty offline regression controls and ten passive response policies |
 
 ## First run
 
@@ -26,6 +26,18 @@ npm run demo
 ```
 
 Open `reports/demo/index.html`. The inventory product checks stock through two API contracts, exercises a button by keyboard and measures four small performance profiles. The dispatch product requests a SOAP estimate and confirms it through a mobile form. Expect ten passing checks. Run `npm test` to see the failure cases. Set `ASSET_CHROMIUM` to an installed Chromium executable for offline environments.
+
+## Security regression testing
+
+[Create and run a security suite](docs/security.md) using the identity, API or enterprise profile. The 20 controls cover selected behaviors related to both OWASP Top 10 lists. Findings include standards references and corrective actions. Missing evidence blocks the selected check. A pass applies only to the supplied observations.
+
+```sh
+node dist/cli.js security demo
+node dist/cli.js security init review --profile api
+node examples/security/inventory.mjs
+```
+
+The demo is offline and checks synthetic decisions plus two local files. The starter creates an empty observation set. The inventory example collects actual in-process decisions. Use `--regression` on that example to verify the failing path. See the [security requirements](specs/002-security-controls/spec.md).
 
 ## Configure a release
 
@@ -79,7 +91,7 @@ Exit code **0** means all automated checks passed. **1** means at least one chec
 For authorized consumers, [GitHub Packages](https://github.com/shai-ar?tab=packages) is the intended registry. Confirm access to the version before installing. Configure [npm authentication for GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) outside the repository. Route only the `@shai-ar` scope to `https://npm.pkg.github.com`.
 
 ```sh
-npm install --save-exact @shai-ar/asset@0.1.0
+npm install --save-exact @shai-ar/asset@0.2.0
 npx --no-install playwright install --only-shell chromium
 npx --no-install asset demo
 ```
@@ -88,7 +100,7 @@ The [JavaScript client](examples/consumer.mjs) uses the exported `run` function.
 
 ### Container
 
-Build from source or pull `ghcr.io/shai-ar/asset:0.1.0` with authorized registry access. The default container command runs the isolated demo as a non-root user. This example copies evidence from a stopped container.
+Build from source or pull `ghcr.io/shai-ar/asset:0.2.0` with authorized registry access. The default container command runs the isolated demo as a non-root user. This example copies evidence from a stopped container.
 
 ```sh
 docker build -t asset:local .

@@ -65,9 +65,22 @@ const security = z.strictObject({
   kind: z.literal("security"),
   status,
   policies: z
-    .array(z.enum(["nosniff", "csp", "frame-ancestors", "referrer", "hsts"]))
+    .array(
+      z.enum([
+        "nosniff",
+        "csp",
+        "frame-ancestors",
+        "referrer",
+        "hsts",
+        "no-store",
+        "session-flags",
+        "cors-restricted",
+        "no-banner",
+        "resource-isolation",
+      ]),
+    )
     .min(1)
-    .max(5),
+    .max(10),
 });
 const performance = z.strictObject({
   ...base,
@@ -129,6 +142,8 @@ export function parsePlan(value: unknown): Plan {
       if (check.kind === "rest" && check.method === "GET" && check.body !== undefined)
         throw new Error("GET body");
       if (check.kind === "soap" && /<!DOCTYPE/i.test(check.envelope)) throw new Error("DTD prohibited");
+      if (check.kind === "security" && new Set(check.policies).size !== check.policies.length)
+        throw new Error("Duplicate response policy");
       if (check.kind === "performance") {
         if (new URL(product.origin).hostname !== "127.0.0.1")
           throw new Error("Performance needs IPv4 loopback");
