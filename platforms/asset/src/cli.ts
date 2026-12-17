@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { securityCli } from "./security/cli.js";
 import { parseArgs } from "node:util";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -17,6 +18,7 @@ async function emit(report: Report, out: string) {
 }
 
 async function main() {
+  if (process.argv[2] === "security") return securityCli(process.argv.slice(3), emit);
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
@@ -29,7 +31,7 @@ async function main() {
   const [command, file] = positionals;
   if (!command || values.help) {
     console.log(
-      "asset demo [--out DIR]\nasset serve\nasset schema\nasset validate PLAN.json\nasset run PLAN.json --allow-origin ORIGIN ... [--performance] [--out DIR]",
+      "asset security --help\nasset demo [--out DIR]\nasset serve\nasset schema\nasset validate PLAN.json\nasset run PLAN.json --allow-origin ORIGIN ... [--performance] [--out DIR]",
     );
     return;
   }
@@ -67,7 +69,7 @@ async function main() {
 main().catch((error) => {
   const reason = error instanceof Error ? error.message : "";
   const safe =
-    /^(Invalid plan at |Missing permission|Use canonical HTTP|Duplicate |Product origin requires|Performance |Only soak|Only volume|Total performance|Invalid worker|Too many checks|GET body|DTD prohibited)/;
+    /^(Invalid security |Unknown profile|Security evidence identity mismatch|Invalid session thresholds|Invalid plan at |Missing permission|Use canonical HTTP|Duplicate |Product origin requires|Performance |Only soak|Only volume|Total performance|Invalid worker|Too many checks|GET body|DTD prohibited)/;
   console.error(
     safe.test(reason) ? reason : "Invalid command, file or execution environment. Run asset --help.",
   );

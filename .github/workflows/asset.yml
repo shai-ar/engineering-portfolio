@@ -44,6 +44,7 @@ jobs:
       - run: bash ../../.github/scripts/asset-image-test.sh
       - run: docker build --tag asset:check .
       - run: docker run --init --rm --network none --shm-size=512m asset:check demo
+      - run: docker run --init --rm --network none --shm-size=512m asset:check security demo
 
   publish:
     needs: verify
@@ -81,6 +82,7 @@ jobs:
         run: |
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --label "org.opencontainers.image.version=$VERSION" -t "$IMAGE" .
           docker run --init --rm --network none --shm-size=512m "$IMAGE" demo
+          docker run --init --rm --network none --shm-size=512m "$IMAGE" security demo
       - name: Authenticate to the container registry
         if: inputs.distribution != 'npm'
         env:

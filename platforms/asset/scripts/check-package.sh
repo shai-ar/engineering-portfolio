@@ -25,3 +25,18 @@ if java node_modules/@shai-ar/asset/examples/AssetGate.java failed.xml; then
   exit 1
 fi
 echo "A08 package smoke test passed"
+
+# Test the installed archive without relying on files in the source checkout.
+node_modules/.bin/asset security demo --out security-demo
+java node_modules/@shai-ar/asset/examples/AssetGate.java security-demo/junit.xml
+node node_modules/@shai-ar/asset/examples/security/inventory.mjs
+rc=0
+node node_modules/@shai-ar/asset/examples/security/inventory.mjs --regression > rejected.txt || rc=$?
+test "$rc" = 1
+grep -qx 'function-access failed' rejected.txt
+node_modules/.bin/asset security init login-checks --profile identity
+rc=0
+node_modules/.bin/asset security run login-checks/policy.json --evidence login-checks/observations.json --out missing > missing.txt || rc=$?
+test "$rc" = 1
+grep -q 'Missing evidence' missing.txt
+echo "S08 installed security controls verified"

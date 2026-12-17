@@ -11,6 +11,16 @@ const ms = (n: number) => n.toFixed(2) + " ms";
 
 function details({ evidence: data }: Result) {
   if (!data) return "No observation recorded";
+  if ("control" in data) {
+    const next =
+      data.state === "passed"
+        ? ""
+        : data.state === "missing"
+          ? "Supply the required observation or file and repeat this check."
+          : data.remediation;
+    return `<b>${escape(data.title)}</b> · ${escape(data.state)} · ${escape(data.revision)}
+      <br>${escape(data.related.join(" · "))}<p>${escape(next)}</p>`;
+  }
   if ("status" in data) return "HTTP " + data.status + " · " + data.bytes + " bytes";
   if ("mode" in data) {
     return `<b>${escape(data.mode)}</b> · ${data.requests} requests · ${data.errors} errors · ${data.bytes} bytes
@@ -69,8 +79,12 @@ ${products
         .join("")}</section>`,
   )
   .join("")}
-<footer>Automated findings cover the tested states only. Complete keyboard, assistive technology and content reviews against
-<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> before making a conformance claim.</footer></main></body></html>`;
+<footer>${
+    report.results.some((r) => r.evidence && "control" in r.evidence)
+      ? "OWASP Top 10 (2025) and API Top 10 (2023), ASVS 5.0.0, NIST CSF 2.0 and SSDF 1.1 references describe selected controls. Review source evidence and all untested requirements separately."
+      : `Automated findings cover the tested states only. Complete keyboard, assistive technology and content reviews against
+<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> before making a conformance claim.`
+  }</footer></main></body></html>`;
 }
 
 export function junit(report: Report): string {

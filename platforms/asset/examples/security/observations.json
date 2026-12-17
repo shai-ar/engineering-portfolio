@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "product": "inventory",
+  "revision": "demo-001",
+  "tenant": [
+    { "actorTenant": "north", "objectTenant": "north", "event": "event-1", "allowed": true },
+    { "actorTenant": "north", "objectTenant": "west", "event": "event-2", "allowed": false }
+  ],
+  "functions": [
+    { "role": "manager", "event": "event-3", "allowed": true },
+    { "role": "viewer", "event": "event-4", "allowed": false }
+  ],
+  "responses": [{ "fields": ["id", "available"] }],
+  "authentication": [
+    { "factors": ["knowledge", "possession"], "allowed": true },
+    { "factors": ["knowledge", "knowledge"], "allowed": false }
+  ],
+  "sessions": [
+    { "idleSeconds": 899, "ageSeconds": 28799, "allowed": true },
+    { "idleSeconds": 900, "ageSeconds": 2000, "allowed": false },
+    { "idleSeconds": 0, "ageSeconds": 28800, "allowed": false }
+  ],
+  "pages": [
+    { "size": 100, "allowed": true },
+    { "size": 101, "allowed": false }
+  ],
+  "approvals": [
+    { "maker": "member-a", "checker": "member-b", "allowed": true },
+    { "maker": "member-a", "checker": "member-a", "allowed": false }
+  ],
+  "queries": [{ "template": "SELECT available FROM inventory WHERE id = ?", "boundParameters": 1 }],
+  "egress": [
+    { "destination": "catalog", "allowed": true },
+    { "destination": "unlisted", "allowed": false }
+  ],
+  "upstream": [
+    { "quantity": 7, "allowed": true },
+    { "quantity": "7", "allowed": false },
+    { "quantity": 0, "allowed": false }
+  ],
+  "deployedOperations": ["reserve", "read-stock"],
+  "tlsVersions": ["1.2", "1.3"],
+  "errors": [{ "status": 500, "fields": ["trace", "code"] }],
+  "audit": [
+    { "event": "event-2", "decision": "deny", "fields": ["event", "decision", "time", "trace"] },
+    { "event": "event-4", "decision": "deny", "fields": ["event", "decision", "time", "trace"] }
+  ],
+  "alerts": [{ "triggeredAt": 100, "deliveredAt": 160 }],
+  "recovery": [{ "before": 7, "after": 7, "dispatched": 0 }],
+  "runtime": { "debug": false, "directoryListing": false, "versionBanner": false },
+  "cookies": [{ "secure": true, "httpOnly": true, "sameSite": "lax" }]
+}

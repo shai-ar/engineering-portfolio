@@ -23,6 +23,10 @@ All products and permission checks pass before requests begin. A plan is limited
 
 Use an isolated, resource-limited runner with outbound access restricted at the network layer. Origin matching cannot prevent DNS changes or contain hostile JavaScript. Playwright's browser process is configured for trusted applications. Do not use the test runner as a sandbox. Reports omit raw URLs, bodies, form values, DOM snippets and exception text. Product and check IDs are visible. Use synthetic labels and restrict report access.
 
+## Offline security evaluation
+
+The [security suite](security.md) separates policy configuration from observed behavior. Its evaluator accepts typed records and optional byte inputs without opening network connections. Each selected control reports a pass, a mismatch or missing evidence. Product and revision labels must agree across the two input documents.
+
 ## Passive security checks
 
 The `security` adapter sends one GET. Selected policies validate a narrow response baseline following [OWASP Secure Headers](https://owasp.org/www-project-secure-headers/). `nosniff` checks the content type option, `referrer` accepts three restrictive policies, `csp` checks a self-only or deny-all default source, `frame-ancestors` checks a self-only or deny-all framing rule and `hsts` requires HTTPS and a positive max-age. These checks do not model effective browser policy, exemptions, session handling or authorization. Use a separate security review for those decisions.
