@@ -33,3 +33,11 @@ Run commands from the respective repository root, following its setup instructio
 Before removing a duplicate, identify callers and behavioral differences, select a canonical API, preserve notices, add compatibility tests, migrate callers through review, and verify CI at the new revision. Retain historical repositories and links until migration is verified. No repository deletion or archival is implied.
 
 The profile repository was separately reported public by repository metadata but its README could not be retrieved; it is not included in the ten-repository engineering search inventory. Profile navigation remains a separate review gate.
+
+## Agent lookup integration evidence — 18 December 2026
+
+| Scenario / owner boundary | Code and tests | Verified CI and maturity | Remaining gates |
+|---|---|---|---|
+| Governed tool lookup / AI Engineering Research Lab | [Coordinator integration PR #20](https://github.com/shai-ar/ai-engineering-research-lab/pull/20); `ai_lab.coordinator.invoke_lookup` and `invoke_lookup_async`; `tests/test_async_lookup.py` | Head `1a25ae482a04862b64425ac38e88bae52cb6b1a2`: specification regression, security verification and secret audit rechecked successful on 18 December. [Regression job](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/49923651655/job/153868628283). Open, non-draft, unmerged. | Maintainer review, vendor SDK wiring, durable idempotency, late-result rejection and ambiguous side-effect recovery. Not a complete governed retrieval or prompt-injection scenario. |
+
+Reproduce from the AI lab at the pinned revision after following its dependency setup: `python -m unittest discover -s tests -p test_async_lookup.py -v`; full suite: `python -m unittest discover -s tests -v`. The offline boundary denies unauthorized calls before registry access, validates and redacts output, and exercises cooperative cancellation. It does not establish durable execution or production deployment. See [issue #6](https://github.com/shai-ar/ai-engineering-research-lab/issues/6) for the remaining acceptance gates.
