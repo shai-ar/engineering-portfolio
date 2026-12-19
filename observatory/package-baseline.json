@@ -1,0 +1,31 @@
+{
+  "source": "User-provided GitHub Packages screenshot",
+  "observed_at": null,
+  "note": "Exact observation timestamp unavailable; relative publication ages preserved.",
+  "packages": [
+    {
+      "name": "helix",
+      "registry": "ghcr",
+      "downloads": 4,
+      "published_age_minutes": 16
+    },
+    {
+      "name": "helix",
+      "registry": "github-npm",
+      "downloads": 0,
+      "published_age_minutes": 15
+    },
+    {
+      "name": "asset",
+      "registry": "ghcr",
+      "downloads": 0,
+      "published_age": "2 days"
+    },
+    {
+      "name": "asset",
+      "registry": "github-npm",
+      "downloads": 0,
+      "published_age": "2 days"
+    }
+  ]
+}
