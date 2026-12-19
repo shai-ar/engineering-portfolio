@@ -1,0 +1,31 @@
+name: Portfolio Observatory
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+permissions:
+  contents: read
+  actions: read
+  issues: read
+concurrency:
+  group: portfolio-observatory
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect public metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 observatory/collect.py
+      - name: Publish report to job summary
+        run: cat observatory/output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-observatory-${{ github.run_id }}
+          path: |
+            observatory/output/
+            observatory/package-baseline.json
+          retention-days: 90
