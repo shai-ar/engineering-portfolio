@@ -20,3 +20,7 @@ Null means unavailable. API failures are recorded by metric and never converted 
 ## Next steps
 
 Review the workflow, merge, run manually, then verify daily scheduling. Add reviewed coverage/security aggregate adapters, traffic access, persistent historical storage and a Pages integration only after validating the existing publishing pipeline.
+
+## Phase 2 history
+
+The persist job stores one JSON snapshot per UTC day on the dedicated observatory-data branch, replacing same-day observations. It generates a Markdown trend report on that branch and a reproducible SQLite database as an artifact. Only the persist job has contents write permission; collection remains read-only. The first v1 artifact is not automatically backfilled. Run manually after merge. Branch protection or repository token restrictions may block persistence; inspect the job logs. No package automation or Pages changes are included.
