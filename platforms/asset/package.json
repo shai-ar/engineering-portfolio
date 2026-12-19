@@ -1,6 +1,6 @@
 {
   "name": "@shai-ar/asset",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "ASSET \u00b7 Product assurance for services and browser journeys",
   "type": "module",
   "license": "UNLICENSED",
@@ -31,14 +31,16 @@
     "examples",
     "docs",
     "NOTICE.md",
-    "LICENSE"
+    "LICENSE",
+    "web"
   ],
   "scripts": {
     "build": "tsc && node dist/cli.js schema > dist/schema.json && node -e \"require('node:fs').copyFileSync('package-lock.json','dist/demo-lock.json')\"",
     "test": "npm run build && node --test test/*.test.mjs",
     "demo": "node dist/cli.js demo --out reports/demo",
     "prepack": "npm run build",
-    "security": "node dist/cli.js security demo"
+    "security": "node dist/cli.js security demo",
+    "studio": "node dist/cli.js studio --performance"
   },
   "dependencies": {
     "axe-core": "4.14.1",

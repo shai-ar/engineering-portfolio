@@ -36,6 +36,21 @@ async function json(file: string, limit = 524288) {
   return JSON.parse(data.toString("utf8")) as unknown;
 }
 
+export async function securityDemo(profile: Profile = "enterprise") {
+  const file = (path: string) => fileURLToPath(new URL("../../" + path, import.meta.url));
+  const controls = createSecurityPlan(profile).policy.controls;
+  const policy = await json(file("examples/security/policy.json"));
+  if (!policy || typeof policy !== "object") throw new Error("Missing demonstration policy");
+  return runSecurity(
+    profile === "enterprise" ? policy : { ...policy, controls },
+    await json(file("examples/security/observations.json")),
+    {
+      lockfile: await json(file("dist/demo-lock.json"), 8388608),
+      artifact: await bytes(file("examples/products.json"), 16777216),
+    },
+  );
+}
+
 export async function securityCli(args: string[], emit: (report: Report, out: string) => Promise<void>) {
   const [command, ...rest] = args;
   if (!command || command === "--help") return console.log(help);
@@ -61,18 +76,7 @@ export async function securityCli(args: string[], emit: (report: Report, out: st
   const output = { type: "string" as const, default: "reports/security" };
   if (command === "demo") {
     const { values } = parseArgs({ args: rest, options: { out: output } });
-    const file = (path: string) => fileURLToPath(new URL("../../" + path, import.meta.url));
-    return emit(
-      runSecurity(
-        await json(file("examples/security/policy.json")),
-        await json(file("examples/security/observations.json")),
-        {
-          lockfile: await json(file("dist/demo-lock.json"), 8388608),
-          artifact: await bytes(file("examples/products.json"), 16777216),
-        },
-      ),
-      values.out,
-    );
+    return emit(await securityDemo(), values.out);
   }
   if (command !== "run") throw new Error();
   const { positionals, values } = parseArgs({

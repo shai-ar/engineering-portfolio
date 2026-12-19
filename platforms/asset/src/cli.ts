@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { studioCli } from "./studio.js";
 import { securityCli } from "./security/cli.js";
 import { parseArgs } from "node:util";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -18,6 +19,7 @@ async function emit(report: Report, out: string) {
 }
 
 async function main() {
+  if (process.argv[2] === "studio") return studioCli(process.argv.slice(3));
   if (process.argv[2] === "security") return securityCli(process.argv.slice(3), emit);
   const { positionals, values } = parseArgs({
     allowPositionals: true,
@@ -31,7 +33,7 @@ async function main() {
   const [command, file] = positionals;
   if (!command || values.help) {
     console.log(
-      "asset security --help\nasset demo [--out DIR]\nasset serve\nasset schema\nasset validate PLAN.json\nasset run PLAN.json --allow-origin ORIGIN ... [--performance] [--out DIR]",
+      "asset studio [--port PORT] [--performance] [--allow-origin ORIGIN ...]\nasset security --help\nasset demo [--out DIR]\nasset serve\nasset schema\nasset validate PLAN.json\nasset run PLAN.json --allow-origin ORIGIN ... [--performance] [--out DIR]",
     );
     return;
   }
