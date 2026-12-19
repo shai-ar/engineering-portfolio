@@ -1,0 +1,101 @@
+/* Copyright 2026 Shailesh Arora. All rights reserved. */
+:root {
+  --ink: #0c2430;
+  --muted: #516775;
+  --green: #066450;
+  --mint: #76f1c8;
+  --line: #d6e0e4;
+  --paper: #f3f6f7;
+  color: var(--ink);
+  font:
+    16px/1.55 system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+.wrap {
+  width: min(92%, 1190px);
+  margin: auto;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 770;
+  letter-spacing: 0.07em;
+  color: white;
+  text-decoration: none;
+  font-size: 21px;
+}
+.brand span {
+  padding-left: 12px;
+  border-left: 1px solid #55707b;
+  letter-spacing: -0.03em;
+  font-weight: 450;
+  color: #dce7ea;
+}
+header {
+  background: var(--ink);
+  color: #e0e9ed;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 34px);
+  font-size: 14px;
+  font-weight: 580;
+}
+nav a {
+  text-decoration: none;
+}
+nav a:hover {
+  color: var(--mint);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+footer {
+  padding: 36px 0;
+  color: var(--muted);
+  justify-content: space-between;
+  font-size: 15px;
+}
+:focus-visible {
+  outline: 3px solid #377be9;
+  outline-offset: 3px;
+}
+code,
+.mono {
+  font:
+    14px/1.6 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
