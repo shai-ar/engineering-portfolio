@@ -29,3 +29,45 @@ jobs:
             observatory/output/
             observatory/package-baseline.json
           retention-days: 90
+  persist:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test history analytics
+        run: python3 -m unittest discover -s observatory -p test_history.py
+      - uses: actions/checkout@v4
+        with:
+          ref: observatory-data
+          path: history-store
+      - uses: actions/download-artifact@v4
+        with:
+          name: portfolio-observatory-${{ github.run_id }}
+          path: incoming
+      - name: Persist daily snapshot and build analytics
+        run: |
+          set -euo pipefail
+          mkdir -p history-store/observatory/history
+          cp incoming/output/????-??-??.json history-store/observatory/history/
+          python3 observatory/history.py history-store/observatory/history history-output
+          cp history-output/history.md history-store/observatory/history/README.md
+          cat history-output/history.md >> "$GITHUB_STEP_SUMMARY"
+          cd history-store
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add observatory/history
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Observatory daily snapshot"
+            git push origin HEAD:observatory-data
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observatory-history-${{ github.run_id }}
+          path: history-output/
+          retention-days: 90
