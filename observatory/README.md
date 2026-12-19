@@ -24,3 +24,7 @@ Review the workflow, merge, run manually, then verify daily scheduling. Add revi
 ## Phase 2 history
 
 The persist job stores one JSON snapshot per UTC day on the dedicated observatory-data branch, replacing same-day observations. It generates a Markdown trend report on that branch and a reproducible SQLite database as an artifact. Only the persist job has contents write permission; collection remains read-only. The first v1 artifact is not automatically backfilled. Run manually after merge. Branch protection or repository token restrictions may block persistence; inspect the job logs. No package automation or Pages changes are included.
+
+## Phase 3 public assurance evidence
+
+Snapshots now include workflow names, paths and states, detected SPDX license, latest published non-prerelease release and its asset download counts. These are public metadata, not proof of test coverage, vulnerability absence, or registry adoption. Release asset counts are distinct from GHCR and GitHub npm counts. Missing or inaccessible evidence remains null. Historical SQLite remains backward compatible; additional evidence is retained in raw JSON. Registry counts remain manual until a supported source is available.

@@ -68,7 +68,23 @@ def collect(name, cutoff):
             if exc.code == 404:
                 return False
             raise
-    return {"repository": name, "stars": meta["stargazers_count"],
+    def workflow_inventory():
+        return [{"name": w["name"], "path": w["path"], "state": w["state"]}
+                for w in pages(path + "/actions/workflows", "workflows")]
+    def release_evidence():
+        try:
+            r = api(path + "/releases/latest")
+        except HTTPError as exc:
+            if exc.code == 404:
+                return {"latest_release": None, "assets": []}
+            raise
+        return {"latest_release": r["tag_name"], "assets": [
+            {"name": a["name"], "downloads": a["download_count"]}
+            for a in pages(path + "/releases/" + str(r["id"]) + "/assets")]}
+    return {"assurance": {"workflow_inventory": metric("workflow_inventory", workflow_inventory),
+                          "release_evidence": metric("release_evidence", release_evidence),
+                          "license_spdx": (meta.get("license") or {}).get("spdx_id")},
+            "repository": name, "stars": meta["stargazers_count"],
             "forks": meta["forks_count"],
             "open_issues": metric("open_issues", lambda: api("search/issues",
                 q=f"repo:{OWNER}/{name} is:issue is:open")["total_count"]),
@@ -105,7 +121,13 @@ def main():
         rate = f'{b["successful"]}/{b["completed"]}' if b and b["completed"] else "Unavailable"
         lines.append("| " + " | ".join(map(fmt, [r["repository"], r["stars"],
             r["forks"], r["open_issues"], r["releases_30d"], rate])) + " |")
-    lines += ["", "Coverage, security findings and external adoption: not collected.",
+    lines += ["", "## Assurance evidence", "", "| Repository | Active workflows | License SPDX | Latest release | Release asset downloads |", "|---|---:|---|---|---:|"]
+    for r in rows:
+        a = r["assurance"]
+        w, rel = a["workflow_inventory"], a["release_evidence"]
+        vals = [r["repository"], None if w is None else sum(x["state"] == "active" for x in w), a["license_spdx"], None if rel is None else rel["latest_release"], None if rel is None or rel["latest_release"] is None else sum(x["downloads"] for x in rel["assets"])]
+        lines.append("| " + " | ".join(fmt(v).replace("|", "\\|").replace("\n", " ") for v in vals) + " |")
+    lines += ["", "Workflow presence is not proof of security or coverage. Release asset downloads are not registry pulls.", "Coverage, security findings and external adoption: not collected.",
               "Package baseline is a separate manual observation; see package-baseline.json."]
     (out / "report.md").write_text("\n".join(lines) + "\n")
     if not rows:
