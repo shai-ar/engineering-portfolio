@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Record a browser journey, verify service contracts and review release evidence with ASSET. Try the interactive Studio on two synthetic products."
+    />
+    <title>ASSET · Product assurance for engineering teams</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="./" class="brand"><img src="mark.svg" width="38" height="36" alt="" />ASSET</a>
+        <nav aria-label="Product">
+          <a href="#capabilities">Capabilities</a><a href="#deployment">Deployment</a
+          ><a href="https://github.com/shai-ar/engineering-portfolio/tree/main/platforms/asset"
+            >Documentation</a
+          >
+        </nav>
+        <a class="cta" href="studio/">Open Studio →</a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap grid">
+          <div>
+            <p class="eyebrow">Product assurance &nbsp; / &nbsp; 01</p>
+            <h1>Record a journey.<br /><em>Verify a release.</em></h1>
+            <p class="intro">
+              Turn a product interaction into a repeatable test. Connect the browser steps, service
+              responses and release criteria in one versioned plan.
+            </p>
+            <div class="row">
+              <a class="cta" href="studio/">Try the recorder <span>→</span></a
+              ><a class="secondary" href="#deployment">Run locally</a>
+            </div>
+          </div>
+          <article class="console">
+            <div class="row">
+              <span class="light"></span> Interactive example <span class="mono">01 / 02</span>
+            </div>
+            <div class="flow">
+              <div class="label">Synthetic product</div>
+              <div class="row switch">
+                <button aria-pressed="true" id="stock">Atlas Inventory</button
+                ><button aria-pressed="false" id="dispatch">Relay Dispatch</button>
+              </div>
+              <ol>
+                <li>
+                  <span>01</span>
+                  <div><small>Browser action</small><strong id="action">Check stock</strong></div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <small>Service request</small
+                    ><strong class="mono" id="request">GET /data/availability.json</strong>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <small>Expected response</small><strong id="expected">24 units available</strong>
+                  </div>
+                </li>
+              </ol>
+              <div class="row">
+                <button id="check">Check response</button
+                ><output id="result" aria-live="polite">Ready</output>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="rail">
+        <div class="wrap row">
+          <span>REST</span><span>GraphQL</span><span>SOAP</span><span>Playwright</span><span>axe-core</span
+          ><span>JUnit XML</span>
+        </div>
+      </div>
+      <section class="wrap features" id="capabilities">
+        <p class="eyebrow">From observation to evidence</p>
+        <h2>What changed for the customer?</h2>
+        <p class="intro">
+          Follow a single decision across the interface and the services behind it. Keep each check
+          independently reviewable.
+        </p>
+        <div class="cards">
+          <article>
+            <span>01 </span>
+            <h3>Capture the workflow</h3>
+            <p>
+              Record a stock reservation or a dispatch choice. Edit the steps, replay the sequence and
+              export the assertions for a build.
+            </p>
+            <a href="studio/">Record a scenario →</a>
+          </article>
+          <article>
+            <span>02 </span>
+            <h3>Test the contract</h3>
+            <p>
+              Check response values, keyboard behavior and selected WCAG 2.2 criteria. Separate automated
+              findings from manual accessibility review.
+            </p>
+            <a href="studio/#plans">Inspect a plan →</a>
+          </article>
+          <article>
+            <span>03 </span>
+            <h3>Set a performance budget</h3>
+            <p>
+              Explore load, stress, soak and volume profiles on loopback. Review p50, p95, p99, throughput
+              and errors together.
+            </p>
+            <a href="studio/#performance">Design a workload →</a>
+          </article>
+          <article>
+            <span>04 </span>
+            <h3>Review security evidence</h3>
+            <p>
+              Check response headers, run offline regression controls and compare a trusted Fortress ZAP
+              decision with release digests.
+            </p>
+            <a href="studio/#security">Explore controls →</a>
+          </article>
+        </div>
+      </section>
+      <section id="deployment">
+        <div class="wrap grid">
+          <div>
+            <p class="eyebrow">Deployment</p>
+            <h2>Start in a browser.<br />Run on your infrastructure.</h2>
+            <p class="intro">
+              The public workspace runs synthetic journeys and small timing samples. Use the single-operator
+              local runner for reviewed test plans, performance workloads and private evidence.
+            </p>
+            <a
+              class="cta"
+              href="https://github.com/shai-ar/engineering-portfolio/blob/main/platforms/asset/docs/studio.md"
+              >Operator guide</a
+            >
+          </div>
+          <div class="install">
+            <h3>Launch Studio</h3>
+            <p>From <code>platforms/asset</code> with Node.js 24</p>
+            <pre><code>npm ci --ignore-scripts
+npx playwright install --only-shell chromium
+npm run build
+npm run studio</code></pre>
+            <p>Use the address printed by the local runner.</p>
+            <hr />
+            <a href="https://github.com/shai-ar?tab=packages">GitHub Packages</a>
+            <p>npm · @shai-ar/asset<br />Container · ghcr.io/shai-ar/asset</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <small>© 2026 Shailesh Arora · All rights reserved.</small
+      ><a href="https://github.com/shai-ar/engineering-portfolio/blob/main/platforms/asset/NOTICE.md"
+        >Ownership and notices</a
+      >
+    </footer>
+  </body>
+</html>

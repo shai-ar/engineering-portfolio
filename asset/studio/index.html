@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ASSET Studio · Product assurance</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="../" class="brand"
+          ><img src="../mark.svg" alt="" width="34" height="32" />ASSET <span>Studio</span></a
+        >
+        <span class="mode" id="edition">Browser edition</span>
+        <nav aria-label="Workspace">
+          <a href="#recorder">Recorder</a><a href="#plans">Test plans</a
+          ><a href="#performance">Performance</a><a href="#security">Security</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="recorder">
+        <div class="heading row">
+          <div>
+            <h1>Journey recorder</h1>
+            <p>Start recording, then use the product below to capture steps and responses.</p>
+          </div>
+          <div class="row">
+            <button id="record" class="primary"><i></i>Record</button><button id="replay">Replay</button>
+          </div>
+        </div>
+        <div class="split">
+          <article>
+            <div class="bar row">
+              <h2>Product preview</h2>
+              <select id="product" aria-label="Product">
+                <option value="stock">Atlas Inventory</option>
+                <option value="dispatch">Relay Dispatch</option>
+              </select>
+              <select id="view" aria-label="Viewport">
+                <option value="wide">Desktop</option>
+                <option value="mobile">Mobile</option>
+              </select>
+            </div>
+            <div id="screen"></div>
+            <div class="bar row">
+              <span class="tag">Synthetic</span><span id="feedback" role="status"></span>
+            </div>
+          </article>
+          <article class="builder">
+            <div class="bar row">
+              <h2>Test steps <span class="tag" id="count"></span></h2>
+              <select id="library" aria-label="Load scenario">
+                <option value="">Examples</option>
+              </select>
+              <button id="forget" hidden>Delete</button>
+            </div>
+            <ol id="steps"></ol>
+            <div class="bar row">
+              <button id="save">Save locally</button><button id="export">Export JSON</button
+              ><button class="primary" id="edit">Open plan →</button>
+            </div>
+          </article>
+        </div>
+        <article>
+          <div class="bar row">
+            <h2>Network activity</h2>
+            <span class="tag">Latest 50</span>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Network requests">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Endpoint</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                  <th>Assertion</th>
+                </tr>
+              </thead>
+              <tbody id="traffic"></tbody>
+            </table>
+          </div>
+          <p class="pad" id="empty">Use the preview or replay a scenario to see real requests here.</p>
+        </article>
+      </section>
+      <section id="plans" hidden>
+        <div class="heading">
+          <h1>Test plans</h1>
+          <p>
+            Combine UI, accessibility, REST, GraphQL, SOAP, performance and response policy checks in one
+            versioned plan.
+          </p>
+        </div>
+        <div class="split">
+          <article class="pad stack">
+            <h2>Plan editor</h2>
+            <label>Import ASSET JSON<input id="planfile" type="file" accept=".json" /></label>
+            <textarea spellcheck="false" id="editor" aria-label="ASSET plan" rows="18"></textarea>
+            <div class="row">
+              <button id="download">Download JSON</button
+              ><button id="run" class="primary local" hidden>Run plan</button>
+            </div>
+            <p class="public">To execute, review the plan and open it in your local Studio.</p>
+            <p id="planstatus" role="status"></p>
+          </article>
+          <article class="pad stack">
+            <h2>Import HTTP traffic</h2>
+            <p>
+              Choose a sanitized browser archive from a synthetic test. Extract unique GET routes with
+              successful JSON responses for a single origin.
+            </p>
+            <label>Exact origin<input type="url" id="origin" placeholder="https://example.test" /></label>
+            <label>Sanitized HAR · up to 4 MiB<input id="har" type="file" accept=".har,.json" /></label>
+            <button id="extract">Extract routes into editor</button>
+            <p id="harstatus" role="status"></p>
+            <p>
+              The file stays in this tab. Headers, bodies, query strings and credentials are excluded.
+              Review paths for sensitive names before saving or running.
+            </p>
+            <hr />
+            <h2>Local execution</h2>
+            <p>
+              Start the runner from a trusted checkout. Inspect each method, body and destination before
+              execution. Use disposable test data.
+            </p>
+            <code>npm ci &amp;&amp; npm run build<br />npm run studio</code>
+            <a
+              class="link"
+              href="https://github.com/shai-ar/engineering-portfolio/blob/main/platforms/asset/docs/studio.md"
+              >Read the operator guide</a
+            >
+          </article>
+        </div>
+      </section>
+      <section id="performance" hidden>
+        <div class="heading">
+          <h1>Performance lab</h1>
+          <p>
+            Design a repeatable workload against a local product fixture. Compare tail latency and errors
+            with your acceptance budget.
+          </p>
+        </div>
+        <div class="split">
+          <form id="workload" class="pad stack">
+            <h2>Workload settings</h2>
+            <div class="fields">
+              <label
+                >Profile<select id="profile">
+                  <option value="load">Load</option>
+                  <option value="stress">Stress</option>
+                  <option value="soak">Soak</option>
+                  <option value="volume">Volume</option>
+                </select></label
+              >
+              <label
+                >Fixture<select id="endpoint">
+                  <option value="availability">Atlas · availability</option>
+                  <option value="estimate">Relay · estimate</option>
+                </select></label
+              >
+              <label
+                >Requests<input id="requests" type="number" value="12" min="1" max="200" required
+              /></label>
+              <label
+                >Concurrency<input id="workers" type="number" value="2" min="1" max="8" required
+              /></label>
+              <label>p95 limit (ms)<input id="budget" type="number" value="500" min="1" required /></label>
+              <label id="secondsField" hidden
+                >Duration (seconds)<input id="seconds" type="number" value="10" min="1" max="60" required
+              /></label>
+              <label id="bytesField" hidden
+                >Minimum total bytes<input
+                  id="bytes"
+                  type="number"
+                  value="256"
+                  min="1"
+                  max="10000000000"
+                  required
+              /></label>
+            </div>
+            <p id="hint"></p>
+            <p>Zero errors allowed. Up to 200 requests and eight workers per local run.</p>
+            <div class="row">
+              <button type="submit">Export profile</button
+              ><button type="submit" class="primary" id="measure" hidden>Run workload</button>
+            </div>
+            <p id="perfstatus" role="status"></p>
+          </form>
+          <article class="pad stack">
+            <h2>Response sample</h2>
+            <p>
+              Measure the selected fixture from this browser. Three sequential reads, one second apart.
+              Results include network time and may reflect CDN caching.
+            </p>
+            <button id="sample">Time three reads</button>
+            <div id="timing" role="status"></div>
+            <hr />
+            <h2>Run a full profile</h2>
+            <p>
+              Use <code>npm run studio</code> in a local ASSET build for throughput, latency percentiles and
+              per-stage evidence. Stress, soak and volume traffic stays on loopback.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="security" hidden>
+        <div class="heading">
+          <h1>Security review</h1>
+          <p>Check response policies separately from a release decision supplied by Fortress ZAP.</p>
+        </div>
+        <div class="split">
+          <form id="review" class="pad stack">
+            <h2>Fortress ZAP snapshot</h2>
+            <p>
+              Export a review from a trusted private session. Verify its origin independently. Supply
+              digests from the release record, separate from the file.
+            </p>
+            <label>Review snapshot · JSON<input id="snapshot" type="file" accept=".json" required /></label>
+            <label
+              >Expected artifact SHA-256<input id="artifact" maxlength="64" required autocomplete="off"
+            /></label>
+            <label
+              >Expected evidence SHA-256<input id="evidence" maxlength="64" required autocomplete="off"
+            /></label>
+            <button class="primary">Check decision</button>
+            <p role="status" id="decision"></p>
+            <p>
+              Local comparison only. The review does not authenticate the file or start a scan. Keep private
+              evidence in the local edition.
+            </p>
+          </form>
+          <article class="pad stack">
+            <h2>Response policies</h2>
+            <p>
+              One GET checks the Atlas document for five controls. Inspect caching, content type protection,
+              referrer policy, content security policy and framing restrictions.
+            </p>
+            <div class="row">
+              <button id="policy">Export checks</button
+              ><button id="inspect" class="primary local" hidden>Check headers</button>
+            </div>
+            <p id="policystatus" role="status"></p>
+            <p class="public">Run this plan in the local edition against its bundled fixture.</p>
+            <hr />
+            <h2>Release evidence</h2>
+            <p>
+              Run the bundled synthetic control suite locally. Use the CLI for your own configuration,
+              lockfile and release evidence.
+            </p>
+            <div class="row local" hidden>
+              <label
+                >Control profile<select id="suite">
+                  <option value="enterprise">Enterprise</option>
+                  <option value="api">API</option>
+                  <option value="identity">Identity</option>
+                </select></label
+              >
+              <button id="controls">Run synthetic suite</button>
+            </div>
+            <p id="suitestatus" role="status"></p>
+            <a
+              class="link"
+              href="https://github.com/shai-ar/engineering-portfolio/blob/main/platforms/asset/docs/security.md"
+              >Security documentation</a
+            >
+          </article>
+        </div>
+      </section>
+      <article id="results" class="pad stack" hidden>
+        <div class="row">
+          <h2 id="outcome" role="status"></h2>
+          <div class="row" id="reports"></div>
+        </div>
+        <div id="checks"></div>
+      </article>
+    </main>
+    <footer class="wrap row"><small>© 2026 Shailesh Arora</small><a href="../">About ASSET</a></footer>
+  </body>
+</html>
