@@ -16,6 +16,12 @@ const jsonExpectation = z.strictObject({
   equals: z.union([z.string().max(4096), z.number(), z.boolean(), z.null()]),
 });
 const json = { ...base, status, expect: z.array(jsonExpectation).min(1).max(32) };
+const http = z.strictObject({
+  ...base,
+  kind: z.literal("http"),
+  status,
+  mediaType: z.literal("application/json"),
+});
 const rest = z.strictObject({
   ...json,
   kind: z.literal("rest"),
@@ -94,7 +100,7 @@ const performance = z.strictObject({
   maxP95Ms: z.number().positive(),
   maxErrorRate: z.number().min(0).max(1),
 });
-const check = z.discriminatedUnion("kind", [rest, graphql, soap, ui, security, performance]);
+const check = z.discriminatedUnion("kind", [http, rest, graphql, soap, ui, security, performance]);
 export const contract = z.strictObject({
   version: z.literal(1),
   products: z

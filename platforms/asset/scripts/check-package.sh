@@ -12,6 +12,13 @@ node --input-type=module <<'JS'
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { schema } from "@shai-ar/asset";
+import { serveStudio } from "./node_modules/@shai-ar/asset/dist/studio.js";
+const app = await serveStudio(0);
+try {
+  for (const path of ["/", "/studio/", "/studio/studio.js", "/products/stock/", "/data/availability.json"]) {
+    assert.equal((await fetch(app.base + path)).status, 200, path);
+  }
+} finally { app.close(); }
 const report = JSON.parse(readFileSync("evidence/report.json"));
 assert.deepEqual(schema(), JSON.parse(readFileSync("node_modules/@shai-ar/asset/dist/schema.json")));
 assert.equal(report.passed, true);

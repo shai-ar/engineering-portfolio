@@ -17,6 +17,7 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean -
     mkdir -p /work/reports && chown -R pwuser:pwuser /work
 COPY --from=build /opt/asset/dist/ dist/
 COPY examples/ examples/
+COPY web/ web/
 COPY LICENSE NOTICE.md ./
 USER pwuser
 WORKDIR /work

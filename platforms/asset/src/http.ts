@@ -28,7 +28,7 @@ export async function request(url: string, init: RequestInit = {}) {
   };
 }
 
-type Service = Kind<"rest" | "graphql" | "soap" | "security">;
+type Service = Kind<"http" | "rest" | "graphql" | "soap" | "security">;
 function prepare(check: Service): RequestInit {
   switch (check.kind) {
     case "rest":
@@ -53,6 +53,7 @@ function prepare(check: Service): RequestInit {
             ? { "content-type": "text/xml; charset=utf-8", soapaction: '"' + check.action + '"' }
             : { "content-type": 'application/soap+xml; charset=utf-8; action="' + check.action + '"' },
       };
+    case "http":
     case "security":
       return {};
   }
@@ -166,7 +167,11 @@ export async function service(url: string, check: Service) {
   const res = await request(url, prepare(check));
   const failures: string[] = [];
   if (res.status !== check.status) failures.push("HTTP status");
-  if (check.kind === "security") {
+  if (check.kind === "http") {
+    if (res.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== check.mediaType)
+      failures.push("Media type");
+    JSON.parse(res.body);
+  } else if (check.kind === "security") {
     for (const key of check.policies)
       if (!policy(res.headers, key, url.startsWith("https:"))) failures.push(key);
   } else if (check.kind === "soap") {

@@ -14,6 +14,12 @@ ASSET checks services and browser journeys across products from one versioned JS
 | Performance | Local load, stress, soak and volume profiles with throughput, percentiles and error thresholds |
 | Security | Twenty offline regression controls and ten passive response policies |
 
+## ASSET Studio
+
+[Product site](https://shai-ar.github.io/engineering-portfolio/asset/) · [Open the recorder](https://shai-ar.github.io/engineering-portfolio/asset/studio/) · [Operator guide](docs/studio.md) · [Studio contract](specs/003-assurance-studio/spec.md)
+
+Record a synthetic product journey and inspect the network responses. Replay a changed sequence, import sanitized HAR metadata or export a plan for review. The public site serves static fixtures. Start the local edition with `npm run studio` after the build below for isolated Chromium checks, bounded performance profiles, security regression suites and downloadable reports. Keep private Fortress ZAP reviews on a trusted local machine.
+
 ## First run
 
 Use Node.js 24 and npm from this directory. The initial install downloads dependencies and a browser. The demo itself uses two ephemeral local servers and synthetic data.
@@ -91,7 +97,7 @@ Exit code **0** means all automated checks passed. **1** means at least one chec
 For authorized consumers, [GitHub Packages](https://github.com/shai-ar?tab=packages) is the intended registry. Confirm access to the version before installing. Configure [npm authentication for GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) outside the repository. Route only the `@shai-ar` scope to `https://npm.pkg.github.com`.
 
 ```sh
-npm install --save-exact @shai-ar/asset@0.2.0
+npm install --save-exact @shai-ar/asset@0.3.0
 npx --no-install playwright install --only-shell chromium
 npx --no-install asset demo
 ```
@@ -100,7 +106,7 @@ The [JavaScript client](examples/consumer.mjs) uses the exported `run` function.
 
 ### Container
 
-Build from source or pull `ghcr.io/shai-ar/asset:0.2.0` with authorized registry access. The default container command runs the isolated demo as a non-root user. This example copies evidence from a stopped container.
+Build from source or pull `ghcr.io/shai-ar/asset:0.3.0` with authorized registry access. The default container command runs the isolated demo as a non-root user. This example copies evidence from a stopped container.
 
 ```sh
 docker build -t asset:local .
