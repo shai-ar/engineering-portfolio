@@ -16,7 +16,7 @@ What happens when an order arrives twice, a worker exits during a commit, or a s
 
 ## Run a project
 
-The [13 project guides](lessons/README.md#project-guides) pair engineering decisions with executable examples. Run `python -m lessons list` to browse or `python -m lessons all` to check every guide. Use Python 3.11+ with SQLite from the repository root.
+The [13 project guides](lessons/README.md) pair engineering decisions with executable examples. Run `python -m lessons list` to browse or `python -m lessons all` to check every guide. Use Python 3.11+ with SQLite from the repository root.
 
 | Question | Project command |
 |---|---|
@@ -96,7 +96,7 @@ The [distributed setup](docs/distributed-enterprise.md) uses Docker Compose, Pos
 ## Design and evidence
 
 - **Decisions** · [Engineering tradeoffs](docs/engineering-approach.md) · [Integration alternatives](docs/enterprise-integration.md) · [Product and cloud design](docs/product-engineering.md)
-- **Enterprise architecture** · [Resource allocation](docs/resource-allocation.md) · [Engineering ecosystem](docs/public-ecosystem.md)
+- **Enterprise architecture** · [Resource allocation](docs/resource-allocation.md) · [Engineering ecosystem](docs/public-ecosystem.md) · [Evaluation engineering: model and product evals](docs/evaluation-engineering.md)
 - **Security** · [Security case studies](docs/security-cases.md) · [Threat model](docs/appsec-threat-model.md) · [Verification matrix](docs/security-verification.md) · [Review findings](docs/review-log.md)
 - **Reproduction** · [Milestones](MILESTONES.md) · [Credential management](docs/credential-management.md) · [Acceptance procedure](docs/integrated-acceptance.md) · [Workflow history](https://github.com/shai-ar/engineering-portfolio/actions) · [Revision evidence](https://github.com/shai-ar/engineering-portfolio/issues/2#issuecomment-7770387692)
 
