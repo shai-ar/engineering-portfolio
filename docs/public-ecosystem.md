@@ -62,3 +62,7 @@ This dated addendum supersedes only the pull-request state labels in the 18 Dece
 - **Durable tenant session checkpoints (#24): open, non-draft.** Current head remains `da244553be62241a875ab04943b8175b8a83af02`; its previously recorded 48-test regression and three successful workflows apply to that exact revision. Maintainer review and coordinator integration remain outstanding.
 
 Reproduction commands and scope limitations in the matrix remain applicable. These are offline synthetic references, not production deployment evidence.
+
+## Session checkpoint revalidation — 21 December 2026
+
+The AI engineering research lab session checkpoint PR #24 remains open and non-draft at `da244553be62241a875ab04943b8175b8a83af02`. A fresh pull-request workflow lookup for that exact head returned all three workflows completed successfully: Specification regression, Security verification and Secret audit. The [issue #7 checkpoint](https://github.com/shai-ar/ai-engineering-research-lab/issues/7) now records this revalidation and the absence of returned inline review threads; neither is maintainer approval. Stacked [PR #28](https://github.com/shai-ar/ai-engineering-research-lab/pull/28) remains draft at `af312810caeeae44368ff952298fe0dfa39b38ab`; its component tests and CI do not establish coordinator-level trusted identity, distributed durability or exactly-once external effects. Next gate is maintainer review and merge of #24, followed by base revalidation for #28.
