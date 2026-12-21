@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-12-21T15:51:05.584258+00:00",
+  "source": "GitHub REST API",
+  "expected_repositories": 10,
+  "repositories": [
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "ASSET published journeys",
+            "path": ".github/workflows/asset-pages.yml",
+            "state": "active"
+          },
+          {
+            "name": "ASSET verification and distribution",
+            "path": ".github/workflows/asset.yml",
+            "state": "active"
+          },
+          {
+            "name": "Broker recovery",
+            "path": ".github/workflows/broker-recovery.yml",
+            "state": "active"
+          },
+          {
+            "name": "Regression checks",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Combined enterprise regression",
+            "path": ".github/workflows/combined-regression.yml",
+            "state": "active"
+          },
+          {
+            "name": "Consensus recovery",
+            "path": ".github/workflows/consensus-recovery.yml",
+            "state": "active"
+          },
+          {
+            "name": "Distributed integration",
+            "path": ".github/workflows/distributed.yml",
+            "state": "active"
+          },
+          {
+            "name": "Live trace collection",
+            "path": ".github/workflows/live-trace.yml",
+            "state": "active"
+          },
+          {
+            "name": "Hardened local deployment",
+            "path": ".github/workflows/local-deployment.yml",
+            "state": "active"
+          },
+          {
+            "name": "Operator metrics isolation",
+            "path": ".github/workflows/operator-metrics.yml",
+            "state": "active"
+          },
+          {
+            "name": "Portfolio Observatory",
+            "path": ".github/workflows/portfolio-observatory.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Security analysis",
+            "path": ".github/workflows/security.yml",
+            "state": "active"
+          },
+          {
+            "name": "Trace propagation",
+            "path": ".github/workflows/trace-recovery.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          },
+          {
+            "name": "pages-build-deployment",
+            "path": "dynamic/pages/pages-build-deployment",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "engineering-portfolio",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 5,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 582,
+        "successful": 557
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Agentic research experiments",
+            "path": ".github/workflows/agentic-experiments.yml",
+            "state": "active"
+          },
+          {
+            "name": "HELIX correctness and release policy",
+            "path": ".github/workflows/helix-ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "HELIX fault and HTTP integration",
+            "path": ".github/workflows/helix-integration.yml",
+            "state": "active"
+          },
+          {
+            "name": "HELIX reference packages",
+            "path": ".github/workflows/helix-packages.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "engineering-intelligence-lab",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 72,
+        "successful": 68
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Regression and security",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "appsec-engineering-lab",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 18,
+        "successful": 18
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Regression and security",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "devsecops-platform",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 1,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 31,
+        "successful": 31
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Regression and security",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "api-security-engineering",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 1,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 18,
+        "successful": 18
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Regression and security",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "llm-security-platform",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 1,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 39,
+        "successful": 38
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Regression and security",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "vulnerability-management",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 19,
+        "successful": 19
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Regression and security",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "enterprise-resource-allocation-architecture",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 35,
+        "successful": 35
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Specification regression",
+            "path": ".github/workflows/ci.yml",
+            "state": "active"
+          },
+          {
+            "name": "Secret audit",
+            "path": ".github/workflows/secret-audit.yml",
+            "state": "active"
+          },
+          {
+            "name": "Security verification",
+            "path": ".github/workflows/security.yml",
+            "state": "active"
+          },
+          {
+            "name": "Dependabot Updates",
+            "path": "dynamic/dependabot/dependabot-updates",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "ai-engineering-research-lab",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 2,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 117,
+        "successful": 113
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    },
+    {
+      "assurance": {
+        "workflow_inventory": [
+          {
+            "name": "Engineering backlog reconciler",
+            "path": ".github/workflows/engineering-backlog.yml",
+            "state": "active"
+          },
+          {
+            "name": "MCP paginated output-schema runtime",
+            "path": ".github/workflows/mcp-pagination-schema.yml",
+            "state": "active"
+          },
+          {
+            "name": "Ray checkpoint provenance regression",
+            "path": ".github/workflows/ray-checkpoint-provenance.yml",
+            "state": "active"
+          },
+          {
+            "name": "Ray include paths contract",
+            "path": ".github/workflows/ray-include-paths.yml",
+            "state": "active"
+          },
+          {
+            "name": "Ray adaptive KL restoration boundary",
+            "path": ".github/workflows/ray-kl-restore.yml",
+            "state": "active"
+          },
+          {
+            "name": "Ray metadata producer failure boundary",
+            "path": ".github/workflows/ray-metadata-failure.yml",
+            "state": "active"
+          },
+          {
+            "name": "Ray retry cap regression",
+            "path": ".github/workflows/ray-retry-cap.yml",
+            "state": "active"
+          },
+          {
+            "name": "Ray split schema cache boundary",
+            "path": ".github/workflows/ray-split-schema.yml",
+            "state": "active"
+          },
+          {
+            "name": "Live recovery fault canary",
+            "path": ".github/workflows/recovery-live-smoke.yml",
+            "state": "active"
+          },
+          {
+            "name": "Independent recovery watchdog",
+            "path": ".github/workflows/recovery-watchdog.yml",
+            "state": "active"
+          },
+          {
+            "name": "Research discovery",
+            "path": ".github/workflows/research.yml",
+            "state": "active"
+          },
+          {
+            "name": "vLLM Mooncake fixture binding regression",
+            "path": ".github/workflows/vllm-mooncake-fixture.yml",
+            "state": "active"
+          },
+          {
+            "name": "vLLM collective RPC recovery boundary",
+            "path": ".github/workflows/vllm-rpc-recovery.yml",
+            "state": "active"
+          },
+          {
+            "name": "vLLM shard index boundary regression",
+            "path": ".github/workflows/vllm-shard-index.yml",
+            "state": "active"
+          },
+          {
+            "name": "vLLM xLAM streaming boundary regression",
+            "path": ".github/workflows/vllm-xlam-streaming.yml",
+            "state": "active"
+          },
+          {
+            "name": "Workspace integration",
+            "path": ".github/workflows/workspace-integration.yml",
+            "state": "active"
+          }
+        ],
+        "release_evidence": {
+          "latest_release": null,
+          "assets": []
+        },
+        "license_spdx": null
+      },
+      "repository": "open-research",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 3,
+      "releases_30d": 0,
+      "builds_30d": {
+        "completed": 218,
+        "successful": 153
+      },
+      "documentation": {
+        "README.md": true,
+        "LICENSE": false,
+        "SECURITY.md": true,
+        "CONTRIBUTING.md": true
+      },
+      "coverage": null,
+      "security_findings": null,
+      "external_adoption": null,
+      "errors": {}
+    }
+  ]
+}
