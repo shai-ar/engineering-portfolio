@@ -51,3 +51,18 @@ Reproduce from the AI lab at the pinned revision after following its dependency 
 The portfolio now has a dedicated [enterprise evaluation engineering guide](evaluation-engineering.md) covering **model-level evaluations** and **product/system-level evaluations**, an evaluation architecture and reproducible run manifest, a curated set of implementation references, and a domain matrix for revenue assurance, service desk, secure SDLC, governed retrieval, multi-agent investigation and durable approvals/recovery.
 
 The guide distinguishes model capability benchmarks from end-to-end product acceptance. It identifies hard security and business-invariant gates, deterministic versus model-judged scoring, judge calibration, dataset provenance, CI/release stages, traces, privacy and operational metrics. Frameworks are reference options, not current dependencies or claims of integration. Existing repository CI is not presented as model-evaluation evidence; implementation status remains explicit.
+
+
+## Agent integration status refresh — 21 December 2026
+
+This dated addendum supersedes only the pull-request state labels in the 18 December matrix above; the pinned CI results and technical limitations remain revision-specific.
+
+- **Combined authorization and normalization (#20): merged.** The PR merged on 20 December 2026 as merge commit `0a6e16149281a4db8f27485af7432a68eca0b852`. Its tested review head was `78d6d1f8b64f2e55cac2e038543129a6f9b8c4bd`; the specification regression, security verification and secret audit were recorded successful for that head. This does not establish a fresh main-branch run or vendor SDK integration.
+- **Late-result cancellation (#26): open draft.** Current head remains `a56739e9265b5387d7a390172fdaa6216f9fb054`, stacked on the now-merged #20 base. The three workflows for this exact head are completed successfully: [specification regression](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/50332417366), [security verification](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/50332417367), and [secret audit](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/50332417337). The 55-test regression log remains the cited test evidence; no new test count is inferred here.
+- **Durable tenant session checkpoints (#24): open, non-draft.** Current head remains `da244553be62241a875ab04943b8175b8a83af02`; its previously recorded 48-test regression and three successful workflows apply to that exact revision. Maintainer review and coordinator integration remain outstanding.
+
+Reproduction commands and scope limitations in the matrix remain applicable. These are offline synthetic references, not production deployment evidence.
+
+## Session checkpoint revalidation — 21 December 2026
+
+The AI engineering research lab session checkpoint PR #24 remains open and non-draft at `da244553be62241a875ab04943b8175b8a83af02`. A fresh pull-request workflow lookup for that exact head returned all three workflows completed successfully: Specification regression, Security verification and Secret audit. The [issue #7 checkpoint](https://github.com/shai-ar/ai-engineering-research-lab/issues/7) now records this revalidation and the absence of returned inline review threads; neither is maintainer approval. Stacked [PR #28](https://github.com/shai-ar/ai-engineering-research-lab/pull/28) remains draft at `af312810caeeae44368ff952298fe0dfa39b38ab`; its component tests and CI do not establish coordinator-level trusted identity, distributed durability or exactly-once external effects. Next gate is maintainer review and merge of #24, followed by base revalidation for #28.
