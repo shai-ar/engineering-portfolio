@@ -2,7 +2,7 @@
 
 ## Engineering leadership · Enterprise AI · Secure platforms · Transformation
 
-I build and evaluate practical engineering patterns for complex, regulated and integration-heavy environments. This public portfolio focuses on architecture, secure execution, operational resilience and evidence-led delivery.
+A public portfolio of practical engineering patterns for complex, regulated and integration-heavy environments, focused on architecture, secure execution, operational resilience and evidence-led delivery.
 
 > The repositories below are public engineering portfolio work and synthetic reference experiments. They should not be read as claims of employer delivery, production deployment, customer outcomes or personal employment history.
 
