@@ -22,7 +22,7 @@ jobs:
         run: python3 observatory/collect.py
       - name: Publish report to job summary
         run: cat observatory/output/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: portfolio-observatory-${{ github.run_id }}
           path: |
@@ -66,7 +66,7 @@ jobs:
             git commit -m "Record Observatory daily snapshot"
             git push origin HEAD:observatory-data
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: observatory-history-${{ github.run_id }}
           path: history-output/
