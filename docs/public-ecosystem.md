@@ -99,3 +99,10 @@ The dated matrix above is a historical snapshot. The following live repository r
 | Portfolio approval evidence | This repository's [PR #7](https://github.com/shai-ar/engineering-portfolio/pull/7) merged on 16 December 2026 at `86e98184297bd821c1bc31a690eb286486c847a2`. | Eleven pull-request workflows succeeded for tested head `cbc582f7f57f612fcddc4dbb98b59bf720ea8d03`; these are revision-specific portfolio checks, not post-merge CI or deployment evidence. |
 
 The portfolio's [PR #78](https://github.com/shai-ar/engineering-portfolio/pull/78) merged on 20 December 2026 at `fee8fd25e5ec90806efb7977ad2c783ad6dea6a0`; it added the evaluation-engineering guide and initial cross-repository matrix. This reconciliation corrects lifecycle labels without changing implementation ownership or claiming production maturity. No additional license or redistribution grant is made by this documentation update.
+
+
+### Documentation branch coordination — 23 December 2026
+
+The AI Lab's newer [PR #33](https://github.com/shai-ar/ai-engineering-research-lab/pull/33) is the current session-lineage README candidate, open and draft at `1b258a2afcc33d49e51caeb5c02c2db17d5b9d70`; its specification regression, security verification and secret audit pull-request workflows succeeded. It supersedes the earlier overlapping [PR #32](https://github.com/shai-ar/ai-engineering-research-lab/pull/32) documentation proposal for coordination purposes. PR #32 remains open and non-draft with successful exact-head workflows, but its own latest comment directs maintainers to hold it while #33 is considered. Neither README PR is merged. [PR #27](https://github.com/shai-ar/ai-engineering-research-lab/pull/27) remains a separate historical stale draft; its explicit maintainer disposition is still outstanding.
+
+This portfolio update is itself [PR #97](https://github.com/shai-ar/engineering-portfolio/pull/97), open and draft at `f4ea338ef2b20588cf8b6b142b3d638c69ca2ec7`. The exact-head pull-request workflow lookup returned no runs yet; it is published and read-back verified, but not CI-verified or merged. No review or deployment is implied.
