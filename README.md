@@ -48,6 +48,19 @@ The [13 project guides](lessons/README.md) pair engineering decisions with execu
 | [A changed beneficiary](docs/cases/payments.md#case-013) | Who can authorize a payment change suggested in a document? |
 | [A research agent exceeds its budget](docs/cases/knowledge.md#case-075) | How can parallel agents share one spending limit? |
 
+## Enterprise agent lifecycle reference
+
+The separate [AI engineering research lab](https://github.com/shai-ar/ai-engineering-research-lab) contains offline, synthetic-data components for pre-call authorization, output normalization, durable approval, tenant-scoped session recovery and asynchronous cancellation. These are engineering reference experiments, not production deployments or vendor SDK integrations.
+
+| Capability | Source and evidence | Current maturity and limitation |
+|---|---|---|
+| Context-bound approval | [PR #10](https://github.com/shai-ar/ai-engineering-research-lab/pull/10) · [26-test regression](https://github.com/shai-ar/ai-engineering-research-lab/actions/runs/48671768023) | Merged; SQLite transaction and concurrent-consumption example. Not distributed exactly-once delivery. |
+| Authorization and normalization composition | [PR #20](https://github.com/shai-ar/ai-engineering-research-lab/pull/20) · [PR #26](https://github.com/shai-ar/ai-engineering-research-lab/pull/26) | Canonical normalization is reused. PR #26 remains open and unmergeable pending branch reconciliation and fresh merge-candidate CI. |
+| Durable tenant session and completion identity | [PR #24](https://github.com/shai-ar/ai-engineering-research-lab/pull/24) · [PR #28](https://github.com/shai-ar/ai-engineering-research-lab/pull/28) | Session journal component merged; PR #28 remains draft and unmergeable pending base reconciliation and maintainer review. |
+| Scoped handoffs | [PR #25](https://github.com/shai-ar/ai-engineering-research-lab/pull/25) | Merged component; no claim of production orchestration. |
+
+For the AI lab, install pinned dependencies with `python -m pip install -r requirements-ai.txt`; run the full offline suite with `python -m unittest discover -s tests -v`. PR-specific test commands and exact-head workflow evidence remain in the linked pull requests. Successful source-head CI does not establish integration with current `main`, human approval, deployment, vendor authentication, distributed quotas or external-side-effect rollback. Review the [live PR comparisons](https://github.com/shai-ar/ai-engineering-research-lab/pulls) before relying on a candidate.
+
 ## Run your first experiment
 
 Use Python 3.11 or later with SQLite. The offline workshop uses the standard library and needs no credentials.
