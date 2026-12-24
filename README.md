@@ -97,6 +97,10 @@ The [catalog](lessons/013-engineering-workshop/README.md) maps **150 required ex
 
 The [distributed setup](docs/distributed-enterprise.md) uses Docker Compose, PostgreSQL and RabbitMQ. Its optional local model requires a separate download. The [architecture guide](lessons/003-distributed-resilience/architecture.md) distinguishes the connected services from standalone simulations.
 
+## Agentic engineering research
+
+[AI engineering research lab](https://github.com/shai-ar/ai-engineering-research-lab) contains synthetic, offline reference implementations for tool-call authorization and output normalization, tenant-scoped session checkpoints, durable operation recovery, scoped handoffs and cancellation. The repository records runnable tests, CI evidence, architecture decisions and explicit integration limits. Follow-up integration work remains under review; these experiments do not establish vendor SDK authentication, production deployment or distributed exactly-once side effects.
+
 ## Design and evidence
 
 - **Decisions** · [Engineering tradeoffs](docs/engineering-approach.md) · [Integration alternatives](docs/enterprise-integration.md) · [Product and cloud design](docs/product-engineering.md)
