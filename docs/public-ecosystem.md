@@ -79,3 +79,20 @@ This checkpoint supersedes the earlier PR-state descriptions above. Workflow res
 - **Authorized durable completion (#28): open draft and currently dirty at head `af312810caeeae44368ff952298fe0dfa39b38ab`.** All three workflows completed successfully for that head, but mergeability is false. Reconcile the branch against the merged #24 base, then rerun the workflows. Coordinator integration, trusted identity sourcing, atomic revocation and external-effect reconciliation remain distinct acceptance gates.
 
 The portfolio README and this matrix describe offline synthetic reference implementations. They do not claim vendor SDK integration, production operation, distributed exactly-once delivery or deployment. Reproduce from the AI lab repository root using its pinned dependency instructions and the targeted test commands recorded in each source PR.
+
+
+## Agent runtime evidence reconciliation — 24 December 2026
+
+This checkpoint supersedes earlier state labels above; historical test results remain tied to their recorded revisions.
+
+| Work item | Verified repository state | Current acceptance gate |
+|---|---|---|
+| Combined authorization and normalization — [AI Lab PR #20](https://github.com/shai-ar/ai-engineering-research-lab/pull/20) | Merged. Reviewed head `78d6d1f8b64f2e55cac2e038543129a6f9b8c4bd`; specification regression, security verification and secret audit succeeded for that exact head. | Vendor SDK wiring and production host integration are not established. |
+| Durable tenant session checkpoints — [AI Lab PR #24](https://github.com/shai-ar/ai-engineering-research-lab/pull/24) | Merged at `2050c2ebb2070a640fe78e041f9ad2617acece14`; reviewed head `4dc3e847b6e76fc3b394ff71a06e7bc4a89f37ec` has three successful PR workflows. | Local SQLite persistence is not distributed durability. |
+| Scoped handoffs — [AI Lab PR #25](https://github.com/shai-ar/ai-engineering-research-lab/pull/25) | Merged at `236cbdda724b8932f7392780f982f314738b121a`; reviewed head `45bee78444922edf0aabd4885308cc0158345fb4` and the merge commit each have three successful workflows. | Durable audit/budget, authenticated operator UX and external-effect reconciliation remain separate work. |
+| Late-result cancellation — [AI Lab PR #26](https://github.com/shai-ar/ai-engineering-research-lab/pull/26) | Open, non-draft, unmerged at `a872da01cc998c931104bd4c5ee849c44d0cf03e`. Against `main` `ea4d57566abc0748bcb6a90666df49250c1d92f0`, compare is diverged: 40 ahead / 10 behind; merge base `7a20736068a7e85743bd24fcd75e5ee035aeb2f6`. Three successful push workflows exist for this exact head; the exact-head pull-request-event lookup returned no runs. | Not review-ready. Reconcile the existing branch with main without rewriting history, inspect the complete diff, then require fresh PR-event regression, security and secret-audit checks. |
+| Authorized durable completion — [AI Lab PR #28](https://github.com/shai-ar/ai-engineering-research-lab/pull/28) | Open, draft, unmerged at `9f3b8d6b4adcff5ece351a73d567458ee73c3ece`. Against the same main SHA, compare is diverged: 39 ahead / 3 behind; merge base `236cbdda724b8932f7392780f982f314738b121a`. Three PR workflows succeeded for the exact head. | Keep draft; reconcile base and re-run checks. Coordinator dispatch, atomic revocation, authenticated operator approval/audit and external-effect reconciliation remain unverified. |
+
+Reproduction from the AI Lab checkout: `python -m pip install -r requirements-ai.txt`; targeted cancellation coverage: `python -m unittest discover -s tests -p test_async_lookup.py -v`; full regression: `python -m unittest discover -s tests -v`. The successful PR #26 push workflows and PR #28 PR workflows are revision-specific evidence, not proof that either branch integrates with the current default branch. These offline references do not establish vendor SDK authentication, distributed exactly-once effects or deployment.
+
+The repository NOTICE and contribution policy remain unchanged; this documentation-only reconciliation grants no additional reuse rights.
