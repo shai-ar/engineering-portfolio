@@ -79,3 +79,22 @@ This checkpoint supersedes the earlier PR-state descriptions above. Workflow res
 - **Authorized durable completion (#28): open draft and currently dirty at head `af312810caeeae44368ff952298fe0dfa39b38ab`.** All three workflows completed successfully for that head, but mergeability is false. Reconcile the branch against the merged #24 base, then rerun the workflows. Coordinator integration, trusted identity sourcing, atomic revocation and external-effect reconciliation remain distinct acceptance gates.
 
 The portfolio README and this matrix describe offline synthetic reference implementations. They do not claim vendor SDK integration, production operation, distributed exactly-once delivery or deployment. Reproduce from the AI lab repository root using its pinned dependency instructions and the targeted test commands recorded in each source PR.
+
+
+## Agent runtime evidence reconciliation — 25 December 2026
+
+This addendum supersedes earlier pull-request state labels above. Source revisions and workflow results remain revision-specific; successful component CI is not production or deployment evidence.
+
+The AI Engineering Research Lab default branch was read at `ea4d57566abc0748bcb6a90666df49250c1d92f0`.
+
+| Work item | Current source state | Evidence and remaining gate |
+|---|---|---|
+| Durable approval (#10) | Merged; merge commit `035145fd4cb007480d97285263ce07fc31b45512`; reviewed head `988ae575b8a36860dbde5a5d31ffeb29b669e80c`. | Three workflows succeeded on the reviewed head, including the concurrency regression. SQLite-local synthetic approval/queue behavior; not distributed exactly-once execution. |
+| Authorization and normalization (#20) | Merged; issue #6 records the reviewed source and integration history. | Reuse the canonical normalizer; do not create a second implementation. Vendor SDK integration remains unverified. |
+| Session lineage (#15) | Merged at `2afa5e739f2894d6a22f5985e9b035e02776f625`. | Reviewed head `4575eface8e75e7145f1a653bec80fea4e2a6a50`; focused session tests and security/secret checks succeeded. Local SQLite lineage only. |
+| Session checkpoints and operation journal (#24) | Merged at `2050c2ebb2070a640fe78e041f9ad2617acece14`; reviewed head `4dc3e847b6e76fc3b394ff71a06e7bc4a89f37ec`. | Three workflows succeeded for the reviewed head. Reproduce with `python -m unittest discover -s tests -p test_session_checkpoints.py -v` and `python -m unittest discover -s tests -p test_operation_journal.py -v`. SQLite-local persistence; no distributed durability or exactly-once external effects. |
+| Scoped handoffs (#25) | Merged at `236cbdda724b8932f7392780f982f314738b121a`; reviewed head `45bee78444922edf0aabd4885308cc0158345fb4`. | Three PR workflows and three main-branch workflows succeeded. Reproduce with `python -m unittest discover -s tests -p 'test_handoff*.py' -v`. Authenticated operator UI, durable tenant-isolated audit/budget, and external-effect reconciliation remain separate gates. |
+| Late-result cancellation (#26) | Open, non-draft, unmerged at `a872da01cc998c931104bd4c5ee849c44d0cf03e`. | Compared with current main: diverged, 40 commits ahead / 10 behind (merge base `7a20736068a7e85743bd24fcd75e5ee035aeb2f6)). Three push workflows succeeded for this head; the exact-head pull-request workflow query returned zero runs. Reconcile and inspect the resulting diff, then require fresh PR-event checks. Process-local admission and cooperative cancellation only. |
+| Authorized completion identity (#28) | Open, draft, unmerged at `9f3b8d6b4adcff5ece351a73d567458ee73c3ece`. | Compared with current main: diverged, 39 ahead / 3 behind (merge base `236cbdda724b8932f7392780f982f314738b121a)). Specification regression, security verification and secret audit all succeeded for this exact PR head. One COMMENTED review requests the trusted invocation boundary; no approval is recorded. Reconcile without rewriting history, inspect all 12 changed paths and rerun checks on the resulting head. |
+
+Issues #6 and #8 are closed; issue #7 remains open for its downstream integration gates. The current PR #26 and #28 comparisons are not merge candidates until base reconciliation and full diff inspection. Keep #28 draft; do not infer merge readiness from source-head CI. Reproduction for the combined lab remains `python -m unittest discover -s tests -v` after installing the repository-pinned requirements. No vendor SDK authentication, production deployment, distributed exactly-once delivery, or external-side-effect rollback is established by these references.
