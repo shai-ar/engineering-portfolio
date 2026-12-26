@@ -78,6 +78,21 @@ Run `python -m lessons.workshop 007` to check the result. The [retrieval lab](le
 | How does an order reach a reporting view? | [API](distributed/app.py) and [worker](distributed/worker.py) | [Broker recovery and tracing](lessons/003-distributed-resilience/README.md) |
 | How does a coordinator handle a failed worker? | [Offline hub](ai_lab/hub.py) | [Authorization and partial results](ai_lab/README.md) |
 
+
+
+## Agent systems research
+
+The companion [AI Engineering Research Lab](https://github.com/shai-ar/ai-engineering-research-lab) contains offline, synthetic Python experiments for authorization, normalization, durable approval, tenant-scoped state and delegated execution. These are engineering references, not claims of live vendor-runtime integration or production deployment.
+
+| Capability | Merged implementation evidence | Reproduction and boundary |
+|---|---|---|
+| Pre-call authorization and untrusted-output normalization | [Authorization PR #12](https://github.com/shai-ar/ai-engineering-research-lab/pull/12), [normalization PR #11](https://github.com/shai-ar/ai-engineering-research-lab/pull/11), and integrated [coordinator PR #20](https://github.com/shai-ar/ai-engineering-research-lab/pull/20) | From the lab root: `python -m unittest discover -s tests -p test_output_normalization.py -v`. Host policy and authenticated identity remain integration responsibilities. |
+| Durable human approval | [PR #10](https://github.com/shai-ar/ai-engineering-research-lab/pull/10) | `python -m ai_lab.context_approval`. SQLite atomically consumes a context-bound approval with a local queue insertion; it does not deploy or guarantee distributed exactly-once execution. |
+| Tenant-scoped session lineage and checkpoints | [PR #15](https://github.com/shai-ar/ai-engineering-research-lab/pull/15) and [checkpoint follow-up #24](https://github.com/shai-ar/ai-engineering-research-lab/pull/24) | `python -m unittest discover -s tests -p test_session_lineage.py -v` and `python -m unittest discover -s tests -p test_session_checkpoints.py -v`. Tenant identity must be authenticated by the caller; SQLite is a local storage baseline. |
+| Tenant- and capability-scoped handoffs | [PR #25](https://github.com/shai-ar/ai-engineering-research-lab/pull/25) | `python -m unittest discover -s tests -p 'test_handoff*.py' -v`. Cancellation is cooperative and the demonstrated audit retention is not a durable audit service. |
+
+The merged PRs link to their revision-specific regression, security and secret-audit workflows. Read those links for the exact tested commit; a successful PR workflow is not evidence of deployment. Current follow-ups [async cancellation and late-result handling #26](https://github.com/shai-ar/ai-engineering-research-lab/pull/26) and [authenticated durable completion #28](https://github.com/shai-ar/ai-engineering-research-lab/pull/28) remain separate, unmerged review work and must not be presented as part of the default branch. The historical README-only draft [#27](https://github.com/shai-ar/ai-engineering-research-lab/pull/27) is superseded by merged documentation and is not an additional implementation.
+
 ## Run the workshop
 
 The [catalog](lessons/013-engineering-workshop/README.md) maps **150 required exercises** to **12 modules**. Another **113 electives** extend the same collection. Run these commands from the repository root.
