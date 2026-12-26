@@ -34,7 +34,7 @@ Before removing a duplicate, identify callers and behavioral differences, select
 
 The profile repository was separately reported public by repository metadata but its README could not be retrieved; it is not included in the ten-repository engineering search inventory. Profile navigation remains a separate review gate.
 
-## Agent runtime integration evidence — 18 December 2026
+## Agent runtime integration evidence — 21 December 2026
 
 | Scenario / owner boundary | Code and tests | Verified CI and maturity | Remaining gates |
 |---|---|---|---|
