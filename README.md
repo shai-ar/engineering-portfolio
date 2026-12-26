@@ -6,7 +6,7 @@
 
 What happens when an order arrives twice, a worker exits during a commit, or a search index misses a relevant document? These Python and SQL experiments use synthetic data to reproduce each failure and test the recovery path.
 
-**[Workshop](lessons/013-engineering-workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab)
+**[Workshop](lessons/013-engineering-workshop/README.md)** · [Project guides](lessons/README.md) · [Architecture](docs/architecture.md) · [Verification](docs/integrated-acceptance.md) · [Engineering Intelligence Lab](https://github.com/shai-ar/engineering-intelligence-lab) · [Profile README draft](PROFILE-README-DRAFT.md)
 
 ## ASSET · Product assurance
 
